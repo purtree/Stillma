@@ -15,9 +15,17 @@ const nav = {
   de: { collection: "Apartments", property: "Kyselova 5", enquire: "Anfrage" },
 };
 
-export function SiteHeader({ locale, dark = false }: { locale: Locale; dark?: boolean }) {
+type PageKind = "home" | "collection" | "property";
+const localePagePaths: Record<PageKind, Record<Locale, string>> = {
+  home: { en: "/", cs: "/cs", de: "/de" },
+  collection: { en: "/kanso-suites", cs: "/cs/kanso-suites", de: "/de/kanso-suites" },
+  property: { en: "/kanso-suites/kyselova-5", cs: "/cs/kanso-suites/kyselova-5", de: "/de/kanso-suites/kyselova-5" },
+};
+
+export function SiteHeader({ locale, dark = false, page = "home" }: { locale: Locale; dark?: boolean; page?: PageKind }) {
   const p = paths[locale];
   const n = nav[locale];
+  const languagePaths = localePagePaths[page];
   return (
     <header className={"st-header" + (dark ? " st-header--dark" : "")}>
       <Link href={p.home} className="st-wordmark" aria-label="STILLMA home">
@@ -29,9 +37,9 @@ export function SiteHeader({ locale, dark = false }: { locale: Locale; dark?: bo
       </nav>
       <div className="st-header-end">
         <div className="st-languages" aria-label="Language">
-          <Link className={locale === "cs" ? "is-current" : ""} href={paths.cs.home}>CZ</Link>
-          <Link className={locale === "de" ? "is-current" : ""} href={paths.de.home}>DE</Link>
-          <Link className={locale === "en" ? "is-current" : ""} href={paths.en.home}>EN</Link>
+          <Link className={locale === "cs" ? "is-current" : ""} href={languagePaths.cs}>CZ</Link>
+          <Link className={locale === "de" ? "is-current" : ""} href={languagePaths.de}>DE</Link>
+          <Link className={locale === "en" ? "is-current" : ""} href={languagePaths.en}>EN</Link>
         </div>
         <Link className="st-header-cta" href={p.property + "#availability"}>{n.enquire}<span>↗</span></Link>
       </div>
@@ -123,7 +131,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   const p = paths[locale];
   return (
     <div lang={locale}>
-      <SiteHeader locale={locale} dark />
+      <SiteHeader locale={locale} dark page="home"/>
       <main>
         <section className="st-home-hero">
           <div className="st-home-hero-image" role="img" aria-label="Natural, warm interior of a Kanso Suites apartment" />
@@ -214,7 +222,7 @@ export function KansoPage({ locale }: { locale: Locale }) {
   const p = paths[locale];
   return (
     <div lang={locale}>
-      <SiteHeader locale={locale} dark />
+      <SiteHeader locale={locale} dark page="collection"/>
       <main>
         <section className="st-kanso-hero">
           <div className="st-eyebrow">{c.eyebrow}</div>
@@ -344,7 +352,7 @@ export function PropertyPage({ locale }: { locale: Locale }) {
   const p = paths[locale];
   return (
     <div lang={locale}>
-      <SiteHeader locale={locale} dark />
+      <SiteHeader locale={locale} dark page="property"/>
       <main>
         <section className="st-property-hero">
           <div className="st-property-hero-image" role="img" aria-label="Kanso Suites apartment interior" />
