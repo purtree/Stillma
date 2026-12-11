@@ -73,7 +73,7 @@ const localeTag: Record<Locale, string> = { en: "en_US", cs: "cs_CZ", de: "de_DE
 
 export function buildPageMetadata(locale: Locale, page: Page): Metadata {
   const current = copy[page][locale];
-  const pageUrl = (language: Locale) => origin[language] + path[page] + (page === "home" ? "/" : "");
+  const pageUrl = (language: Locale) => origin[language] + (page === "home" ? "/" : path[page]);
   const canonical = pageUrl(locale);
   const languages = {
     en: pageUrl("en"),
