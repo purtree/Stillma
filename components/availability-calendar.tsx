@@ -15,7 +15,7 @@ function pragueTodayISO() {
     day: "2-digit",
   }).formatToParts(new Date());
   const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "01";
-  return \`\${get("year")}-\${get("month")}-\${get("day")}\`;
+  return get("year") + "-" + get("month") + "-" + get("day");
 }
 
 function fromISO(value: string) {
