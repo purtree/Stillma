@@ -10,9 +10,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "STILLMA",
     title: "STILLMA — Experience less. Live more.",
-    description: "Circular economy, sustainability and purposeful simplicity across a growing family of brands and ventures."
+    description: "Circular economy, sustainability and purposeful simplicity across a growing family of brands and ventures.",
     url: "https://www.stillma.com",
-    images: [{ url: "/images/living-room.webp", width: 1800, height: 1200, alt: "Kanso Suites — Kyselova 5" }],
+    images: [{ url: "/images/living-room.webp", width: 800, height: 533, alt: "Kanso Suites — Kyselova 5" }],
   },
   twitter: { card: "summary_large_image", title: "STILLMA — Kanso Suites", images: ["/images/living-room.webp"] },
 };
