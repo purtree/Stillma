@@ -124,7 +124,7 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
     locale === "cs" ? "Děkuji." : locale === "de" ? "Vielen Dank." : "Thank you.",
   ].join("\n");
 
-  const href = "mailto:petr@stillma.com?subject=" + encodeURIComponent(copy.emailSubject) + "&body=" + encodeURIComponent(body);
+  const href = "mailto:Petr@stillma.com?subject=" + encodeURIComponent(copy.emailSubject) + "&body=" + encodeURIComponent(body);
 
   if (!ready) return <div className="st-calendar-card" aria-busy="true" />;
 
