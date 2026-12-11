@@ -1,14 +1,31 @@
 import type { MetadataRoute } from "next";
-const routes = [
-  "", "/cs", "/de",
-  "/kanso-suites", "/cs/kanso-suites", "/de/kanso-suites",
-  "/kanso-suites/kyselova-5", "/cs/kanso-suites/kyselova-5", "/de/kanso-suites/kyselova-5",
+
+const origin = {
+  en: "https://www.stillma.com",
+  cs: "https://www.stillma.cz",
+  de: "https://www.stillma.de",
+};
+
+const pages = [
+  { path: "/", priority: 1, changeFrequency: "yearly" as const },
+  { path: "/kanso-suites", priority: 0.8, changeFrequency: "yearly" as const },
+  { path: "/kanso-suites/Kyselova", priority: 0.9, changeFrequency: "monthly" as const },
 ];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({
-    url: "https://www.stillma.com" + route,
-    lastModified: new Date("2026-12-11"),
-    changeFrequency: route.includes("kyselova") ? "monthly" : "yearly",
-    priority: route === "" || route === "/cs" || route === "/de" ? 1 : route.includes("kyselova") ? 0.9 : 0.8,
-  }));
+  return pages.map((page) => {
+    const languages = {
+      en: origin.en + page.path,
+      "cs-CZ": origin.cs + page.path,
+      "de-DE": origin.de + page.path,
+      "x-default": origin.en + page.path,
+    };
+    return {
+      url: languages.en,
+      lastModified: new Date("2026-12-11T00:00:00.000Z"),
+      changeFrequency: page.changeFrequency,
+      priority: page.priority,
+      alternates: { languages },
+    };
+  });
 }
