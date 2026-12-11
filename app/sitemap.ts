@@ -12,13 +12,17 @@ const pages = [
   { path: "/kanso-suites/Kyselova", priority: 0.9, changeFrequency: "monthly" as const },
 ];
 
+function pageUrl(host: string, path: string) {
+  return host + (path === "/" ? "" : path);
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.map((page) => {
     const languages = {
-      en: origin.en + page.path,
-      "cs-CZ": origin.cs + page.path,
-      "de-DE": origin.de + page.path,
-      "x-default": origin.en + page.path,
+      en: pageUrl(origin.en, page.path),
+      "cs-CZ": pageUrl(origin.cs, page.path),
+      "de-DE": pageUrl(origin.de, page.path),
+      "x-default": pageUrl(origin.en, page.path),
     };
     return {
       url: languages.en,
