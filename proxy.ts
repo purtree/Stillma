@@ -57,6 +57,22 @@ export function proxy(request: NextRequest) {
   const locale = domainLocale[hostname];
 
   if (!locale) {
+    if (pathname === "/en" || pathname.startsWith("/en/")) {
+      const destination = request.nextUrl.clone();
+      destination.pathname = internalPath(routePath(stripLocale(pathname, "en")));
+      return NextResponse.rewrite(destination);
+    }
+
+    for (const language of ["cs", "de"] as const) {
+      if (pathname === `/${language}` || pathname.startsWith(`/${language}/`)) {
+        const childPath = routePath(stripLocale(pathname, language));
+        const destination = request.nextUrl.clone();
+        const normalized = internalPath(childPath);
+        destination.pathname = `/${language}${normalized === "/" ? "" : normalized}`;
+        return NextResponse.rewrite(destination);
+      }
+    }
+
     const canonical = routePath(pathname);
     if (canonical !== pathname) return redirectTo(request, hostname, canonical);
     const normalized = internalPath(pathname);
