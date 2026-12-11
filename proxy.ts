@@ -17,7 +17,7 @@ const localeDomain: Record<Locale, string> = {
   de: "www.stillma.de",
 };
 
-function stripLocale(pathname: string, locale: "cs" | "de") {
+function stripLocale(pathname: string, locale: Locale) {
   return pathname.slice(locale.length + 1) || "/";
 }
 
@@ -56,7 +56,21 @@ export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const locale = domainLocale[hostname];
 
-  if (!locale) return NextResponse.next();
+  if (!locale) {
+    const canonical = routePath(pathname);
+    if (canonical !== pathname) return redirectTo(request, hostname, canonical);
+    const normalized = internalPath(pathname);
+    if (normalized !== pathname) {
+      const destination = request.nextUrl.clone();
+      destination.pathname = normalized;
+      return NextResponse.rewrite(destination);
+    }
+    return NextResponse.next();
+  }
+
+  if (pathname === "/en" || pathname.startsWith("/en/")) {
+    return redirectTo(request, localeDomain.en, routePath(stripLocale(pathname, "en")));
+  }
 
   // Country-language prefixes are never exposed in public URLs.
   if (pathname === "/cs" || pathname.startsWith("/cs/")) {
