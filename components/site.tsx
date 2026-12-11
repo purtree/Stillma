@@ -11,16 +11,16 @@ const paths = {
 };
 
 const nav = {
-  en: { collection: "Apartments", property: "Kyselova 5", enquire: "Enquire" },
-  cs: { collection: "Apartmány", property: "Kyselova 5", enquire: "Poptat nájem" },
-  de: { collection: "Wohnungen", property: "Kyselova 5", enquire: "Anfrage" },
+  en: { collection: "Apartments", property: "Kyselova 5", enquire: "Enquire", main: "Main navigation", language: "Language" },
+  cs: { collection: "Apartmány", property: "Kyselova 5", enquire: "Poptat nájem", main: "Hlavní navigace", language: "Jazyk" },
+  de: { collection: "Wohnungen", property: "Kyselova 5", enquire: "Anfrage", main: "Hauptnavigation", language: "Sprache" },
 };
 
 type PageKind = "home" | "collection" | "property";
 const localePagePaths: Record<PageKind, Record<Locale, string>> = {
-  home: { en: "/", cs: "/cs", de: "/de" },
-  collection: { en: "/kanso-suites", cs: "/cs/kanso-suites", de: "/de/kanso-suites" },
-  property: { en: "/kanso-suites/kyselova-5", cs: "/cs/kanso-suites/kyselova-5", de: "/de/kanso-suites/kyselova-5" },
+  home: { en: "/en", cs: "/cs", de: "/de" },
+  collection: { en: "/en/kanso-suites", cs: "/cs/kanso-suites", de: "/de/kanso-suites" },
+  property: { en: "/en/kanso-suites/Kyselova", cs: "/cs/kanso-suites/Kyselova", de: "/de/kanso-suites/Kyselova" },
 };
 
 export function SiteHeader({ locale, dark = false, page = "home" }: { locale: Locale; dark?: boolean; page?: PageKind }) {
@@ -32,12 +32,12 @@ export function SiteHeader({ locale, dark = false, page = "home" }: { locale: Lo
       <Link href={p.home} className="st-wordmark" aria-label="STILLMA home">
         STILLMA <span>間</span>
       </Link>
-      <nav className="st-nav" aria-label="Main navigation">
+      <nav className="st-nav" aria-label={n.main}>
         <Link href={p.collection}>{n.collection}</Link>
         <Link href={p.property}>{n.property}</Link>
       </nav>
       <div className="st-header-end">
-        <div className="st-languages" aria-label="Language">
+        <div className="st-languages" aria-label={n.language}>
           <Link className={locale === "cs" ? "is-current" : ""} href={languagePaths.cs}>CZ</Link>
           <Link className={locale === "de" ? "is-current" : ""} href={languagePaths.de}>DE</Link>
           <Link className={locale === "en" ? "is-current" : ""} href={languagePaths.en}>EN</Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 import type { Locale } from "./site";
 
 const gallery = [
@@ -13,30 +13,64 @@ const gallery = [
 ] as const;
 
 const ui = {
-  cs: { close: "Zavřít galerii", previous: "Předchozí fotografie", next: "Následující fotografie", count: "z" },
-  de: { close: "Galerie schließen", previous: "Vorheriges Foto", next: "Nächstes Foto", count: "von" },
-  en: { close: "Close gallery", previous: "Previous photo", next: "Next photo", count: "of" },
+  cs: { close: "Zavřít galerii", previous: "Předchozí fotografie", next: "Následující fotografie", count: "z", open: "Otevřít fotografii" },
+  de: { close: "Galerie schließen", previous: "Vorheriges Foto", next: "Nächstes Foto", count: "von", open: "Foto öffnen" },
+  en: { close: "Close gallery", previous: "Previous photo", next: "Next photo", count: "of", open: "Open photo" },
 } as const;
 
 export function PhotoGallery({ locale }: { locale: Locale }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const touchStartX = useRef<number | null>(null);
   const labels = ui[locale];
+  const isOpen = activeIndex !== null;
   const current = activeIndex === null ? null : gallery[activeIndex];
   const name = (item: (typeof gallery)[number]) => item[locale];
 
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (!isOpen) return;
 
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActiveIndex(null);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setActiveIndex(null);
+        return;
+      }
       if (event.key === "ArrowLeft") {
+        event.preventDefault();
         setActiveIndex((value) => value === null ? null : (value + gallery.length - 1) % gallery.length);
+        return;
       }
       if (event.key === "ArrowRight") {
+        event.preventDefault();
         setActiveIndex((value) => value === null ? null : (value + 1) % gallery.length);
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusable = panelRef.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable?.length) {
+          event.preventDefault();
+          panelRef.current?.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -44,11 +78,21 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
+      (openerRef.current ?? previouslyFocused)?.focus();
+      openerRef.current = null;
     };
-  }, [activeIndex]);
+  }, [isOpen]);
 
   const step = (direction: -1 | 1) => {
     setActiveIndex((value) => value === null ? null : (value + direction + gallery.length) % gallery.length);
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return;
+    const distance = event.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (distance > 55) step(-1);
+    else if (distance < -55) step(1);
   };
 
   return (
@@ -63,8 +107,11 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
             <button
               type="button"
               className="st-photo-trigger"
-              onClick={() => setActiveIndex(index)}
-              aria-label={name(item)}
+              onClick={(event) => {
+                openerRef.current = event.currentTarget;
+                setActiveIndex(index);
+              }}
+              aria-label={labels.open + ": " + name(item)}
             >
               {index === 0 ? (
                 <img
@@ -94,17 +141,21 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
           className="st-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={name(current)}
+          aria-labelledby="st-lightbox-title"
           onClick={() => setActiveIndex(null)}
         >
-          <div className="st-lightbox-panel" onClick={(event) => event.stopPropagation()}>
+          <div className="st-lightbox-panel" ref={panelRef} tabIndex={-1} onClick={(event) => event.stopPropagation()}>
             <div className="st-lightbox-top">
-              <span>{name(current)}</span>
-              <span className="st-lightbox-counter">{activeIndex + 1} {labels.count} {gallery.length}</span>
-              <button type="button" className="st-lightbox-close" onClick={() => setActiveIndex(null)} aria-label={labels.close}>×</button>
+              <span id="st-lightbox-title">{name(current)}</span>
+              <span className="st-lightbox-counter" aria-live="polite">{activeIndex + 1} {labels.count} {gallery.length}</span>
+              <button ref={closeRef} type="button" className="st-lightbox-close" onClick={() => setActiveIndex(null)} aria-label={labels.close}>×</button>
             </div>
 
-            <div className="st-lightbox-stage">
+            <div
+              className="st-lightbox-stage"
+              onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
+              onTouchEnd={handleTouchEnd}
+            >
               <button type="button" className="st-lightbox-arrow st-lightbox-prev" onClick={() => step(-1)} aria-label={labels.previous}>‹</button>
               {activeIndex === 0 ? (
                 <img className="st-lightbox-image st-lightbox-image--hero" src="/images/living-room.webp" alt={name(current)} />
