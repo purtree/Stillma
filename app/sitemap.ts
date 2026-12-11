@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: "https://www.stillma.com" + route,
     lastModified: new Date("2026-12-11"),
-    changeFrequency: route.includes("kyselova") ? "monthly" : "quarterly",
+    changeFrequency: route.includes("kyselova") ? "monthly" : "yearly",
     priority: route === "" || route === "/cs" || route === "/de" ? 1 : route.includes("kyselova") ? 0.9 : 0.8,
   }));
 }
