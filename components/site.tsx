@@ -301,10 +301,16 @@ function PhotoGallery({ locale }: { locale: Locale }) {
     <div className="st-photo-grid" aria-label={label}>
       {gallery.map((item, index) => {
         const name = item[locale === "cs" ? 0 : locale === "de" ? 1 : 2];
-        return <figure className={"st-photo-card st-photo-card--" + index} key={index}>
-          <div className="st-photo" role="img" aria-label={name} style={{ backgroundPosition: item[3] }} />
-          <figcaption><span>0{index + 1}</span><strong>{name}</strong></figcaption>
-        </figure>;
+        return (
+          <figure className={"st-photo-card st-photo-card--" + index} key={name}>
+            {index === 0 ? (
+              <img className="st-photo st-photo--hero" src="/images/living-room.webp" alt={name} loading="lazy" decoding="async" />
+            ) : (
+              <div className="st-photo st-photo--tile" role="img" aria-label={name} style={{ backgroundPosition: item[3] }} />
+            )}
+            <figcaption><span>0{index + 1}</span><strong>{name}</strong></figcaption>
+          </figure>
+        );
       })}
     </div>
   );
