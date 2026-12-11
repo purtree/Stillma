@@ -287,12 +287,12 @@ export function KansoPage({ locale }: { locale: Locale }) {
 }
 
 const gallery = [
-  ["living-room.webp", "Obývací pokoj", "Wohnbereich", "Living room"],
-  ["kitchen-dining.webp", "Kuchyně a jídelna", "Küche und Essbereich", "Kitchen and dining"],
-  ["bedroom.webp", "Ložnice", "Schlafzimmer", "Bedroom"],
-  ["sauna.webp", "Soukromá infrasauna", "Private Infrarotsauna", "Private infrared sauna"],
-  ["bathroom-suite.webp", "Koupelna", "Badezimmer", "Bathroom"],
-  ["balcony.webp", "Balkon", "Balkon", "Balcony"],
+  ["Obývací pokoj", "Wohnbereich", "Living room", "0% 0%"],
+  ["Kuchyně a jídelna", "Küche und Essbereich", "Kitchen and dining", "50% 0%"],
+  ["Ložnice", "Schlafzimmer", "Bedroom", "100% 0%"],
+  ["Soukromá infrasauna", "Private Infrarotsauna", "Private infrared sauna", "0% 100%"],
+  ["Koupelna", "Badezimmer", "Bathroom", "50% 100%"],
+  ["Balkon", "Balkon", "Balcony", "100% 100%"],
 ] as const;
 
 function PhotoGallery({ locale }: { locale: Locale }) {
@@ -300,15 +300,9 @@ function PhotoGallery({ locale }: { locale: Locale }) {
   return (
     <div className="st-photo-grid" aria-label={label}>
       {gallery.map((item, index) => {
-        const name = item[locale === "cs" ? 1 : locale === "de" ? 2 : 3];
-        return <figure className={"st-photo-card st-photo-card--" + index} key={item[0]}>
-          <img
-            className="st-photo"
-            src={"/images/" + item[0]}
-            alt={name}
-            loading="lazy"
-            decoding="async"
-          />
+        const name = item[locale === "cs" ? 0 : locale === "de" ? 1 : 2];
+        return <figure className={"st-photo-card st-photo-card--" + index} key={index}>
+          <div className="st-photo" role="img" aria-label={name} style={{ backgroundPosition: item[3] }} />
           <figcaption><span>0{index + 1}</span><strong>{name}</strong></figcaption>
         </figure>;
       })}
