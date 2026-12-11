@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AvailabilityCalendar } from "./availability-calendar";
+import { PhotoGallery } from "./photo-gallery";
 
 export type Locale = "en" | "cs" | "de";
 
@@ -286,35 +287,7 @@ export function KansoPage({ locale }: { locale: Locale }) {
   );
 }
 
-const gallery = [
-  ["Obývací pokoj", "Wohnbereich", "Living room", "0% 0%"],
-  ["Kuchyně a jídelna", "Küche und Essbereich", "Kitchen and dining", "50% 0%"],
-  ["Ložnice", "Schlafzimmer", "Bedroom", "100% 0%"],
-  ["Soukromá infrasauna", "Private Infrarotsauna", "Private infrared sauna", "0% 100%"],
-  ["Koupelna", "Badezimmer", "Bathroom", "50% 100%"],
-  ["Balkon", "Balkon", "Balcony", "100% 100%"],
-] as const;
 
-function PhotoGallery({ locale }: { locale: Locale }) {
-  const label = locale === "cs" ? "Fotografie apartmánu Kyselova 5" : locale === "de" ? "Fotos des Apartments Kyselova 5" : "Photographs of the Kyselova 5 apartment";
-  return (
-    <div className="st-photo-grid" aria-label={label}>
-      {gallery.map((item, index) => {
-        const name = item[locale === "cs" ? 0 : locale === "de" ? 1 : 2];
-        return (
-          <figure className={"st-photo-card st-photo-card--" + index} key={name}>
-            {index === 0 ? (
-              <img className="st-photo st-photo--hero" src="/images/living-room.webp" alt={name} loading="lazy" decoding="async" />
-            ) : (
-              <div className="st-photo st-photo--tile" role="img" aria-label={name} style={{ backgroundPosition: item[3] }} />
-            )}
-            <figcaption><span>0{index + 1}</span><strong>{name}</strong></figcaption>
-          </figure>
-        );
-      })}
-    </div>
-  );
-}
 
 const propertyCopy = {
   en: {
