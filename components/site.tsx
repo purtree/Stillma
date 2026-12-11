@@ -12,7 +12,7 @@ const paths = {
 const nav = {
   en: { collection: "Apartments", property: "Kyselova 5", enquire: "Enquire" },
   cs: { collection: "Apartmány", property: "Kyselova 5", enquire: "Poptat nájem" },
-  de: { collection: "Apartments", property: "Kyselova 5", enquire: "Anfrage" },
+  de: { collection: "Wohnungen", property: "Kyselova 5", enquire: "Anfrage" },
 };
 
 type PageKind = "home" | "collection" | "property";
@@ -145,7 +145,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <a className="st-text-link-light" href="#approach">{c.secondary}</a>
             </div>
           </div>
-          <div className="st-hero-index"><span>01</span><i /> PRAGUE · LONGER LIVING</div>
+          <div className="st-hero-index"><span>01</span><i /> {locale === "cs" ? "PRAHA · NÁJEM NA MĚSÍC I DÉLE" : locale === "de" ? "PRAG · LANGZEITMIETE" : "PRAGUE · LONGER LIVING"}</div>
           <div className="st-hero-vertical">STILLMA / 間</div>
         </section>
 
@@ -170,7 +170,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
 
         <section className="st-section st-quiet-note">
-          <div className="st-section-number">02 — KANSO PRINCIPLE</div>
+          <div className="st-section-number">02 — {locale === "cs" ? "PRINCIP KANSO" : locale === "de" ? "DAS KANSO-PRINZIP" : "THE KANSO PRINCIPLE"}</div>
           <h2>{c.termsTitle}</h2>
           <p>{c.termsText}</p>
           <Link className="st-link-dark" href={p.property + "#rental-terms"}>{c.secondary}<span>↗</span></Link>
@@ -231,7 +231,7 @@ export function KansoPage({ locale }: { locale: Locale }) {
           <Link className="st-link-light" href={p.property}>{c.cta}<span>↗</span></Link>
         </section>
         <section className="st-section st-kanso-intro">
-          <div className="st-section-number">01 — THE IDEA</div>
+          <div className="st-section-number">01 — {locale === "cs" ? "MYŠLENKA" : locale === "de" ? "DIE IDEE" : "THE IDEA"}</div>
           <h2>{c.blockTitle}</h2>
           <p>{c.blockText}</p>
         </section>
@@ -242,7 +242,7 @@ export function KansoPage({ locale }: { locale: Locale }) {
         </section>
         <section className="st-kanso-rent">
           <div className="st-kanso-rent-photo" role="img" aria-label="Details of the Kanso Suites interior" />
-          <div><div className="st-eyebrow">01 / KYS ELOVA · PRAGUE 8</div><h2>{c.rentTitle}</h2><p>{c.rentText}</p><Link className="st-link-dark" href={p.property}>{c.cta}<span>↗</span></Link></div>
+          <div><div className="st-eyebrow">{locale === "cs" ? "01 / KYSELOVA · PRAHA 8" : locale === "de" ? "01 / KYSELOVA · PRAG 8" : "01 / KYSELOVA · PRAGUE 8"}</div><h2>{c.rentTitle}</h2><p>{c.rentText}</p><Link className="st-link-dark" href={p.property}>{c.cta}<span>↗</span></Link></div>
         </section>
       </main>
       <SiteFooter locale={locale} />
@@ -378,7 +378,7 @@ export function PropertyPage({ locale }: { locale: Locale }) {
         </section>
 
         <section className="st-gallery-section">
-          <div className="st-gallery-heading"><div><div className="st-eyebrow">KANSO / 001 · PHOTOGRAPHY</div><h2>{locale === "cs" ? "Pohled dovnitř." : locale === "de" ? "Ein Blick hinein." : "A closer look."}</h2></div><p>{locale === "cs" ? "Skutečný prostor, skutečné materiály. Bez ilustračních fotografií." : locale === "de" ? "Der echte Raum, echte Materialien. Keine Symbolfotos." : "The actual space, real materials. No stock imagery."}</p></div>
+          <div className="st-gallery-heading"><div><div className="st-eyebrow">{locale === "cs" ? "KANSO / 001 · FOTOGRAFIE" : locale === "de" ? "KANSO / 001 · FOTOGRAFIEN" : "KANSO / 001 · PHOTOGRAPHY"}</div><h2>{locale === "cs" ? "Pohled dovnitř." : locale === "de" ? "Ein Blick hinein." : "A closer look."}</h2></div><p>{locale === "cs" ? "Skutečný prostor, skutečné materiály. Bez ilustračních fotografií." : locale === "de" ? "Der echte Raum, echte Materialien. Keine Symbolfotos." : "The actual space, real materials. No stock imagery."}</p></div>
           <PhotoGallery locale={locale} />
         </section>
 
@@ -389,7 +389,7 @@ export function PropertyPage({ locale }: { locale: Locale }) {
         </section>
 
         <section className="st-pricing" id="pricing">
-          <div className="st-pricing-side"><div className="st-eyebrow">KANSO SUITES · MONTHLY RENT</div><h2>{c.priceTitle}</h2><p>{c.priceLead}</p><p className="st-price-location">{locale === "cs" ? "Kyselova 5 · Praha 8 · 25,44 m²" : locale === "de" ? "Kyselova 5 · Prag 8 · 25,44 m²" : "Kyselova 5 · Prague 8 · 25.44 m²"}</p></div>
+          <div className="st-pricing-side"><div className="st-eyebrow">{locale === "cs" ? "KANSO SUITES · MĚSÍČNÍ NÁJEM" : locale === "de" ? "KANSO SUITES · MONATLICHE MIETE" : "KANSO SUITES · MONTHLY RENT"}</div><h2>{c.priceTitle}</h2><p>{c.priceLead}</p><p className="st-price-location">{locale === "cs" ? "Kyselova 5 · Praha 8 · 25,44 m²" : locale === "de" ? "Kyselova 5 · Prag 8 · 25,44 m²" : "Kyselova 5 · Prague 8 · 25.44 m²"}</p></div>
           <div className="st-price-table">
             {c.priceRows.map((row, i) => <div className={"st-price-row" + (i === 0 ? " st-price-row--first" : "")} key={row[0]}><span>{row[0]}</span><strong>{row[1]}</strong><small>{row[2]}</small></div>)}
             <p>{c.priceNote}</p>
@@ -397,7 +397,7 @@ export function PropertyPage({ locale }: { locale: Locale }) {
         </section>
 
         <section className="st-calendar-section" id="availability">
-          <div><div className="st-eyebrow">KANSO / 001 · AVAILABILITY REQUEST</div><h2>{c.calendarTitle}</h2><p>{c.calendarText}</p></div>
+          <div><div className="st-eyebrow">{locale === "cs" ? "KANSO / 001 · POPTÁVKA TERMÍNU" : locale === "de" ? "KANSO / 001 · MIETANFRAGE" : "KANSO / 001 · AVAILABILITY REQUEST"}</div><h2>{c.calendarTitle}</h2><p>{c.calendarText}</p></div>
           <AvailabilityCalendar locale={locale} />
         </section>
 
