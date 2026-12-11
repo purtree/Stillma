@@ -1,3 +1,3 @@
 import { HomePage } from "@/components/site";
-export const metadata = { title: "Furnished residential rentals in Prague", description: "STILLMA and Kanso Suites — fully furnished homes for monthly and longer residential rent.", alternates: { canonical: "/", languages: { en: "/", cs: "/cs", de: "/de" } } };
+export const metadata = { title: "STILLMA — Experience less. Live more.", description: "A group of brands and ventures guided by circular economy, sustainability and purposeful simplicity. Roots dating back to 2001.", alternates: { canonical: "/", languages: { en: "/", cs: "/cs", de: "/de" } } };
 export default function Page() { return <HomePage locale="en" />; }
