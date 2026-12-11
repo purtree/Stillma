@@ -44,11 +44,17 @@ function redirectTo(request: NextRequest, host: string, pathname: string) {
   return NextResponse.redirect(destination, 308);
 }
 
-function rewriteToLocale(request: NextRequest, locale: "cs" | "de", pathname: string) {
+function rewriteWithLocale(request: NextRequest, locale: Locale, pathname: string) {
   const destination = request.nextUrl.clone();
+  destination.pathname = pathname;
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-stillma-locale", locale);
+  return NextResponse.rewrite(destination, { request: { headers: requestHeaders } });
+}
+
+function rewriteToLocale(request: NextRequest, locale: "cs" | "de", pathname: string) {
   const path = internalPath(pathname);
-  destination.pathname = `/${locale}${path === "/" ? "" : path}`;
-  return NextResponse.rewrite(destination);
+  return rewriteWithLocale(request, locale, `/${locale}${path === "/" ? "" : path}`);
 }
 
 export function proxy(request: NextRequest) {
@@ -58,18 +64,14 @@ export function proxy(request: NextRequest) {
 
   if (!locale) {
     if (pathname === "/en" || pathname.startsWith("/en/")) {
-      const destination = request.nextUrl.clone();
-      destination.pathname = internalPath(routePath(stripLocale(pathname, "en")));
-      return NextResponse.rewrite(destination);
+      return rewriteWithLocale(request, "en", internalPath(routePath(stripLocale(pathname, "en"))));
     }
 
     for (const language of ["cs", "de"] as const) {
       if (pathname === `/${language}` || pathname.startsWith(`/${language}/`)) {
         const childPath = routePath(stripLocale(pathname, language));
-        const destination = request.nextUrl.clone();
         const normalized = internalPath(childPath);
-        destination.pathname = `/${language}${normalized === "/" ? "" : normalized}`;
-        return NextResponse.rewrite(destination);
+        return rewriteWithLocale(request, language, `/${language}${normalized === "/" ? "" : normalized}`);
       }
     }
 
@@ -77,9 +79,7 @@ export function proxy(request: NextRequest) {
     if (canonical !== pathname) return redirectTo(request, hostname, canonical);
     const normalized = internalPath(pathname);
     if (normalized !== pathname) {
-      const destination = request.nextUrl.clone();
-      destination.pathname = normalized;
-      return NextResponse.rewrite(destination);
+      return rewriteWithLocale(request, "en", normalized);
     }
     return NextResponse.next();
   }

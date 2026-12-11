@@ -24,7 +24,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const requestHeaders = await headers();
   const rawHost = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
   const hostname = rawHost.split(",")[0].trim().split(":")[0].toLowerCase();
-  const language = hostname.endsWith(".cz") ? "cs" : hostname.endsWith(".de") ? "de" : "en";
+  const routedLanguage = requestHeaders.get("x-stillma-locale");
+  const language = routedLanguage === "cs" || routedLanguage === "de" || routedLanguage === "en"
+    ? routedLanguage
+    : hostname.endsWith(".cz") ? "cs" : hostname.endsWith(".de") ? "de" : "en";
 
   return <html lang={language}><body>{children}</body></html>;
 }
