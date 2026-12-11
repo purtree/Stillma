@@ -1,5 +1,4 @@
-import ComingSoon from "@/components/ComingSoon";
-
-export default function Home() {
-  return <ComingSoon />;
-}
+import { HomePage } from "@/components/site";
+import { buildPageMetadata } from "@/app/seo";
+export const metadata = buildPageMetadata("en", "home");
+export default function Page() { return <HomePage locale="en" />; }
