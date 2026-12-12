@@ -17,16 +17,29 @@ const nav = {
 };
 
 type PageKind = "home" | "collection" | "property";
-const localePagePaths: Record<PageKind, Record<Locale, string>> = {
-  home: { en: "/en", cs: "/cs", de: "/de" },
-  collection: { en: "/en/kanso-suites", cs: "/cs/kanso-suites", de: "/de/kanso-suites" },
-  property: { en: "/en/kanso-suites/Kyselova", cs: "/cs/kanso-suites/Kyselova", de: "/de/kanso-suites/Kyselova" },
+const localeHosts: Record<Locale, string> = {
+  en: "https://www.stillma.com",
+  cs: "https://www.stillma.cz",
+  de: "https://www.stillma.de",
 };
+
+const localePagePaths: Record<PageKind, Record<Locale, string>> = {
+  home: { en: "/", cs: "/", de: "/" },
+  collection: { en: "/kanso-suites", cs: "/kanso-suites", de: "/kanso-suites" },
+  property: {
+    en: "/kanso-suites/Kyselova",
+    cs: "/kanso-suites/Kyselova",
+    de: "/kanso-suites/Kyselova",
+  },
+};
+
+function localeUrl(page: PageKind, locale: Locale) {
+  return `${localeHosts[locale]}${localePagePaths[page][locale]}`;
+}
 
 export function SiteHeader({ locale, dark = false, page = "home" }: { locale: Locale; dark?: boolean; page?: PageKind }) {
   const p = paths[locale];
   const n = nav[locale];
-  const languagePaths = localePagePaths[page];
   return (
     <header className={"st-header" + (dark ? " st-header--dark" : "")}>
       <Link href={p.home} className="st-wordmark" aria-label="STILLMA home">
@@ -38,9 +51,9 @@ export function SiteHeader({ locale, dark = false, page = "home" }: { locale: Lo
       </nav>
       <div className="st-header-end">
         <div className="st-languages" aria-label={n.language}>
-          <Link className={locale === "cs" ? "is-current" : ""} href={languagePaths.cs}>CZ</Link>
-          <Link className={locale === "de" ? "is-current" : ""} href={languagePaths.de}>DE</Link>
-          <Link className={locale === "en" ? "is-current" : ""} href={languagePaths.en}>EN</Link>
+          <a className={locale === "cs" ? "is-current" : ""} href={localeUrl(page, "cs")}>CZ</a>
+          <a className={locale === "de" ? "is-current" : ""} href={localeUrl(page, "de")}>DE</a>
+          <a className={locale === "en" ? "is-current" : ""} href={localeUrl(page, "en")}>EN</a>
         </div>
         <Link className="st-header-cta" href={p.property + "#availability"}>{n.enquire}<span>↗</span></Link>
       </div>
@@ -297,8 +310,8 @@ const propertyCopy = {
     facts: [["65 m²", "Interior area"], ["3+1", "Layout"], ["Balcony", "Outdoor space"], ["Infrared sauna", "Private relaxation"]],
     introLabel: "Room to settle in",
     introTitle: "Comfort, privacy.<br />Everything close by.",
-    introText: "Kyselova 5 is a generous 65 m² apartment in Prague 8, close to the metro. Its 3+1 layout offers separate rooms for privacy and shared time, while the balcony and private infrared sauna add space to unwind. The apartment is completely furnished and prepared for everyday living from the day you arrive.",
-    features: [["Space", "A 3+1 layout with separate rooms for rest, work and time together."], ["Kitchen", "A separate kitchen and dining area, equipped for everyday use."], ["Sauna", "A private infrared sauna for a quiet moment to recharge."], ["Balcony", "A balcony that extends the living space outdoors."], ["Furnished", "Completely furnished and equipped, ready to move into."], ["Location", "A practical Prague 8 address close to the metro."]],
+    introText: "Kyselova 5 is a generous 65 m² apartment in Prague 8, close to the metro. Its 3+1 layout offers separate rooms for privacy and shared time, while the balcony and private infrared sauna add space to unwind. A separate room also works as a quiet workspace and relaxation room, with a desk, laptop and comfortable armchair. The apartment is completely furnished and prepared for everyday living from the day you arrive.",
+    features: [["Work & relax", "A separate room with a desk, laptop workspace and a comfortable armchair for focused work or quiet downtime."], ["Kitchen", "A separate kitchen and dining area, equipped for everyday use."], ["Sauna", "A private infrared sauna for a quiet moment to recharge."], ["Balcony", "A balcony that extends the living space outdoors."], ["Furnished", "Completely furnished and equipped, ready to move into."], ["Location", "A practical Prague 8 address close to the metro."]],
     priceTitle: "A fully equipped apartment by the metro.",
     priceLead: "Monthly rent starts at CZK 39,990, including services. Longer stays and individual terms are arranged by agreement.",
     priceRows: [["From CZK 39,990", "per month · services included", "longer stays by agreement"]],
@@ -319,8 +332,8 @@ const propertyCopy = {
     facts: [["65 m²", "Podlahová plocha"], ["3+1", "Dispozice"], ["Balkon", "Venkovní prostor"], ["Infrasauna", "Soukromý relax"]],
     introLabel: "Prostor, kde se zabydlíte",
     introTitle: "Pohodlí, soukromí.<br />Vše na dosah.",
-    introText: "Kyselova 5 nabízí 65 m² prostoru v Praze 8, v blízkosti metra. Dispozice 3+1 přináší oddělené místnosti pro soukromí, práci i společný čas. Balkon a vlastní infrasauna přidávají místo k odpočinku. Apartmán je kompletně zařízený a vybavený, připravený pro každodenní život od prvního dne.",
-    features: [["Prostor", "Dispozice 3+1 nabízí samostatné místnosti pro odpočinek, práci i společný čas."], ["Kuchyně", "Oddělená kuchyň s jídelním prostorem a vybavením pro běžný provoz."], ["Infrasauna", "Vlastní infrasauna pro chvíle klidu a odpočinku."], ["Balkon", "Balkon rozšiřuje obytný prostor o příjemné místo venku."], ["Vybavení", "Kompletně zařízeno a vybaveno, připraveno k nastěhování."], ["Lokalita", "Praktická adresa v Praze 8 v blízkosti metra."]],
+    introText: "Kyselova 5 nabízí 65 m² prostoru v Praze 8, v blízkosti metra. Dispozice 3+1 přináší oddělené místnosti pro soukromí, práci i společný čas. Samostatný pokoj poslouží také jako pracovna a relaxační místnost – s pracovním stolkem, notebookem a pohodlným křeslem. Balkon a vlastní infrasauna přidávají místo k odpočinku. Apartmán je kompletně zařízený a vybavený, připravený pro každodenní život od prvního dne.",
+    features: [["Pracovna / relax", "Samostatný pokoj s pracovním stolkem, notebookem a pohodlným křeslem pro soustředěnou práci i odpočinek."], ["Kuchyně", "Oddělená kuchyň s jídelním prostorem a vybavením pro běžný provoz."], ["Infrasauna", "Vlastní infrasauna pro chvíle klidu a odpočinku."], ["Balkon", "Balkon rozšiřuje obytný prostor o příjemné místo venku."], ["Vybavení", "Kompletně zařízeno a vybaveno, připraveno k nastěhování."], ["Lokalita", "Praktická adresa v Praze 8 v blízkosti metra."]],
     priceTitle: "Plně vybavený apartmán u metra.",
     priceLead: "Měsíční nájemné od 39 990 Kč včetně služeb. Delší pobyty a individuální podmínky sjednáváme po dohodě.",
     priceRows: [["Od 39 990 Kč", "měsíčně · včetně služeb", "delší pobyty po dohodě"]],
@@ -341,8 +354,8 @@ const propertyCopy = {
     facts: [["65 m²", "Wohnfläche"], ["3+1", "Grundriss"], ["Balkon", "Außenbereich"], ["Infrarotsauna", "Private Entspannung"]],
     introLabel: "Raum zum Ankommen",
     introTitle: "Komfort, Privatsphäre.<br />Alles in Reichweite.",
-    introText: "Kyselova 5 bietet 65 m² Wohnraum in Prag 8, nahe der Metro. Der 3+1-Grundriss schafft getrennte Räume für Privatsphäre, Arbeit und gemeinsame Zeit. Balkon und private Infrarotsauna bieten zusätzlichen Raum zum Entspannen. Das Apartment ist vollständig möbliert und für den Alltag vom ersten Tag an vorbereitet.",
-    features: [["Raum", "Eine 3+1-Aufteilung mit separaten Zimmern für Erholung, Arbeit und gemeinsame Zeit."], ["Küche", "Eine separate Küche mit Essbereich und Ausstattung für den Alltag."], ["Infrarotsauna", "Eine private Infrarotsauna für ruhige Momente und Erholung."], ["Balkon", "Der Balkon erweitert den Wohnraum um einen Platz im Freien."], ["Ausstattung", "Vollständig möbliert und ausgestattet, sofort bezugsbereit."], ["Lage", "Eine praktische Adresse in Prag 8, nahe der Metro."]],
+    introText: "Kyselova 5 bietet 65 m² Wohnraum in Prag 8, nahe der Metro. Der 3+1-Grundriss schafft getrennte Räume für Privatsphäre, Arbeit und gemeinsame Zeit. Ein separates Zimmer eignet sich auch als ruhiger Arbeits- und Entspannungsraum – mit Schreibtisch, Laptop und bequemem Sessel. Balkon und private Infrarotsauna bieten zusätzlichen Raum zum Entspannen. Das Apartment ist vollständig möbliert und für den Alltag vom ersten Tag an vorbereitet.",
+    features: [["Arbeiten & entspannen", "Ein separates Zimmer mit Schreibtisch, Laptop-Arbeitsplatz und bequemem Sessel zum Arbeiten und Entspannen."], ["Küche", "Eine separate Küche mit Essbereich und Ausstattung für den Alltag."], ["Infrarotsauna", "Eine private Infrarotsauna für ruhige Momente und Erholung."], ["Balkon", "Der Balkon erweitert den Wohnraum um einen Platz im Freien."], ["Ausstattung", "Vollständig möbliert und ausgestattet, sofort bezugsbereit."], ["Lage", "Eine praktische Adresse in Prag 8, nahe der Metro."]],
     priceTitle: "Ein komplett ausgestattetes Apartment an der Metro.",
     priceLead: "Die monatliche Miete beginnt bei 39.990 CZK inklusive Services. Längere Aufenthalte und individuelle Bedingungen nach Vereinbarung.",
     priceRows: [["Ab 39.990 CZK", "pro Monat · inklusive Services", "längere Aufenthalte nach Vereinbarung"]],
@@ -402,7 +415,7 @@ export function PropertyPage({ locale }: { locale: Locale }) {
         </section>
 
         <section className="st-pricing" id="pricing">
-          <div className="st-pricing-side"><div className="st-eyebrow">{locale === "cs" ? "KANSO SUITES · MĚSÍČNÍ NÁJEM" : locale === "de" ? "KANSO SUITES · MONATLICHE MIETE" : "KANSO SUITES · MONTHLY RENT"}</div><h2>{c.priceTitle}</h2><p>{c.priceLead}</p><p className="st-price-location">{locale === "cs" ? "Kyselova 5 · Praha 8 · 65 m² · 3+1" : locale === "de" ? "Kyselova 5 · Prag 8 · 65 m² · 3+1" : "Kyselova 5 · Prague 8 · 65 m² · 3+1"}</p></div>
+          <div className="st-pricing-side"><div className="st-eyebrow">{locale === "cs" ? "KANSO SUITES · MĚSÍČNÍ NÁJEM" : locale === "de" ? "KANSO SUITES · MONATLICHE MIETE" : "KANSO SUITES · MONTHLY RENT"}</div><h2>{c.priceTitle}</h2><p>{c.priceLead}</p><p className="st-price-location">{locale === "cs" ? "Kyselova 5 · Praha 8 · 65 m² · 3+1" : locale === "de" ? "Kyselova 5 · Prag 8 · 65 m² · 3+1" : "Kyselova 5 · Prague 8 · 65 m² · 3+1"}</p><a className="st-link-dark" href="https://www.google.com/maps/search/?api=1&query=Kyselova%205%2C%20Praha%208" target="_blank" rel="noopener noreferrer">{locale === "cs" ? "Zobrazit polohu na mapě" : locale === "de" ? "Standort auf der Karte ansehen" : "View location on map"}<span>↗</span></a></div>
           <div className="st-price-table">
             {c.priceRows.map((row, i) => <div className={"st-price-row" + (i === 0 ? " st-price-row--first" : "")} key={row[0]}><span>{row[0]}</span><strong>{row[1]}</strong><small>{row[2]}</small></div>)}
             <p>{c.priceNote}</p>
