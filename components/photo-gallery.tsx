@@ -4,12 +4,12 @@ import { useEffect, useRef, useState, type TouchEvent } from "react";
 import type { Locale } from "./site";
 
 const gallery = [
-  { cs: "Obývací pokoj", de: "Wohnbereich", en: "Living room", position: "0% 0%" },
-  { cs: "Kuchyně a jídelna", de: "Küche und Essbereich", en: "Kitchen and dining", position: "50% 0%" },
-  { cs: "Ložnice", de: "Schlafzimmer", en: "Bedroom", position: "100% 0%" },
-  { cs: "Soukromá infrasauna", de: "Private Infrarotsauna", en: "Private infrared sauna", position: "0% 100%" },
-  { cs: "Koupelna", de: "Badezimmer", en: "Bathroom", position: "50% 100%" },
-  { cs: "Balkon", de: "Balkon", en: "Balcony", position: "100% 100%" },
+  { cs: "Obývací pokoj", de: "Wohnbereich", en: "Living room", src: "/images/living-room.avif" },
+  { cs: "Kuchyně a jídelna", de: "Küche und Essbereich", en: "Kitchen and dining", src: "/images/kitchen-dining.avif" },
+  { cs: "Ložnice", de: "Schlafzimmer", en: "Bedroom", src: "/images/bedroom.avif" },
+  { cs: "Soukromá infrasauna", de: "Private Infrarotsauna", en: "Private infrared sauna", src: "/images/sauna.avif" },
+  { cs: "Koupelna", de: "Badezimmer", en: "Bathroom", src: "/images/bathroom-suite.avif" },
+  { cs: "Balkon", de: "Balkon", en: "Balcony", src: "/images/balcony.avif" },
 ] as const;
 
 const ui = {
@@ -113,22 +113,13 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
               }}
               aria-label={labels.open + ": " + name(item)}
             >
-              {index === 0 ? (
-                <img
-                  className="st-photo st-photo--hero"
-                  src="/images/living-room.webp"
-                  alt={name(item)}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <span
-                  className="st-photo st-photo--tile"
-                  role="img"
-                  aria-label={name(item)}
-                  style={{ backgroundPosition: item.position }}
-                />
-              )}
+              <img
+                className={"st-photo " + (index === 0 ? "st-photo--hero" : "st-photo--tile")}
+                src={item.src}
+                alt={name(item)}
+                loading="lazy"
+                decoding="async"
+              />
               <span className="st-photo-zoom" aria-hidden="true">↗</span>
             </button>
             <figcaption><span>0{index + 1}</span><strong>{name(item)}</strong></figcaption>
@@ -157,16 +148,11 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
               onTouchEnd={handleTouchEnd}
             >
               <button type="button" className="st-lightbox-arrow st-lightbox-prev" onClick={() => step(-1)} aria-label={labels.previous}>‹</button>
-              {activeIndex === 0 ? (
-                <img className="st-lightbox-image st-lightbox-image--hero" src="/images/living-room.webp" alt={name(current)} />
-              ) : (
-                <div
-                  className="st-lightbox-image st-lightbox-image--tile"
-                  role="img"
-                  aria-label={name(current)}
-                  style={{ backgroundPosition: current.position }}
-                />
-              )}
+              <img
+                className={"st-lightbox-image " + (activeIndex === 0 ? "st-lightbox-image--hero" : "st-lightbox-image--tile")}
+                src={current.src}
+                alt={name(current)}
+              />
               <button type="button" className="st-lightbox-arrow st-lightbox-next" onClick={() => step(1)} aria-label={labels.next}>›</button>
             </div>
 
@@ -180,11 +166,7 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
                   aria-label={name(item)}
                   aria-current={index === activeIndex ? "true" : undefined}
                 >
-                  {index === 0 ? (
-                    <img src="/images/living-room.webp" alt="" />
-                  ) : (
-                    <span style={{ backgroundPosition: item.position }} />
-                  )}
+                  <img src={item.src} alt="" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>
