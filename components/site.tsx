@@ -76,7 +76,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       </div>
       <div className="st-footer-right">
         <span>{copy.note}</span>
-        <Link href={p.property + "#rental-terms"}>{copy.terms} ↗</Link>
+        <a href={localeUrl("home", locale) + "#approach"}>{copy.terms} ↗</a>
         <small>© 2026 STILLMA</small>
       </div>
     </footer>
@@ -221,7 +221,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="st-section-number">02 — {locale === "cs" ? "PRINCIP KANSO" : locale === "de" ? "DAS KANSO-PRINZIP" : "THE KANSO PRINCIPLE"}</div>
           <h2>{c.termsTitle}</h2>
           <p>{c.termsText}</p>
-          <Link className="st-link-dark" href={p.property + "#rental-terms"}>{c.secondary}<span>↗</span></Link>
+          <a className="st-link-dark" href={localeUrl("home", locale) + "#approach"}>{c.secondary}<span>↗</span></a>
         </section>
       </main>
       <SiteFooter locale={locale} />
