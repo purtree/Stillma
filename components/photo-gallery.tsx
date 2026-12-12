@@ -4,12 +4,16 @@ import { useEffect, useRef, useState, type TouchEvent } from "react";
 import type { Locale } from "./site";
 
 const gallery = [
-  { cs: "Obývací pokoj", de: "Wohnbereich", en: "Living room", position: "0% 0%" },
-  { cs: "Kuchyně a jídelna", de: "Küche und Essbereich", en: "Kitchen and dining", position: "50% 0%" },
-  { cs: "Ložnice", de: "Schlafzimmer", en: "Bedroom", position: "100% 0%" },
-  { cs: "Soukromá infrasauna", de: "Private Infrarotsauna", en: "Private infrared sauna", position: "0% 100%" },
-  { cs: "Koupelna", de: "Badezimmer", en: "Bathroom", position: "50% 100%" },
-  { cs: "Balkon", de: "Balkon", en: "Balcony", position: "100% 100%" },
+  { src: "/images/kyselova-living-room.webp", cs: "Obývací pokoj", de: "Wohnbereich", en: "Living room", orientation: "landscape" },
+  { src: "/images/living-room.webp", cs: "Obývací pokoj z druhého pohledu", de: "Wohnbereich aus einem anderen Blickwinkel", en: "Living room, another view", orientation: "landscape" },
+  { src: "/images/kyselova-kitchen.webp", cs: "Kuchyně a jídelna", de: "Küche und Essbereich", en: "Kitchen and dining", orientation: "landscape" },
+  { src: "/images/kyselova-bedroom.webp", cs: "Ložnice", de: "Schlafzimmer", en: "Bedroom", orientation: "landscape" },
+  { src: "/images/kyselova-balcony.webp", cs: "Balkon", de: "Balkon", en: "Balcony", orientation: "landscape" },
+  { src: "/images/kyselova-bathroom.webp", cs: "Koupelna", de: "Badezimmer", en: "Bathroom", orientation: "landscape" },
+  { src: "/images/kyselova-sauna.webp", cs: "Soukromá infrasauna", de: "Private Infrarotsauna", en: "Private infrared sauna", orientation: "portrait" },
+  { src: "/images/kyselova-bathroom-vanity.webp", cs: "Umyvadlo a koupelnové detaily", de: "Waschtisch und Baddetails", en: "Vanity and bathroom details", orientation: "portrait" },
+  { src: "/images/kyselova-wc.webp", cs: "Samostatná toaleta", de: "Separates WC", en: "Separate WC", orientation: "portrait" },
+  { src: "/images/kyselova-entry.webp", cs: "Vstupní chodba", de: "Eingangsbereich", en: "Entrance hall", orientation: "portrait" },
 ] as const;
 
 const ui = {
@@ -103,7 +107,7 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
         "Photographs of the Kyselova 5 apartment"
       }>
         {gallery.map((item, index) => (
-          <figure className={"st-photo-card st-photo-card--" + index} key={item.en}>
+          <figure className={"st-photo-card st-photo-card--" + index + (item.orientation === "portrait" ? " is-portrait" : "")} key={item.src}>
             <button
               type="button"
               className="st-photo-trigger"
@@ -113,25 +117,16 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
               }}
               aria-label={labels.open + ": " + name(item)}
             >
-              {index === 0 ? (
-                <img
-                  className="st-photo st-photo--hero"
-                  src="/images/living-room.webp"
-                  alt={name(item)}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <span
-                  className="st-photo st-photo--tile"
-                  role="img"
-                  aria-label={name(item)}
-                  style={{ backgroundPosition: item.position }}
-                />
-              )}
+              <img
+                className="st-photo"
+                src={item.src}
+                alt={name(item)}
+                loading={index < 3 ? "eager" : "lazy"}
+                decoding="async"
+              />
               <span className="st-photo-zoom" aria-hidden="true">↗</span>
             </button>
-            <figcaption><span>0{index + 1}</span><strong>{name(item)}</strong></figcaption>
+            <figcaption><span>{String(index + 1).padStart(2, "0")}</span><strong>{name(item)}</strong></figcaption>
           </figure>
         ))}
       </div>
@@ -157,16 +152,7 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
               onTouchEnd={handleTouchEnd}
             >
               <button type="button" className="st-lightbox-arrow st-lightbox-prev" onClick={() => step(-1)} aria-label={labels.previous}>‹</button>
-              {activeIndex === 0 ? (
-                <img className="st-lightbox-image st-lightbox-image--hero" src="/images/living-room.webp" alt={name(current)} />
-              ) : (
-                <div
-                  className="st-lightbox-image st-lightbox-image--tile"
-                  role="img"
-                  aria-label={name(current)}
-                  style={{ backgroundPosition: current.position }}
-                />
-              )}
+              <img className="st-lightbox-image" src={current.src} alt={name(current)} />
               <button type="button" className="st-lightbox-arrow st-lightbox-next" onClick={() => step(1)} aria-label={labels.next}>›</button>
             </div>
 
@@ -174,17 +160,13 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
               {gallery.map((item, index) => (
                 <button
                   type="button"
-                  key={item.en}
+                  key={item.src}
                   className={"st-lightbox-thumb" + (index === activeIndex ? " is-active" : "")}
                   onClick={() => setActiveIndex(index)}
                   aria-label={name(item)}
                   aria-current={index === activeIndex ? "true" : undefined}
                 >
-                  {index === 0 ? (
-                    <img src="/images/living-room.webp" alt="" />
-                  ) : (
-                    <span style={{ backgroundPosition: item.position }} />
-                  )}
+                  <img src={item.src} alt="" />
                 </button>
               ))}
             </div>
