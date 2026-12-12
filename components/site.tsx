@@ -277,8 +277,19 @@ export function KansoPage({ locale }: { locale: Locale }) {
             <article key={point[0]}><span>0{index + 1}</span><h3>{point[0]}</h3><p>{point[1]}</p></article>
           ))}
         </section>
+        <section className="st-kanso-photo-story">
+          <div className="st-kanso-photo-story-head">
+            <div className="st-eyebrow">{locale === "cs" ? "KANSO / 001 · SKUTEČNÉ FOTOGRAFIE" : locale === "de" ? "KANSO / 001 · ECHTE FOTOGRAFIEN" : "KANSO / 001 · REAL PHOTOGRAPHS"}</div>
+            <h2>{locale === "cs" ? "Prostor, který můžete poznat." : locale === "de" ? "Ein Raum, den Sie kennenlernen können." : "A space you can get to know."}</h2>
+          </div>
+          <div className="st-kanso-photo-grid">
+            <figure><img src="/images/kyselova-kitchen.webp" alt={locale === "cs" ? "Kuchyň a jídelní kout apartmánu Kyselova 5" : locale === "de" ? "Küche und Essbereich des Apartments Kyselova 5" : "Kitchen and dining area at Kyselova 5"} loading="lazy" decoding="async" /><figcaption>{locale === "cs" ? "Kuchyň a jídelní kout" : locale === "de" ? "Küche und Essbereich" : "Kitchen and dining"}</figcaption></figure>
+            <figure><img src="/images/kyselova-bedroom.webp" alt={locale === "cs" ? "Ložnice apartmánu Kyselova 5" : locale === "de" ? "Schlafzimmer des Apartments Kyselova 5" : "Bedroom at Kyselova 5"} loading="lazy" decoding="async" /><figcaption>{locale === "cs" ? "Samostatná ložnice" : locale === "de" ? "Separates Schlafzimmer" : "Separate bedroom"}</figcaption></figure>
+            <figure><img src="/images/kyselova-sauna.webp" alt={locale === "cs" ? "Soukromá infrasauna v apartmánu" : locale === "de" ? "Private Infrarotsauna im Apartment" : "Private infrared sauna in the apartment"} loading="lazy" decoding="async" /><figcaption>{locale === "cs" ? "Soukromá infrasauna" : locale === "de" ? "Private Infrarotsauna" : "Private infrared sauna"}</figcaption></figure>
+          </div>
+        </section>
         <section className="st-kanso-rent">
-          <div className="st-kanso-rent-photo" role="img" aria-label="Details of the Kanso Suites interior" />
+          <div className="st-kanso-rent-photo" role="img" aria-label="Bedroom of the Kanso Suites apartment at Kyselova 5" />
           <div><div className="st-eyebrow">{locale === "cs" ? "01 / KYSELOVA · PRAHA 8" : locale === "de" ? "01 / KYSELOVA · PRAG 8" : "01 / KYSELOVA · PRAGUE 8"}</div><h2>{c.rentTitle}</h2><p>{c.rentText}</p><Link className="st-link-dark" href={p.property}>{c.cta}<span>↗</span></Link></div>
         </section>
       </main>
