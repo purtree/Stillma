@@ -1,43 +1,44 @@
 import Link from "next/link";
 import { headers } from "next/headers";
+import { hostnameFromHeaders, localeFromHeaders, localeFromHostname, publicPaths } from "../lib/routing";
 
 const copy = {
   en: {
-    eyebrow: "404 · STILLMA",
-    title: "This page is not here.",
-    body: "The page you are looking for may have moved.",
+    title: "We couldn’t find this page.",
+    body: "We couldn’t find that address. You can return to STILLMA or take a look at the apartment in Prague.",
     home: "Back to STILLMA",
+    property: "Explore Kyselova 5",
   },
   cs: {
-    eyebrow: "404 · STILLMA",
-    title: "Tahle stránka tu není.",
-    body: "Hledanou stránku se nepodařilo najít nebo byla přesunuta.",
+    title: "Tuhle stránku jsme nenašli.",
+    body: "Na této adrese jsme nic nenašli. Můžete se vrátit na úvodní stránku nebo si prohlédnout apartmán v Praze.",
     home: "Zpět na STILLMA",
+    property: "Prohlédnout Kyselovu 5",
   },
   de: {
-    eyebrow: "404 · STILLMA",
-    title: "Diese Seite ist nicht verfügbar.",
-    body: "Die gesuchte Seite wurde möglicherweise verschoben.",
+    title: "Diese Seite haben wir nicht gefunden.",
+    body: "Unter dieser Adresse haben wir nichts gefunden. Sie können zur Startseite zurückkehren oder sich das Apartment in Prag ansehen.",
     home: "Zurück zu STILLMA",
+    property: "Kyselova 5 ansehen",
   },
 } as const;
 
 export default async function NotFound() {
   const requestHeaders = await headers();
-  const rawHost = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "";
-  const hostname = rawHost.split(",")[0].trim().split(":")[0].toLowerCase();
-  const routedLanguage = requestHeaders.get("x-stillma-locale");
-  const locale = routedLanguage === "cs" || routedLanguage === "de" || routedLanguage === "en"
-    ? routedLanguage
-    : hostname.endsWith(".cz") ? "cs" : hostname.endsWith(".de") ? "de" : "en";
+  const locale = localeFromHeaders(requestHeaders);
+  const onPublicDomain = !!localeFromHostname(hostnameFromHeaders(requestHeaders));
+  const prefix = onPublicDomain || locale === "en" ? "" : `/${locale}`;
   const c = copy[locale];
 
   return (
-    <main className="st-section" lang={locale}>
-      <div className="st-section-number">{c.eyebrow}</div>
-      <h1 style={{ fontFamily: "var(--st-serif)", fontWeight: 400, fontSize: "clamp(48px, 8vw, 88px)", lineHeight: 1.02, letterSpacing: "-.05em", margin: "42px 0 24px" }}>{c.title}</h1>
-      <p style={{ maxWidth: 480, color: "var(--st-muted)", lineHeight: 1.9 }}>{c.body}</p>
-      <Link className="st-link-dark" href="/">{c.home}<span>↗</span></Link>
+    <main id="main-content" tabIndex={-1} className="st-section st-not-found" lang={locale}>
+      <div className="st-eyebrow">404 · STILLMA</div>
+      <h1>{c.title}</h1>
+      <p>{c.body}</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "20px 36px", marginTop: 32 }}>
+        <Link className="st-link-dark" href={prefix || "/"}>{c.home}<span aria-hidden="true">↗</span></Link>
+        <Link className="st-link-dark" href={prefix + publicPaths.property}>{c.property}<span aria-hidden="true">↗</span></Link>
+      </div>
     </main>
   );
 }

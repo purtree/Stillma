@@ -1,87 +1,71 @@
 import type { Metadata } from "next";
+import { localeHosts, publicPageUrl, type Locale, type PageKind } from "../lib/routing";
 
-type Locale = "en" | "cs" | "de";
 type Page = "home" | "kanso" | "property";
 
-const origin: Record<Locale, string> = {
-  en: "https://www.stillma.com",
-  cs: "https://www.stillma.cz",
-  de: "https://www.stillma.de",
-};
-
-const path: Record<Page, string> = {
-  home: "/",
-  kanso: "/kanso-suites",
-  property: "/kanso-suites/Kyselova",
-};
-
-const copy: Record<Page, Record<Locale, { title: string; description: string; image: string }>> = {
+const copy: Record<Page, Record<Locale, { title: string; description: string }>> = {
   home: {
     en: {
       title: "STILLMA — Experience less. Live more.",
-      description: "A group of ventures and brands with roots dating back to 2001, guided by circular economy, sustainability and purposeful simplicity.",
-      image: "/og-image.jpg",
+      description: "STILLMA brings together projects with roots in 2001. Meet Kanso Suites: furnished apartments in Prague for a month or longer.",
     },
     cs: {
       title: "STILLMA — Experience less. Live more.",
-      description: "Skupina podniků, značek a projektů s kořeny v roce 2001. Cirkulární ekonomika, udržitelnost a promyšlená jednoduchost.",
-      image: "/og-image.jpg",
+      description: "STILLMA spojuje značky a projekty s kořeny v roce 2001. Poznejte Kanso Suites: zařízené apartmány v Praze na měsíc i déle.",
     },
     de: {
       title: "STILLMA — Experience less. Live more.",
-      description: "Eine Gruppe von Unternehmen, Marken und Projekten mit Wurzeln im Jahr 2001. Kreislaufwirtschaft, Nachhaltigkeit und bewusste Einfachheit.",
-      image: "/og-image.jpg",
+      description: "STILLMA verbindet Marken und Projekte mit Wurzeln im Jahr 2001. Entdecken Sie Kanso Suites: möblierte Apartments in Prag ab einem Monat.",
     },
   },
   kanso: {
     en: {
-      title: "Kanso Suites — furnished monthly apartments in Prague — STILLMA",
-      description: "A STILLMA brand inspired by the Japanese principle of kanso: simplicity without excess. Fully furnished apartments for monthly and longer stays in Prague.",
-      image: "/images/living-room.webp",
+      title: "Kanso Suites — furnished apartments in Prague | STILLMA",
+      description: "Stay a month or longer with Kanso Suites. Explore Kyselova 5: a furnished 65 m² apartment in Prague 8 with a balcony, workspace and infrared sauna.",
     },
     cs: {
-      title: "Kanso Suites — promyšlené bydlení v Praze — STILLMA",
-      description: "Značka skupiny STILLMA inspirovaná japonským principem kanso — jednoduchostí bez přebytků. Zařízené apartmány pro měsíční a delší pobyty v Praze.",
-      image: "/images/living-room.webp",
+      title: "Kanso Suites — zařízené apartmány v Praze | STILLMA",
+      description: "Bydlení v Praze na měsíc i déle. Prohlédněte si Kyselovu 5: zařízený apartmán 3+1, 65 m², s balkonem, pracovnou a vlastní infrasaunou.",
     },
     de: {
-      title: "Kanso Suites — möblierte Apartments in Prag — STILLMA",
-      description: "Eine Marke von STILLMA, inspiriert vom japanischen Prinzip Kanso: Einfachheit ohne Überfluss. Möblierte Apartments für monatliche und längere Aufenthalte in Prag.",
-      image: "/images/living-room.webp",
+      title: "Kanso Suites — möblierte Apartments in Prag | STILLMA",
+      description: "Wohnen in Prag ab einem Monat. Entdecken Sie Kyselova 5: ein möbliertes 65-m²-Apartment mit Balkon, Arbeitszimmer und privater Infrarotsauna.",
     },
   },
   property: {
     en: {
-      title: "Kyselova 5 — 65 m² furnished 3+1 apartment in Prague 8 — STILLMA",
-      description: "Fully furnished 65 m², 3+1 apartment with a balcony and private infrared sauna, close to the metro in Prague 8. From CZK 39,990 per month including services. Minimum stay one month.",
-      image: "/images/living-room.webp",
+      title: "Kyselova 5 — furnished 65 m² apartment in Prague 8 | Kanso Suites",
+      description: "Furnished 65 m² apartment with a separate kitchen, workspace, balcony and private infrared sauna. From CZK 39,990 a month including services. Minimum one month.",
     },
     cs: {
-      title: "Kyselova 5 — apartmán 3+1, 65 m², Praha 8 — STILLMA",
-      description: "Kompletně zařízený apartmán 3+1 o rozloze 65 m² s balkonem a vlastní infrasaunou, blízko metra v Praze 8. Od 39 990 Kč měsíčně včetně služeb. Minimální doba nájmu jeden měsíc.",
-      image: "/images/living-room.webp",
+      title: "Kyselova 5 — zařízený apartmán 3+1 v Praze 8 | Kanso Suites",
+      description: "Zařízený apartmán 3+1, 65 m², s balkonem, pracovnou a vlastní infrasaunou. Praha 8, blízko metra. Od 39 990 Kč měsíčně včetně služeb, na měsíc i déle.",
     },
     de: {
-      title: "Kyselova 5 — 65 m² Apartment mit 3+1-Grundriss in Prag 8 — STILLMA",
-      description: "Voll möbliertes 65 m² großes Apartment mit 3+1-Grundriss, Balkon und privater Infrarotsauna nahe der Metro in Prag 8. Ab 39.990 CZK pro Monat inklusive Nebenkosten. Mindestmietdauer: ein Monat.",
-      image: "/images/living-room.webp",
+      title: "Kyselova 5 — möbliertes Apartment in Prag 8 | Kanso Suites",
+      description: "65 m² mit separater Küche, Arbeitszimmer, Balkon und privater Infrarotsauna. Ab 39.990 CZK monatlich inklusive Nebenkosten. Mindestmietdauer: ein Monat.",
     },
   },
 };
 
-const localeTag: Record<Locale, string> = { en: "en_US", cs: "cs_CZ", de: "de_DE" };
+const localeTag: Record<Locale, string> = { en: "en_GB", cs: "cs_CZ", de: "de_DE" };
+const imageAlt: Record<Locale, string> = {
+  en: "Living room at Kyselova 5, Kanso Suites, Prague 8",
+  cs: "Obývací pokoj apartmánu Kyselova 5, Kanso Suites, Praha 8",
+  de: "Wohnzimmer in Kyselova 5, Kanso Suites, Prag 8",
+};
 
 export function buildPageMetadata(locale: Locale, page: Page): Metadata {
   const current = copy[page][locale];
-  const pageUrl = (language: Locale) => origin[language] + (page === "home" ? "/" : path[page]);
-  const canonical = pageUrl(locale);
+  const kind: PageKind = page === "kanso" ? "collection" : page;
+  const canonical = publicPageUrl(locale, kind);
+  const image = localeHosts[locale] + (page === "home" ? "/og-image.jpg" : "/images/living-room.webp");
   const languages = {
-    en: pageUrl("en"),
-    "cs-CZ": pageUrl("cs"),
-    "de-DE": pageUrl("de"),
-    "x-default": pageUrl("en"),
+    en: publicPageUrl("en", kind),
+    cs: publicPageUrl("cs", kind),
+    de: publicPageUrl("de", kind),
+    "x-default": publicPageUrl("en", kind),
   };
-  const image = origin.en + current.image;
 
   return {
     title: { absolute: current.title },
@@ -94,7 +78,12 @@ export function buildPageMetadata(locale: Locale, page: Page): Metadata {
       description: current.description,
       url: canonical,
       locale: localeTag[locale],
-      images: [{ url: image, alt: page === "property" ? "Kanso Suites — Kyselova 5 apartment" : "STILLMA — Experience less. Live more." }],
+      alternateLocale: Object.values(localeTag).filter((tag) => tag !== localeTag[locale]),
+      images: [{
+        url: image,
+        alt: page === "home" ? "STILLMA — Experience less. Live more." : imageAlt[locale],
+        ...(page === "home" ? { width: 1200, height: 630 } : {}),
+      }],
     },
     twitter: {
       card: "summary_large_image",

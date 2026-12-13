@@ -1,35 +1,26 @@
 import type { MetadataRoute } from "next";
+import { headers } from "next/headers";
+import { hostnameFromHeaders, localeFromHostname, publicPageUrl, type PageKind } from "../lib/routing";
 
-const origin = {
-  en: "https://www.stillma.com",
-  cs: "https://www.stillma.cz",
-  de: "https://www.stillma.de",
-};
-
-const pages = [
-  { path: "/", priority: 1, changeFrequency: "yearly" as const },
-  { path: "/kanso-suites", priority: 0.8, changeFrequency: "yearly" as const },
-  { path: "/kanso-suites/Kyselova", priority: 0.9, changeFrequency: "monthly" as const },
+const pages: { page: PageKind; priority: number }[] = [
+  { page: "home", priority: 1 },
+  { page: "collection", priority: 0.8 },
+  { page: "property", priority: 0.9 },
 ];
 
-function pageUrl(host: string, path: string) {
-  return host + (path === "/" ? "" : path);
-}
-
-export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.map((page) => {
-    const languages = {
-      en: pageUrl(origin.en, page.path),
-      "cs-CZ": pageUrl(origin.cs, page.path),
-      "de-DE": pageUrl(origin.de, page.path),
-      "x-default": pageUrl(origin.en, page.path),
-    };
-    return {
-      url: languages.en,
-      lastModified: new Date("2026-12-11T00:00:00.000Z"),
-      changeFrequency: page.changeFrequency,
-      priority: page.priority,
-      alternates: { languages },
-    };
-  });
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const locale = localeFromHostname(hostnameFromHeaders(await headers())) ?? "en";
+  return pages.map(({ page, priority }) => ({
+    url: publicPageUrl(locale, page),
+    changeFrequency: "monthly",
+    priority,
+    alternates: {
+      languages: {
+        en: publicPageUrl("en", page),
+        cs: publicPageUrl("cs", page),
+        de: publicPageUrl("de", page),
+        "x-default": publicPageUrl("en", page),
+      },
+    },
+  }));
 }

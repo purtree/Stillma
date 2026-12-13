@@ -35,7 +35,7 @@ The root `proxy.ts` maps the public country domains and memorable property URL t
 Use Node.js 20.9 or later:
 
 ```bash
-npm install
+npm ci
 npm run typecheck
 npm run build
 npm run dev
@@ -43,9 +43,18 @@ npm run dev
 
 ## Photography
 
-The living-room photograph is a separate 800 × 533 px image. The other five room images are crops from one 600 × 400 px contact sheet. They are intentionally shown as small gallery tiles; lightbox viewing does not invent detail that is absent from the source image. Obtain and archive the individual full-resolution originals before publishing a large-format premium gallery.
+The gallery contains 28 unique photographs exported from the supplied source set. Seven representative views introduce the rooms; the full selection expands on request. The gallery uses native dialog navigation and static AVIF derivatives capped at 1600px on the longest edge, with smaller responsive variants. All public photo exports have EXIF, XMP, IPTC and ICC metadata removed. Source originals are not published in the repository. No client-side ZIP loading or image upscaling is used.
 
 Keep full-resolution originals archived outside the public repository. Publish curated, resized AVIF/WebP derivatives under `public/images`.
+
+## Content and enquiry
+
+- `components/editorial-copy.ts` holds the Czech, English and German content. Keep commercial facts consistent across languages.
+- `lib/routing.ts` defines public language domains and preview routes. Public links omit language prefixes; preview links retain them.
+- The enquiry form validates a minimum calendar month, including month-end dates, using the current date in Prague.
+- Preparing an enquiry opens the visitor's email application. The visitor sends the message themselves; no form backend or live availability integration is configured.
+- Direct contact, a copyable email draft, a keyboard-accessible calendar and localized form errors provide alternative ways to enquire.
+- Operator identity and final privacy information require the owner's confirmed public details. Do not invent them.
 
 ## Security and production release
 

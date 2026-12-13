@@ -1,2 +1,12 @@
 import type { MetadataRoute } from "next";
-export default function robots():MetadataRoute.Robots{return{rules:{userAgent:"*",allow:"/"},sitemap:"https://www.stillma.com/sitemap.xml"};}
+import { headers } from "next/headers";
+import { hostnameFromHeaders, localeFromHostname, localeHosts } from "../lib/routing";
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const locale = localeFromHostname(hostnameFromHeaders(await headers()));
+  if (!locale) return { rules: { userAgent: "*", disallow: "/" } };
+  return {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: `${localeHosts[locale]}/sitemap.xml`,
+  };
+}
