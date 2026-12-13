@@ -11,6 +11,7 @@ const gallery = [
   { cs: "TV a obývací stěna", de: "TV- und Medienbereich", en: "TV and media area", src: "/images/living-tv-front.avif" },
   { cs: "Obývací pokoj – pohled od okna", de: "Wohnbereich – Blick vom Fenster", en: "Living room from the window", src: "/images/living-window.avif" },
   { cs: "TV koutek", de: "TV-Ecke", en: "TV corner", src: "/images/living-media.avif" },
+  { cs: "Obývací pokoj – pohled z boku", de: "Wohnbereich – Seitenansicht", en: "Living room – side view", src: "/images/living-room-portrait.avif" },
   { cs: "Relaxační kout", de: "Entspannungsecke", en: "Relaxation corner", src: "/images/living-corner.avif" },
   { cs: "Obývací pokoj a jídelna", de: "Wohn- und Essbereich", en: "Living and dining area", src: "/images/living-dining-wide.avif" },
   { cs: "Jídelní kout", de: "Essbereich", en: "Dining area", src: "/images/dining-perspective.avif" },
