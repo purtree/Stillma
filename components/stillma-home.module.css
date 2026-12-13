@@ -128,7 +128,11 @@
 .contactCopy { padding-top: 4px; }
 .contactCopy > p:first-child { font-size: 14px; line-height: 1.85; color: var(--muted); max-width: 430px; }
 .email { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--ink); font-size: clamp(23px, 2.45vw, 36px); letter-spacing: -.04em; padding: 14px 0 13px; width: fit-content; max-width: 100%; margin-top: 16px; }
-.signoff { font-size: 11px; color: var(--muted); margin-top: 20px !important; }
+.contactPerson { padding-top: 28px; }
+.contactPerson + .contactPerson { border-top: 1px solid var(--line); margin-top: 28px; }
+.contactPerson h3 { font-size: 21px; margin-bottom: 4px; }
+.contactRole { font-size: 12px; color: var(--muted); }
+.contactPerson .email { font-size: clamp(20px, 2.1vw, 30px); gap: 16px; margin-top: 8px; }
 
 .footer { padding: 49px var(--gutter) 25px; }
 .footerTop { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-bottom: 45px; font-size: 12px; }

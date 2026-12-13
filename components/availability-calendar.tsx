@@ -3,8 +3,9 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowIcon, ChevronIcon } from "./icons";
 import type { Locale } from "./site";
+import { accommodationContact } from "../lib/contacts";
 
-const enquiryEmail = "Petr@stillma.com";
+const enquiryEmail = accommodationContact.email;
 const dateLocales = { cs: "cs-CZ", en: "en-GB", de: "de-DE" };
 
 function isoDate(date: Date) {
@@ -50,7 +51,7 @@ const text = {
     fix: "Zkontrolujte prosím označená pole.", button: "Připravit e-mail", copy: "Zkopírovat poptávku",
     mailNote: "Otevře se vaše e-mailová aplikace s připravenou zprávou. Zprávu odešlete sami. Dostupnost potvrdíme v odpovědi.",
     emailAction: "Pokud se e-mailová aplikace neotevřela, zkopírujte si poptávku nebo napište na uvedenou adresu. Nic se automaticky neodeslalo.",
-    copied: "Poptávka je zkopírovaná. Vložte ji do svého e-mailu a odešlete na Petr@stillma.com.",
+    copied: `Poptávka je zkopírovaná. Vložte ji do svého e-mailu a odešlete na ${enquiryEmail}.`,
     copyFailed: "Automatické kopírování není dostupné. Text níže můžete označit a zkopírovat ručně.",
     direct: "Můžete nám napsat i bez přesného termínu:", draft: "Náhled zprávy a ruční kopírování", draftLabel: "Text poptávky",
     to: "Komu", subjectLabel: "Předmět", subject: "Kanso Suites — poptávka nájmu Kyselova 5",
@@ -72,7 +73,7 @@ const text = {
     fix: "Please check the highlighted fields.", button: "Prepare email", copy: "Copy enquiry",
     mailNote: "This opens your email app with a prepared message. You send it yourself. We confirm availability in our reply.",
     emailAction: "If your email app did not open, copy the enquiry or write to the address below. Nothing has been sent automatically.",
-    copied: "Enquiry copied. Paste it into your email and send it to Petr@stillma.com.",
+    copied: `Enquiry copied. Paste it into your email and send it to ${enquiryEmail}.`,
     copyFailed: "Automatic copying is unavailable. Select the text below and copy it manually.",
     direct: "You can also write without exact dates:", draft: "Preview the message or copy it manually", draftLabel: "Enquiry text",
     to: "To", subjectLabel: "Subject", subject: "Kanso Suites — Kyselova 5 rental enquiry",
@@ -94,7 +95,7 @@ const text = {
     fix: "Bitte überprüfen Sie die markierten Felder.", button: "E-Mail vorbereiten", copy: "Anfrage kopieren",
     mailNote: "Ihr E-Mail-Programm öffnet sich mit einer vorbereiteten Nachricht. Sie versenden die Nachricht selbst. Wir bestätigen die Verfügbarkeit in unserer Antwort.",
     emailAction: "Falls sich Ihr E-Mail-Programm nicht geöffnet hat, kopieren Sie die Anfrage oder schreiben Sie an die angegebene Adresse. Es wurde nichts automatisch versendet.",
-    copied: "Anfrage kopiert. Fügen Sie den Text in Ihre E-Mail ein und senden Sie diese an Petr@stillma.com.",
+    copied: `Anfrage kopiert. Fügen Sie den Text in Ihre E-Mail ein und senden Sie diese an ${enquiryEmail}.`,
     copyFailed: "Automatisches Kopieren ist nicht verfügbar. Markieren Sie den Text unten und kopieren Sie ihn manuell.",
     direct: "Sie können uns auch ohne genaue Daten schreiben:", draft: "Nachricht ansehen oder manuell kopieren", draftLabel: "Text der Anfrage",
     to: "An", subjectLabel: "Betreff", subject: "Kanso Suites — Mietanfrage Kyselova 5",

@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { hostnameFromHeaders, localeFromHostname, publicPageUrl, sitePaths, type Locale } from "../lib/routing";
 import { stillmaHomeCopy } from "./stillma-home-copy";
 import { StillmaHomeHeader } from "./stillma-home-header";
+import { accommodationContact, brandContact } from "../lib/contacts";
 import s from "./stillma-home.module.css";
 
 function Arrow({ down = false }: { down?: boolean }) {
@@ -82,7 +83,19 @@ export async function StillmaHome({ locale }: { locale: Locale }) {
 
         <section id="contact" className={s.contact} aria-labelledby="contact-title">
           <div className={s.contactHeading}><p className={s.smallLabel}>{c.contact.label}</p><h2 id="contact-title"><Lines>{c.contact.title}</Lines></h2></div>
-          <div className={s.contactCopy}><p>{c.contact.text}</p><a href="mailto:Petr@stillma.com" className={s.email}>Petr@stillma.com<Arrow /></a><p className={s.signoff}>{c.contact.signoff}</p></div>
+          <div className={s.contactCopy}>
+            <p>{c.contact.text}</p>
+            <div className={s.contactPerson}>
+              <h3>{accommodationContact.name}</h3>
+              <p className={s.contactRole}>{c.contact.operatorRole}</p>
+              <a href={`mailto:${accommodationContact.email}`} className={s.email}>{accommodationContact.email}<Arrow /></a>
+            </div>
+            <div className={s.contactPerson}>
+              <h3>{brandContact.name}</h3>
+              <p className={s.contactRole}>{c.contact.brandRole}</p>
+              <a href={`mailto:${brandContact.email}`} className={s.email}>{brandContact.email}<Arrow /></a>
+            </div>
+          </div>
         </section>
       </main>
 

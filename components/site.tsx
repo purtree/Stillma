@@ -1,3 +1,4 @@
+import { accommodationContact } from "../lib/contacts";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { AvailabilityCalendar } from "./availability-calendar";
@@ -35,7 +36,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           <Link href={links.property}>Kyselova 5</Link>
           <Link href={links.home + "#approach"}>{c.shared.navigation.philosophy}</Link>
         </nav>
-        <div className="st-footer-contact"><span className="st-eyebrow">{c.shared.emailLabel}</span><a href="mailto:Petr@stillma.com">Petr@stillma.com<ArrowIcon /></a><Link href={links.property + "#availability"}>{c.shared.primaryCTA}</Link></div>
+        <div className="st-footer-contact"><span className="st-eyebrow">{c.shared.emailLabel}</span><a href={`mailto:${accommodationContact.email}`}>{accommodationContact.email}<ArrowIcon /></a><Link href={links.property + "#availability"}>{c.shared.primaryCTA}</Link></div>
       </div>
       <div className="st-footer-bottom"><span>© {new Date().getFullYear()} STILLMA</span><span>{c.home.heritage}</span><span>Prague · 間</span></div>
     </footer>
@@ -166,7 +167,7 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
 
         <section className="st-section st-faq" id="rental-terms" aria-labelledby="faq-title"><div><p className="st-eyebrow">{l.questions}</p><h2 id="faq-title">{s.faqTitle}</h2></div><div className="st-faq-list">{s.faq.map(item => <details key={item.question} name="rental-faq"><summary><span>{item.question}</span><span className="st-plus" aria-hidden="true" /></summary><p>{item.answer}</p></details>)}<p className="st-terms-legal">{s.rentalNote}</p></div></section>
 
-        <section className="st-calendar-section" id="availability" aria-labelledby="enquiry-title"><div className="st-enquiry-intro"><p className="st-eyebrow">Kanso Suites · {l.form}</p><h2 id="enquiry-title">{s.contactTitle}</h2><p>{s.contactText}</p><a className="st-contact-email" href="mailto:Petr@stillma.com">Petr@stillma.com<ArrowIcon /></a><p className="st-enquiry-note">{s.enquiryNote}</p></div><AvailabilityCalendar locale={locale} /></section>
+        <section className="st-calendar-section" id="availability" aria-labelledby="enquiry-title"><div className="st-enquiry-intro"><p className="st-eyebrow">Kanso Suites · {l.form}</p><h2 id="enquiry-title">{s.contactTitle}</h2><p>{s.contactText}</p><a className="st-contact-email" href={`mailto:${accommodationContact.email}`}>{accommodationContact.email}<ArrowIcon /></a><p className="st-enquiry-note">{s.enquiryNote}</p></div><AvailabilityCalendar locale={locale} /></section>
       </main>
       <SiteFooter locale={locale} />
     </>

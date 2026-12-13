@@ -7,7 +7,7 @@ type HomeCopy = {
   approach: { label: string; title: string; introduction: string; principles: { title: string; text: string }[] };
   living: { label: string; title: string; text: string; detail: string; link: string; caption: string; photoAlt: string; facts: string[] };
   story: { label: string; title: string; paragraphs: string[]; year: string; yearLabel: string };
-  contact: { label: string; title: string; text: string; signoff: string };
+  contact: { label: string; title: string; text: string; operatorRole: string; brandRole: string };
   footer: { location: string; top: string; privacy: string; privacyText: string; copyright: string };
 };
 
@@ -20,7 +20,7 @@ export const stillmaHomeCopy: Record<Locale, HomeCopy> = {
       "approach": "Náš přístup",
       "living": "Bydlení",
       "story": "Náš příběh",
-      "contact": "Napište mi",
+      "contact": "Napište nám",
       "language": "Jazyk webu",
       "open": "Otevřít navigaci",
       "close": "Zavřít navigaci"
@@ -69,7 +69,7 @@ export const stillmaHomeCopy: Record<Locale, HomeCopy> = {
       "label": "Kdo za tím stojí",
       "title": "Začalo to\nv rodině.",
       "paragraphs": [
-        "Jmenuji se Petr Urbánek a stojím za STILLMA. Navazuji na rodinné podnikání, které od roku 2001 vykupovalo a prodávalo prázdné tiskové kazety pro další využití.",
+        "Základy našeho rodinného podnikání položil v roce 2001 můj táta Vlastimil Urbánek, když začal s výkupem a prodejem prázdných tiskových kazet pro další využití. Jmenuji se Petr Urbánek a na jeho práci navazuji značkou STILLMA. Táta je zároveň provozovatelem ubytování Kanso Suites.",
         "Pořád mi dává smysl nejdřív přemýšlet, co už máme a jak to může dál sloužit. S tímhle pohledem buduji STILLMA. A mám rád, když se lidé domluví přímo a vědí, s kým jednají."
       ],
       "year": "2001",
@@ -77,9 +77,10 @@ export const stillmaHomeCopy: Record<Locale, HomeCopy> = {
     },
     "contact": {
       "label": "Přímý kontakt",
-      "title": "Napište mi,\nco vás zajímá.",
-      "text": "Pokud vás něco kolem STILLMA zajímá nebo máte nápad na spolupráci, napište mi. Stačí pár řádků.",
-      "signoff": "Petr Urbánek · STILLMA"
+      "title": "Napište nám,\nco vás zajímá.",
+      "text": "S bydlením vám pomůže Vlastimil. Ohledně STILLMA nebo spolupráce napište Petrovi.",
+      "operatorRole": "Provozovatel ubytování Kanso Suites",
+      "brandRole": "STILLMA a spolupráce"
     },
     "footer": {
       "location": "Praha",
@@ -143,10 +144,10 @@ export const stillmaHomeCopy: Record<Locale, HomeCopy> = {
       ]
     },
     "story": {
-      "label": "The person behind STILLMA",
+      "label": "The people behind STILLMA",
       "title": "It began\nwith family.",
       "paragraphs": [
-        "I’m Petr Urbánek, the founder of STILLMA. My family’s business began in 2001, buying and selling empty printer cartridges for reuse.",
+        "My dad, Vlastimil Urbánek, started our family business in 2001, buying and selling empty printer cartridges for reuse. I’m Petr, and I’m building on his work with STILLMA. My dad also runs the accommodation at Kanso Suites.",
         "I still think it makes sense to look at what we already have and how it can keep serving a purpose. That’s the thinking I bring to STILLMA. I also like dealing with people directly and knowing who I’m talking to."
       ],
       "year": "2001",
@@ -154,9 +155,10 @@ export const stillmaHomeCopy: Record<Locale, HomeCopy> = {
     },
     "contact": {
       "label": "Direct contact",
-      "title": "Write to me.",
-      "text": "If you have a question about STILLMA or an idea for working together, send me a few lines.",
-      "signoff": "Petr Urbánek · STILLMA"
+      "title": "Get in touch.",
+      "text": "For questions about staying with Kanso Suites, contact Vlastimil. For STILLMA and working together, contact Petr.",
+      "operatorRole": "Kanso Suites accommodation operator",
+      "brandRole": "STILLMA & collaboration"
     },
     "footer": {
       "location": "Prague",
@@ -223,7 +225,7 @@ export const stillmaHomeCopy: Record<Locale, HomeCopy> = {
       "label": "Wer hinter STILLMA steht",
       "title": "Es begann\nin der Familie.",
       "paragraphs": [
-        "Ich bin Petr Urbánek und habe STILLMA gegründet. Unser Familienunternehmen begann 2001 mit dem An- und Verkauf leerer Druckerkartuschen zur Wiederverwendung.",
+        "Mein Vater Vlastimil Urbánek begann 2001 mit dem An- und Verkauf leerer Druckerkartuschen zur Wiederverwendung und legte damit den Grundstein für unser Familienunternehmen. Ich bin Petr und knüpfe mit STILLMA an seine Arbeit an. Mein Vater betreibt außerdem die Unterkünfte von Kanso Suites.",
         "Ich finde es nach wie vor sinnvoll, zuerst zu schauen, was wir schon haben und wie es uns weiter dienen kann. Mit diesem Gedanken baue ich STILLMA auf. Mir ist außerdem wichtig, sich direkt verständigen zu können und zu wissen, mit wem man spricht."
       ],
       "year": "2001",
@@ -231,9 +233,10 @@ export const stillmaHomeCopy: Record<Locale, HomeCopy> = {
     },
     "contact": {
       "label": "Direkter Kontakt",
-      "title": "Schreiben Sie mir.",
-      "text": "Wenn Sie eine Frage zu STILLMA oder eine Idee für eine Zusammenarbeit haben, schreiben Sie mir ein paar Zeilen.",
-      "signoff": "Petr Urbánek · STILLMA"
+      "title": "Schreiben Sie uns.",
+      "text": "Bei Fragen zum Wohnen bei Kanso Suites hilft Ihnen Vlastimil weiter. Für STILLMA und eine Zusammenarbeit wenden Sie sich an Petr.",
+      "operatorRole": "Betreiber der Unterkünfte von Kanso Suites",
+      "brandRole": "STILLMA & Zusammenarbeit"
     },
     "footer": {
       "location": "Prag",

@@ -1,5 +1,7 @@
 "use client";
 
+import { accommodationContact } from "../lib/contacts";
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../lib/routing";
@@ -59,7 +61,7 @@ export function Header({ locale, dark = false, page, links, languages }: HeaderP
         <Link href={links.property} onClick={() => setOpen(false)}>Kyselova 5<ArrowIcon /></Link>
         <Link href={links.home + "#approach"} onClick={() => setOpen(false)}>{c.approach}<ArrowIcon /></Link>
         <Link href={links.property + "#availability"} onClick={() => setOpen(false)}>{c.enquire}<ArrowIcon /></Link>
-        <a className="st-mobile-contact" href="mailto:Petr@stillma.com">Petr@stillma.com</a>
+        <a className="st-mobile-contact" href={`mailto:${accommodationContact.email}`}>{accommodationContact.email}</a>
       </nav>}
     </header>
   );
