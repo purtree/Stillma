@@ -69,7 +69,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <SiteHeader locale={locale} dark page="home" />
       <main id="main-content" tabIndex={-1}>
         <section className="st-home-hero" aria-labelledby="home-title">
-          <ApartmentPhoto alt={s.photoAlt.living} className="st-hero-photo" priority sizes="100vw" />
+          <ApartmentPhoto alt={s.photoAlt.living} className="st-hero-photo" priority sizes="max(100vw, 1441px)" />
           <div className="st-hero-shade" aria-hidden="true" />
           <div className="st-hero-copy st-shell">
             <p className="st-eyebrow">{c.eyebrow}</p>
@@ -83,7 +83,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <section className="st-section st-home-project" aria-labelledby="home-project-title">
           <SectionLabel number="01">{c.projectLabel}</SectionLabel>
           <div className="st-editorial-split">
-            <div className="st-project-photo"><ApartmentPhoto name="kitchen-dining" alt={s.photoAlt.kitchen} /><span className="st-photo-label">Kyselova 5 · {l.prague} 8</span></div>
+            <div className="st-project-photo"><ApartmentPhoto name="kitchen-dining" alt={s.photoAlt.kitchen} sizes="(max-width: 760px) calc(112.6vw - 54px), 900px" /><span className="st-photo-label">Kyselova 5 · {l.prague} 8</span></div>
             <div className="st-editorial-copy"><p className="st-eyebrow">{l.brand}</p><h2 id="home-project-title">Kanso<br /><em>Suites.</em></h2><p>{c.projectText}</p><div className="st-inline-facts"><span>65 m²</span><span>3+1</span><span>{l.month}</span></div><Link className="st-link-dark" href={links.property}>{s.viewApartment}<ArrowIcon /></Link></div>
           </div>
         </section>
@@ -114,13 +114,13 @@ export async function KansoPage({ locale }: { locale: Locale }) {
       <main id="main-content" tabIndex={-1}>
         <section className="st-collection-hero" aria-labelledby="collection-title">
           <div className="st-collection-copy"><p className="st-eyebrow">{l.brand} · {l.prague}</p><h1 id="collection-title">Kanso<br /><em>Suites.</em></h1><p>{c.lead}</p><Link className="st-link-light" href="#apartments">{s.viewApartment}<ArrowIcon /></Link></div>
-          <div className="st-collection-photo"><ApartmentPhoto name="living-room" alt={s.photoAlt.living} priority sizes="(max-width: 760px) 100vw, 50vw" /><span>KANSO / 001</span></div>
+          <div className="st-collection-photo"><ApartmentPhoto name="living-room" alt={s.photoAlt.living} priority sizes="(max-width: 500px) max(100vw, 451px), (max-width: 760px) max(100vw, 571px), max(50vw, 1200px)" /><span>KANSO / 001</span></div>
         </section>
 
         <section className="st-section st-listing-section" id="apartments" aria-labelledby="listing-title">
           <SectionLabel number="01">{c.listingLabel}</SectionLabel>
           <article className="st-apartment-listing">
-            <Link href={links.property} className="st-listing-photo" aria-label={s.viewApartment}><ApartmentPhoto name="kitchen-dining" alt={s.photoAlt.kitchen} /><span className="st-image-link-icon"><ArrowIcon /></span></Link>
+            <Link href={links.property} className="st-listing-photo" aria-label={s.viewApartment}><ApartmentPhoto name="kitchen-dining" alt={s.photoAlt.kitchen} sizes="(max-width: 760px) calc(112.6vw - 54px), 720px" /><span className="st-image-link-icon"><ArrowIcon /></span></Link>
             <div className="st-listing-copy"><p className="st-eyebrow">Kobylisy · {l.prague} 8</p><h2 id="listing-title">Kyselova 5</h2><div className="st-inline-facts"><span>65 m²</span><span>3+1</span><span>{l.month}</span></div><p>{c.listingText}</p><div className="st-listing-price"><strong>{s.priceFrom}</strong><span>{s.pricePeriod}</span></div><Link className="st-link-dark" href={links.property}>{s.viewApartment}<ArrowIcon /></Link></div>
           </article>
         </section>
@@ -143,7 +143,7 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
       <SiteHeader locale={locale} dark page="property" />
       <main id="main-content" tabIndex={-1}>
         <section className="st-property-hero" aria-labelledby="property-title">
-          <ApartmentPhoto alt={s.photoAlt.living} className="st-hero-photo" priority sizes="100vw" />
+          <ApartmentPhoto alt={s.photoAlt.living} className="st-hero-photo" priority sizes="max(100vw, 1441px)" />
           <div className="st-hero-shade" aria-hidden="true" />
           <div className="st-hero-copy st-shell"><Link className="st-property-back" href={links.collection}>Kanso Suites</Link><p className="st-eyebrow">{c.locationLabel}</p><h1 id="property-title">Kyselova 5<span>.</span></h1><p className="st-hero-lead">{c.lead}</p><div className="st-hero-links"><a className="st-button st-button--light" href="#availability">{s.primaryCTA}<ArrowIcon /></a><a className="st-link-light" href="#gallery">{l.viewPhotos}<ArrowIcon /></a></div></div>
           <div className="st-property-hero-caption" aria-hidden="true">KANSO SUITES / 001</div>
@@ -158,7 +158,7 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
 
         <section className="st-section st-rooms" id="rooms" aria-labelledby="rooms-title"><SectionLabel number="02">{l.rooms}</SectionLabel><div className="st-rooms-heading"><h2 id="rooms-title">{locale === "cs" ? "Místo pro váš den." : locale === "de" ? "Raum für Ihren Alltag." : "Room for your day."}</h2><p>{s.oneMonth}</p></div><div className="st-feature-grid">{c.features.map((feature, index) => <article key={feature.title}><span className="st-item-number" aria-hidden="true">0{index + 1}</span><h3>{feature.title}</h3><p>{feature.text}</p></article>)}</div></section>
 
-        <section className="st-location" id="location" aria-labelledby="location-title"><div className="st-location-photo"><ApartmentPhoto name="workspace" alt={s.photoAlt.work} /><span className="st-photo-label">{l.study} · Kyselova 5</span></div><div className="st-location-copy"><p className="st-eyebrow">{l.location}</p><h2 id="location-title">{c.locationTitle}</h2><p>{c.locationText}</p><address>Kyselova 5<br />Praha 8 · Kobylisy</address><a className="st-link-dark" href="https://www.google.com/maps/search/?api=1&query=Kyselova%205%2C%20Praha%208" target="_blank" rel="noopener noreferrer">{s.mapLink}<ArrowIcon /></a></div></section>
+        <section className="st-location" id="location" aria-labelledby="location-title"><div className="st-location-photo"><ApartmentPhoto name="workspace" alt={s.photoAlt.work} sizes="(max-width: 760px) 100vw, max(50vw, 900px)" /><span className="st-photo-label">{l.study} · Kyselova 5</span></div><div className="st-location-copy"><p className="st-eyebrow">{l.location}</p><h2 id="location-title">{c.locationTitle}</h2><p>{c.locationText}</p><address>Kyselova 5<br />Praha 8 · Kobylisy</address><a className="st-link-dark" href="https://www.google.com/maps/search/?api=1&query=Kyselova%205%2C%20Praha%208" target="_blank" rel="noopener noreferrer">{s.mapLink}<ArrowIcon /></a></div></section>
 
         <section className="st-pricing" id="pricing" aria-labelledby="price-title"><div><p className="st-eyebrow">Kanso Suites · Kyselova 5</p><h2 id="price-title">{s.priceTitle}</h2><p>{s.oneMonth}</p><a className="st-link-light" href="#availability">{s.primaryCTA}<ArrowIcon /></a></div><div className="st-price-card"><p className="st-price-value">{s.priceFrom}</p><p className="st-price-period">{s.pricePeriod}</p><p className="st-price-note">{s.priceNote}</p></div></section>
 

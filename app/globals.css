@@ -435,7 +435,7 @@ details[open] .st-plus::after { transform:rotate(0); }
   .st-lightbox-thumb { flex-basis:60px; width:60px; height:44px; }
   .st-lightbox-original { font-size:11px; min-height:38px; }
   .st-calendar-card { padding:22px 18px; }
-  .st-enquiry-fields { gap:18px 14px; }
+  .st-enquiry-fields { grid-template-columns:minmax(0,1fr); gap:18px; }
   .st-field input { padding:11px 8px; font-size:16px; }
   .st-calendar-submit { width:100%; font-size:13px; }
   .st-enquiry-actions { gap:8px; }
