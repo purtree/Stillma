@@ -5,35 +5,67 @@ import type { Locale } from "./site";
 
 const gallery = [
   { cs: "Obývací pokoj", de: "Wohnbereich", en: "Living room", src: "/images/living-room.avif" },
-  { cs: "Sedačka a posezení", de: "Sofa und Sitzecke", en: "Sofa and lounge area", src: "/images/living-sofa.avif" },
-  { cs: "Obývací pokoj – detail", de: "Wohnbereich – Detail", en: "Living room detail", src: "/images/living-sofa-detail.avif" },
-  { cs: "Obývací pokoj s televizí", de: "Wohnbereich mit Fernseher", en: "Living room with TV", src: "/images/living-tv-angle.avif" },
-  { cs: "TV a obývací stěna", de: "TV- und Medienbereich", en: "TV and media area", src: "/images/living-tv-front.avif" },
-  { cs: "Obývací pokoj – pohled od okna", de: "Wohnbereich – Blick vom Fenster", en: "Living room from the window", src: "/images/living-window.avif" },
-  { cs: "TV koutek", de: "TV-Ecke", en: "TV corner", src: "/images/living-media.avif" },
-  { cs: "Obývací pokoj – pohled z boku", de: "Wohnbereich – Seitenansicht", en: "Living room – side view", src: "/images/living-room-portrait.avif" },
-  { cs: "Relaxační kout", de: "Entspannungsecke", en: "Relaxation corner", src: "/images/living-corner.avif" },
-  { cs: "Obývací pokoj a jídelna", de: "Wohn- und Essbereich", en: "Living and dining area", src: "/images/living-dining-wide.avif" },
-  { cs: "Jídelní kout", de: "Essbereich", en: "Dining area", src: "/images/dining-perspective.avif" },
-  { cs: "Jídelna – další pohled", de: "Essbereich – weitere Perspektive", en: "Dining area – another view", src: "/images/dining-alt.avif" },
+  { cs: "Sedačka a posezení", de: "Sofa und Sitzecke", en: "Sofa and lounge area", src: "zip:living-sofa.avif" },
+  { cs: "Obývací pokoj – detail", de: "Wohnbereich – Detail", en: "Living room detail", src: "zip:living-sofa-detail.avif" },
+  { cs: "Obývací pokoj s televizí", de: "Wohnbereich mit Fernseher", en: "Living room with TV", src: "zip:living-tv-angle.avif" },
+  { cs: "TV a obývací stěna", de: "TV- und Medienbereich", en: "TV and media area", src: "zip:living-tv-front.avif" },
+  { cs: "Obývací pokoj – pohled od okna", de: "Wohnbereich – Blick vom Fenster", en: "Living room from the window", src: "zip:living-window.avif" },
+  { cs: "TV koutek", de: "TV-Ecke", en: "TV corner", src: "zip:living-media.avif" },
+  { cs: "Obývací pokoj – pohled z boku", de: "Wohnbereich – Seitenansicht", en: "Living room – side view", src: "zip:living-room-portrait.avif" },
+  { cs: "Relaxační kout", de: "Entspannungsecke", en: "Relaxation corner", src: "zip:living-corner.avif" },
+  { cs: "Obývací pokoj a jídelna", de: "Wohn- und Essbereich", en: "Living and dining area", src: "zip:living-dining-wide.avif" },
+  { cs: "Jídelní kout", de: "Essbereich", en: "Dining area", src: "zip:dining-perspective.avif" },
+  { cs: "Jídelna – další pohled", de: "Essbereich – weitere Perspektive", en: "Dining area – another view", src: "zip:dining-alt.avif" },
   { cs: "Kuchyně a jídelna", de: "Küche und Essbereich", en: "Kitchen and dining", src: "/images/kitchen-dining.avif" },
-  { cs: "Kuchyně – detail", de: "Küche – Detail", en: "Kitchen detail", src: "/images/kitchen-detail.avif" },
-  { cs: "Kuchyně z jídelní části", de: "Küche aus dem Essbereich", en: "Kitchen from the dining area", src: "/images/kitchen-portrait.avif" },
+  { cs: "Kuchyně – detail", de: "Küche – Detail", en: "Kitchen detail", src: "zip:kitchen-detail.avif" },
+  { cs: "Kuchyně z jídelní části", de: "Küche aus dem Essbereich", en: "Kitchen from the dining area", src: "zip:kitchen-portrait.avif" },
   { cs: "Balkon", de: "Balkon", en: "Balcony", src: "/images/balcony.avif" },
   { cs: "Ložnice", de: "Schlafzimmer", en: "Bedroom", src: "/images/bedroom.avif" },
-  { cs: "Ložnice – povlečená postel", de: "Schlafzimmer – bezogenes Bett", en: "Bedroom – made bed", src: "/images/bedroom-detail.avif" },
+  { cs: "Ložnice – povlečená postel", de: "Schlafzimmer – bezogenes Bett", en: "Bedroom – made bed", src: "zip:bedroom-detail.avif" },
   { cs: "Pracovna / relaxační místnost", de: "Arbeits- und Entspannungszimmer", en: "Workspace & relaxation room", src: "/images/workspace.avif" },
   { cs: "Koupelna", de: "Badezimmer", en: "Bathroom", src: "/images/bathroom-suite.avif" },
-  { cs: "Umyvadlová část", de: "Waschtischbereich", en: "Vanity area", src: "/images/bathroom-vanity.avif" },
-  { cs: "Koupelna – další pohled", de: "Badezimmer – weitere Perspektive", en: "Bathroom – another view", src: "/images/bathroom-wide.avif" },
-  { cs: "Sprchový kout", de: "Dusche", en: "Shower", src: "/images/shower.avif" },
+  { cs: "Umyvadlová část", de: "Waschtischbereich", en: "Vanity area", src: "zip:bathroom-vanity.avif" },
+  { cs: "Koupelna – další pohled", de: "Badezimmer – weitere Perspektive", en: "Bathroom – another view", src: "zip:bathroom-wide.avif" },
+  { cs: "Sprchový kout", de: "Dusche", en: "Shower", src: "zip:shower.avif" },
   { cs: "Soukromá infrasauna", de: "Private Infrarotsauna", en: "Private infrared sauna", src: "/images/sauna.avif" },
-  { cs: "Koupelna a prádelní kout", de: "Bad und Hauswirtschaftsbereich", en: "Bathroom and laundry area", src: "/images/bathroom-sauna.avif" },
-  { cs: "Samostatná toaleta", de: "Separates WC", en: "Separate toilet", src: "/images/toilet.avif" },
-  { cs: "Předsíň", de: "Eingangsbereich", en: "Entrance hall", src: "/images/hallway-bench.avif" },
-  { cs: "Vstupní prostor", de: "Flur", en: "Hallway", src: "/images/hallway-entry.avif" },
-  { cs: "Vestavěné úložné prostory", de: "Einbauschränke", en: "Built-in storage", src: "/images/wardrobe.avif" },
+  { cs: "Koupelna a prádelní kout", de: "Bad und Hauswirtschaftsbereich", en: "Bathroom and laundry area", src: "zip:bathroom-sauna.avif" },
+  { cs: "Samostatná toaleta", de: "Separates WC", en: "Separate toilet", src: "zip:toilet.avif" },
+  { cs: "Předsíň", de: "Eingangsbereich", en: "Entrance hall", src: "zip:hallway-bench.avif" },
+  { cs: "Vstupní prostor", de: "Flur", en: "Hallway", src: "zip:hallway-entry.avif" },
+  { cs: "Vestavěné úložné prostory", de: "Einbauschränke", en: "Built-in storage", src: "zip:wardrobe.avif" },
 ] as const;
+
+
+function extractGalleryZip(buffer: ArrayBuffer): Record<string, string> {
+  const view = new DataView(buffer);
+  let eocd = buffer.byteLength - 22;
+  const minOffset = Math.max(0, buffer.byteLength - 65557);
+  while (eocd >= minOffset && view.getUint32(eocd, true) !== 0x06054b50) eocd -= 1;
+  if (eocd < minOffset) throw new Error("Gallery archive directory is missing.");
+  const entries = view.getUint16(eocd + 10, true);
+  let cursor = view.getUint32(eocd + 16, true);
+  const decoder = new TextDecoder();
+  const sources: Record<string, string> = {};
+  for (let i = 0; i < entries; i += 1) {
+    if (view.getUint32(cursor, true) !== 0x02014b50) throw new Error("Gallery archive entry is invalid.");
+    const method = view.getUint16(cursor + 10, true);
+    const size = view.getUint32(cursor + 20, true);
+    const nameLength = view.getUint16(cursor + 28, true);
+    const extraLength = view.getUint16(cursor + 30, true);
+    const commentLength = view.getUint16(cursor + 32, true);
+    const localOffset = view.getUint32(cursor + 42, true);
+    const name = decoder.decode(new Uint8Array(buffer, cursor + 46, nameLength));
+    if (method !== 0) throw new Error("Gallery images must use stored ZIP entries.");
+    if (view.getUint32(localOffset, true) !== 0x04034b50) throw new Error("Gallery image header is invalid.");
+    const localNameLength = view.getUint16(localOffset + 26, true);
+    const localExtraLength = view.getUint16(localOffset + 28, true);
+    const dataOffset = localOffset + 30 + localNameLength + localExtraLength;
+    const bytes = buffer.slice(dataOffset, dataOffset + size);
+    sources[name] = URL.createObjectURL(new Blob([bytes], { type: "image/avif" }));
+    cursor += 46 + nameLength + extraLength + commentLength;
+  }
+  return sources;
+}
 
 const ui = {
   cs: { close: "Zavřít galerii", previous: "Předchozí fotografie", next: "Následující fotografie", count: "z", open: "Otevřít fotografii" },
@@ -43,6 +75,30 @@ const ui = {
 
 export function PhotoGallery({ locale }: { locale: Locale }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [extraSources, setExtraSources] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let cancelled = false;
+    let urls: string[] = [];
+    fetch("/images/gallery-extras.zip", { cache: "force-cache" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Gallery images could not be loaded.");
+        return response.arrayBuffer();
+      })
+      .then((buffer) => {
+        const sources = extractGalleryZip(buffer);
+        if (cancelled) {
+          Object.values(sources).forEach((url) => URL.revokeObjectURL(url));
+          return;
+        }
+        urls = Object.values(sources);
+        setExtraSources(sources);
+      })
+      .catch((error) => console.error("STILLMA gallery:", error));
+    return () => {
+      cancelled = true;
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, []);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
@@ -51,6 +107,7 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
   const isOpen = activeIndex !== null;
   const current = activeIndex === null ? null : gallery[activeIndex];
   const name = (item: (typeof gallery)[number]) => item[locale];
+  const imageSrc = (src: string) => src.startsWith("zip:") ? (extraSources[src.slice(4)] ?? "") : src;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -138,7 +195,7 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
             >
               <img
                 className={"st-photo " + (index === 0 ? "st-photo--hero" : "st-photo--tile")}
-                src={item.src}
+                src={imageSrc(item.src)}
                 alt={name(item)}
                 loading="lazy"
                 decoding="async"
@@ -173,7 +230,7 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
               <button type="button" className="st-lightbox-arrow st-lightbox-prev" onClick={() => step(-1)} aria-label={labels.previous}>‹</button>
               <img
                 className={"st-lightbox-image " + (activeIndex === 0 ? "st-lightbox-image--hero" : "st-lightbox-image--tile")}
-                src={current.src}
+                src={imageSrc(current.src)}
                 alt={name(current)}
               />
               <button type="button" className="st-lightbox-arrow st-lightbox-next" onClick={() => step(1)} aria-label={labels.next}>›</button>
