@@ -3,7 +3,7 @@ import type { Locale } from "../lib/routing";
 type HomeCopy = {
   description: string;
   navigation: { label: string; home: string; approach: string; living: string; story: string; contact: string; language: string; open: string; close: string };
-  hero: { label: string; lead: string; link: string; note: string; scroll: string };
+  hero: { label: string; lead: string; link: string; caption: string; photoAlt: string; scroll: string };
   approach: { label: string; title: string; introduction: string; principles: { title: string; text: string }[] };
   living: { label: string; title: string; text: string; detail: string; link: string; caption: string; photoAlt: string; facts: string[] };
   story: { label: string; title: string; paragraphs: string[]; year: string; yearLabel: string };
@@ -27,9 +27,10 @@ export const stillmaHomeCopy: Record<Locale, HomeCopy> = {
     },
     "hero": {
       "label": "Bydlení a každodenní život",
-      "lead": "STILLMA je značka pro bydlení a každodenní život. Stavíme ji na jednoduché myšlence: dobře bydlet, věci vybírat s rozmyslem a mít čas i na něco jiného než povinnosti.",
+      "lead": "Dobře bydlet, věci vybírat s rozmyslem a mít čas i na něco jiného než povinnosti. Na tom stojí STILLMA.",
       "link": "Prohlédnout Kanso Suites",
-      "note": "Založil Petr Urbánek",
+      "caption": "Kanso Suites · Kyselova 5 · Praha",
+      "photoAlt": "Křeslo, dřevěný pracovní stůl a denní světlo v apartmánu Kyselova 5",
       "scroll": "Náš přístup"
     },
     "approach": {
@@ -105,9 +106,10 @@ export const stillmaHomeCopy: Record<Locale, HomeCopy> = {
     },
     "hero": {
       "label": "Homes and everyday life",
-      "lead": "STILLMA is a brand for homes and everyday life. It starts with a simple idea: live comfortably, choose things with care and leave time for more than work and chores.",
+      "lead": "Live comfortably, choose things with care and make time for more than work and chores. That’s the idea behind STILLMA.",
       "link": "Explore Kanso Suites",
-      "note": "Founded by Petr Urbánek",
+      "caption": "Kanso Suites · Kyselova 5 · Prague",
+      "photoAlt": "Armchair, wooden desk and daylight at the Kyselova 5 apartment",
       "scroll": "Our approach"
     },
     "approach": {
@@ -183,9 +185,10 @@ export const stillmaHomeCopy: Record<Locale, HomeCopy> = {
     },
     "hero": {
       "label": "Wohnen und Alltag",
-      "lead": "STILLMA ist eine Marke für Wohnen und Alltag. Dahinter steht eine einfache Idee: gut wohnen, Dinge mit Bedacht auswählen und Zeit für mehr als Arbeit und Pflichten haben.",
+      "lead": "Gut wohnen, Dinge mit Bedacht auswählen und Zeit für mehr als Arbeit und Pflichten haben. Das ist die Idee hinter STILLMA.",
       "link": "Kanso Suites ansehen",
-      "note": "Gegründet von Petr Urbánek",
+      "caption": "Kanso Suites · Kyselova 5 · Prag",
+      "photoAlt": "Sessel, Holzschreibtisch und Tageslicht im Apartment Kyselova 5",
       "scroll": "Unser Ansatz"
     },
     "approach": {

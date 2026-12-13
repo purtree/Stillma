@@ -64,19 +64,22 @@
 .mobileNav { display: none; }
 
 .smallLabel, .sectionLabel { font-size: 11px; line-height: 1.6; letter-spacing: .09em; text-transform: uppercase; }
-.hero { position: relative; padding: 45px var(--gutter) 0; }
-.heroKicker { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
-.heroEdition { font-size: 9px; letter-spacing: .12em; color: var(--muted); }
-.heroTitle { margin: 54px 0 55px; font-size: clamp(36px, 10.5vw, 164px); line-height: 1.08; letter-spacing: -.065em; }
+.hero { position: relative; display: grid; grid-template-columns: .94fr 1.06fr; grid-template-rows: auto 1fr auto; column-gap: 7%; padding: 38px var(--gutter) 0; }
+.heroIntro { grid-column: 1; grid-row: 1; padding-top: clamp(20px, 3.2vw, 52px); }
+.heroTitle { margin: 28px 0 0; font-size: clamp(44px, 5.2vw, 84px); line-height: 1.12; letter-spacing: -.065em; }
 .heroTitle > span { display: block; white-space: nowrap; }
-.heroTitle > span:last-child { padding-left: 20%; color: var(--blue); }
+.heroTitle > span:last-child { padding-left: 12%; color: var(--blue); }
 .clay { color: var(--clay); }
-.heroBottom { display: grid; grid-template-columns: .7fr 1.2fr .8fr; align-items: start; gap: 6%; padding: 8px 0 54px; }
-.heroNote { font-size: 10px; line-height: 1.7; letter-spacing: .08em; text-transform: uppercase; padding-top: 6px; max-width: 170px; }
-.heroLead { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.65; max-width: 450px; }
+.heroVisual { grid-column: 2; grid-row: 1 / 3; min-width: 0; margin: 0; }
+.heroVisual > a { display: block; position: relative; overflow: hidden; }
+.heroVisual img { width: 100%; height: clamp(410px, 46vw, 650px); object-fit: cover; object-position: 25% 60%; transition: transform 500ms ease; }
+.heroVisual > a:hover img { transform: scale(1.015); }
+.heroVisual figcaption { padding-top: 12px; font-size: 10px; line-height: 1.6; color: var(--muted); }
+.heroBottom { grid-column: 1; grid-row: 2; align-self: start; padding: 32px 0 36px; }
+.heroLead { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.65; max-width: 370px; }
 .textLink, .lightLink { width: fit-content; max-width: 100%; display: inline-flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 48px; border-bottom: 1px solid currentColor; padding: 9px 0; font-size: 13px; line-height: 1.5; }
-.heroBottom .textLink { justify-self: end; margin-top: 1px; }
-.scrollLink { min-height: 54px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.heroBottom .textLink { margin-top: 24px; }
+.scrollLink { grid-column: 1 / -1; grid-row: 3; min-height: 54px; margin-top: 30px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
 .scrollLink .arrowDown { width: 17px; transform: rotate(135deg); }
 .scrollLink:hover .arrowDown { transform: rotate(135deg) translate(2px, -2px); }
 
@@ -149,7 +152,6 @@
 
 @media (min-width: 1800px) {
   .site { --gutter: max(88px, calc((100vw - 1600px) / 2)); }
-  .heroTitle { font-size: 184px; }
 }
 
 @media (max-width: 1100px) {
@@ -157,9 +159,10 @@
   .headerEnd { gap: 20px; }
   .desktopNav { gap: 20px; }
   .headerContact { display: none; }
-  .hero { padding-top: 38px; }
-  .heroTitle { margin-top: 60px; margin-bottom: 55px; }
-  .heroBottom { grid-template-columns: .6fr 1.3fr 1fr; gap: 5%; }
+  .hero { column-gap: 5%; padding-top: 30px; }
+  .heroIntro { padding-top: 24px; }
+  .heroTitle { margin-top: 24px; }
+  .heroBottom { padding-top: 26px; }
   .heroBottom .textLink { font-size: 12px; gap: 20px; }
   .approach { gap: 8%; padding-block: 90px; }
   .principles article { gap: 18px; }
@@ -177,9 +180,7 @@
   .mobileNav { position: absolute; display: block; top: 100%; left: 0; right: 0; padding: 16px var(--gutter) 26px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 14px 18px #252a2812; }
   .mobileNav > a { display: flex; align-items: center; justify-content: space-between; min-height: 61px; border-bottom: 1px solid var(--line); font-size: 23px; letter-spacing: -.04em; }
   .mobileNav > a:last-child { border-bottom: 0; }
-  .heroBottom { grid-template-columns: 1fr 1.1fr; gap: 25px; }
-  .heroNote { display: none; }
-  .heroBottom .textLink { align-self: end; margin-bottom: 2px; }
+  .heroLead { font-size: 15px; }
   .site h2 { font-size: 40px; }
   .principles h3 { font-size: 22px; }
   .livingCopy h2 { font-size: 56px; }
@@ -191,18 +192,22 @@
 
 @media (max-width: 760px) {
   .site { --gutter: 24px; }
-  .header { padding-block: 17px; gap: 10px; }
+  .header { padding-block: 12px; gap: 10px; }
   .brandLink { flex-basis: 145px; }
   .brandLink img { width: 145px; }
   .headerEnd { gap: 8px; }
-  .hero { padding-top: 31px; }
-  .heroEdition { display: none; }
-  .heroTitle { margin: 58px 0 49px; font-size: clamp(36px, 10.4vw, 78px); line-height: 1.14; letter-spacing: -.065em; }
-  .heroTitle > span:last-child { padding-left: 17%; }
-  .heroBottom { display: block; padding: 0 0 45px; }
-  .heroLead { max-width: 470px; font-size: 16px; line-height: 1.75; }
-  .heroBottom .textLink { font-size: 12px; margin-top: 21px; gap: 28px; }
-  .scrollLink { font-size: 10px; min-height: 50px; }
+  .hero { display: flex; flex-direction: column; padding-top: 25px; }
+  .heroIntro { padding-top: 0; }
+  .heroIntro .smallLabel { font-size: 10px; }
+  .heroTitle { margin: 20px 0 25px; font-size: clamp(34px, 10.4vw, 70px); line-height: 1.12; }
+  .heroTitle > span:last-child { padding-left: 14%; }
+  .heroVisual img { height: auto; aspect-ratio: 4 / 3; object-position: 35% 60%; }
+  .heroVisual figcaption { padding-top: 10px; font-size: 9px; }
+  .heroVisual .photoArrow { width: 38px; height: 38px; bottom: 12px; right: 12px; }
+  .heroBottom { padding: 24px 0 25px; }
+  .heroLead { max-width: 470px; font-size: 16px; line-height: 1.65; }
+  .heroBottom .textLink { font-size: 12px; margin-top: 15px; gap: 28px; }
+  .scrollLink { margin-top: 0; font-size: 10px; min-height: 50px; }
   .approach { display: block; padding: 70px var(--gutter) 77px; }
   .sectionLabel { margin-bottom: 29px !important; font-size: 10px; gap: 18px; }
   .site h2 { font-size: clamp(32px, 7.8vw, 49px); margin-bottom: 23px; }
@@ -254,7 +259,6 @@
   .headerEnd { gap: 1px; }
   .languages a { min-width: 29px; }
   .menuToggle { width: 36px; padding-inline: 5px; }
-  .heroTitle { margin-top: 51px; }
   .heroLead { font-size: 15px; }
   .site h2 { font-size: 31px; }
   .livingCopy h2 { font-size: 49px; }

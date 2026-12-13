@@ -25,10 +25,18 @@ export async function StillmaHome({ locale }: { locale: Locale }) {
       <StillmaHomeHeader locale={locale} home={links.home} languages={languages} />
       <main id="main-content" tabIndex={-1}>
         <section className={s.hero} aria-labelledby="home-title">
-          <div className={s.heroKicker}><span className={s.smallLabel}>{c.hero.label}</span><span className={s.heroEdition} aria-hidden="true">STILLMA / 01</span></div>
-          <h1 className={s.heroTitle} id="home-title" lang="en"><span>Experience less<span className={s.clay}>.</span></span><span>Live more<span className={s.clay}>.</span></span></h1>
+          <div className={s.heroIntro}>
+            <p className={s.smallLabel}>{c.hero.label}</p>
+            <h1 className={s.heroTitle} id="home-title" lang="en"><span>Experience less<span className={s.clay}>.</span></span><span>Live more<span className={s.clay}>.</span></span></h1>
+          </div>
+          <figure className={s.heroVisual}>
+            <Link href={links.property} aria-label={c.hero.caption}>
+              <img src="/images/workspace.avif" srcSet="/images/workspace-640.avif 640w, /images/workspace-1200.avif 1200w, /images/workspace.avif 1600w" sizes="(max-width: 760px) calc(112.6vw - 54px), (min-width: 1800px) 977px, 82vw" width="1600" height="1066" alt={c.hero.photoAlt} loading="eager" fetchPriority="high" decoding="async" />
+              <span className={s.photoArrow}><Arrow /></span>
+            </Link>
+            <figcaption>{c.hero.caption}</figcaption>
+          </figure>
           <div className={s.heroBottom}>
-            <p className={s.heroNote}>{c.hero.note}</p>
             <p className={s.heroLead}>{c.hero.lead}</p>
             <Link href={links.collection} className={s.textLink}>{c.hero.link}<Arrow /></Link>
           </div>
