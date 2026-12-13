@@ -1,4 +1,5 @@
-import { HomePage } from "@/components/site";
-import { buildPageMetadata } from "@/app/seo";
-export const metadata = buildPageMetadata("de", "home");
-export default function Page() { return <HomePage locale="de" />; }
+import { StillmaHome } from "@/components/stillma-home";
+import { stillmaHomeMetadata, stillmaHomeViewport } from "@/components/stillma-home-metadata";
+export const metadata = stillmaHomeMetadata("de");
+export const viewport = stillmaHomeViewport;
+export default function Page() { return <StillmaHome locale="de" />; }
