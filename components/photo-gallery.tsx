@@ -5,12 +5,33 @@ import type { Locale } from "./site";
 
 const gallery = [
   { cs: "Obývací pokoj", de: "Wohnbereich", en: "Living room", src: "/images/living-room.avif" },
+  { cs: "Sedačka a posezení", de: "Sofa und Sitzecke", en: "Sofa and lounge area", src: "/images/living-sofa.avif" },
+  { cs: "Obývací pokoj – detail", de: "Wohnbereich – Detail", en: "Living room detail", src: "/images/living-sofa-detail.avif" },
+  { cs: "Obývací pokoj s televizí", de: "Wohnbereich mit Fernseher", en: "Living room with TV", src: "/images/living-tv-angle.avif" },
+  { cs: "TV a obývací stěna", de: "TV- und Medienbereich", en: "TV and media area", src: "/images/living-tv-front.avif" },
+  { cs: "Obývací pokoj – pohled od okna", de: "Wohnbereich – Blick vom Fenster", en: "Living room from the window", src: "/images/living-window.avif" },
+  { cs: "TV koutek", de: "TV-Ecke", en: "TV corner", src: "/images/living-media.avif" },
+  { cs: "Relaxační kout", de: "Entspannungsecke", en: "Relaxation corner", src: "/images/living-corner.avif" },
+  { cs: "Obývací pokoj a jídelna", de: "Wohn- und Essbereich", en: "Living and dining area", src: "/images/living-dining-wide.avif" },
+  { cs: "Jídelní kout", de: "Essbereich", en: "Dining area", src: "/images/dining-perspective.avif" },
+  { cs: "Jídelna – další pohled", de: "Essbereich – weitere Perspektive", en: "Dining area – another view", src: "/images/dining-alt.avif" },
   { cs: "Kuchyně a jídelna", de: "Küche und Essbereich", en: "Kitchen and dining", src: "/images/kitchen-dining.avif" },
-  { cs: "Ložnice", de: "Schlafzimmer", en: "Bedroom", src: "/images/bedroom.avif" },
-  { cs: "Pracovna / relaxační místnost", de: "Arbeits- und Entspannungszimmer", en: "Workspace & relaxation room", src: "/images/workspace.avif" },
-  { cs: "Soukromá infrasauna", de: "Private Infrarotsauna", en: "Private infrared sauna", src: "/images/sauna.avif" },
-  { cs: "Koupelna", de: "Badezimmer", en: "Bathroom", src: "/images/bathroom-suite.avif" },
+  { cs: "Kuchyně – detail", de: "Küche – Detail", en: "Kitchen detail", src: "/images/kitchen-detail.avif" },
+  { cs: "Kuchyně z jídelní části", de: "Küche aus dem Essbereich", en: "Kitchen from the dining area", src: "/images/kitchen-portrait.avif" },
   { cs: "Balkon", de: "Balkon", en: "Balcony", src: "/images/balcony.avif" },
+  { cs: "Ložnice", de: "Schlafzimmer", en: "Bedroom", src: "/images/bedroom.avif" },
+  { cs: "Ložnice – povlečená postel", de: "Schlafzimmer – bezogenes Bett", en: "Bedroom – made bed", src: "/images/bedroom-detail.avif" },
+  { cs: "Pracovna / relaxační místnost", de: "Arbeits- und Entspannungszimmer", en: "Workspace & relaxation room", src: "/images/workspace.avif" },
+  { cs: "Koupelna", de: "Badezimmer", en: "Bathroom", src: "/images/bathroom-suite.avif" },
+  { cs: "Umyvadlová část", de: "Waschtischbereich", en: "Vanity area", src: "/images/bathroom-vanity.avif" },
+  { cs: "Koupelna – další pohled", de: "Badezimmer – weitere Perspektive", en: "Bathroom – another view", src: "/images/bathroom-wide.avif" },
+  { cs: "Sprchový kout", de: "Dusche", en: "Shower", src: "/images/shower.avif" },
+  { cs: "Soukromá infrasauna", de: "Private Infrarotsauna", en: "Private infrared sauna", src: "/images/sauna.avif" },
+  { cs: "Koupelna a prádelní kout", de: "Bad und Hauswirtschaftsbereich", en: "Bathroom and laundry area", src: "/images/bathroom-sauna.avif" },
+  { cs: "Samostatná toaleta", de: "Separates WC", en: "Separate toilet", src: "/images/toilet.avif" },
+  { cs: "Předsíň", de: "Eingangsbereich", en: "Entrance hall", src: "/images/hallway-bench.avif" },
+  { cs: "Vstupní prostor", de: "Flur", en: "Hallway", src: "/images/hallway-entry.avif" },
+  { cs: "Vestavěné úložné prostory", de: "Einbauschränke", en: "Built-in storage", src: "/images/wardrobe.avif" },
 ] as const;
 
 const ui = {
@@ -123,7 +144,7 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
               />
               <span className="st-photo-zoom" aria-hidden="true">↗</span>
             </button>
-            <figcaption><span>0{index + 1}</span><strong>{name(item)}</strong></figcaption>
+            <figcaption><span>{String(index + 1).padStart(2, "0")}</span><strong>{name(item)}</strong></figcaption>
           </figure>
         ))}
       </div>
