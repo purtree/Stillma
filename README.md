@@ -2,6 +2,19 @@
 
 Editorial website for the STILLMA group and its Kanso Suites residential rental brand.
 
+## STILLMA parent identity
+
+The three home routes use their own identity, copy and components. Kanso Suites retains its existing pages, shared components, styles, photography and enquiry flow.
+
+- `components/stillma-home.tsx` and `stillma-home-header.tsx` render the parent homepage and its responsive navigation.
+- `components/stillma-home-copy.ts` contains the separate Czech, English and German parent copy.
+- `components/stillma-home.module.css` scopes the paper, ink, blue and clay palette and self-hosted Work Sans typography to the parent homepage.
+- `components/stillma-home-metadata.ts` defines the parent canonical links, language alternates, social image and icons without changing Kanso Suites metadata.
+- `public/brand/stillma/` contains outlined vector wordmarks, the double-L mark, favicon and social exports, plus fonts and their license.
+- Keep `main-content` and `approach` anchors: existing Kanso Suites links depend on them.
+
+Only current public offers appear on the website. Do not publish internal strategy documents or unannounced projects. The year 2001 refers to the family business background, not the founding of STILLMA.
+
 ## Public domains
 
 - `www.stillma.com` — English
@@ -49,7 +62,7 @@ Keep full-resolution originals archived outside the public repository. Publish c
 
 ## Content and enquiry
 
-- `components/editorial-copy.ts` holds the Czech, English and German content. Keep commercial facts consistent across languages.
+- `components/editorial-copy.ts` holds the existing Kanso Suites content in Czech, English and German. Keep commercial facts consistent across languages. Parent homepage copy lives separately in `components/stillma-home-copy.ts`.
 - `lib/routing.ts` defines public language domains and preview routes. Public links omit language prefixes; preview links retain them.
 - The enquiry form validates a minimum calendar month, including month-end dates, using the current date in Prague.
 - Preparing an enquiry opens the visitor's email application. The visitor sends the message themselves; no form backend or live availability integration is configured.
