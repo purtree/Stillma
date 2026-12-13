@@ -105,7 +105,7 @@
 .lightLink { margin-top: 30px; }
 .livingPhoto { margin: 0; min-width: 0; }
 .livingPhoto > a { display: block; position: relative; overflow: hidden; }
-.livingPhoto img { width: 100%; height: auto; aspect-ratio: 1.2; object-fit: cover; object-position: 53% 50%; transition: transform 500ms ease; }
+.livingPhoto img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 53% 50%; transition: transform 500ms ease; }
 .livingPhoto > a:hover img { transform: scale(1.015); }
 .photoArrow { position: absolute; bottom: 16px; right: 16px; display: grid; place-items: center; width: 46px; height: 46px; color: var(--ink); background: var(--paper); }
 .livingPhoto figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 15px 0 0; font-size: 10px; color: #d7ddda; }
@@ -161,7 +161,6 @@
   .principles article { gap: 18px; }
   .livingGrid { grid-template-columns: .8fr 1fr; gap: 7%; }
   .livingCopy > p { font-size: 14px; }
-  .livingPhoto img { aspect-ratio: .95; }
   .story { padding-block: 95px; gap: 8%; }
   .contact { gap: 8%; }
 }
@@ -182,7 +181,6 @@
   .livingCopy h2 { font-size: 56px; }
   .livingTop { margin-bottom: 44px; }
   .livingGrid { gap: 5%; }
-  .livingPhoto img { aspect-ratio: .8; }
   .storyCopy { padding-top: 55px; }
   .contact h2 { font-size: 33px; }
 }
@@ -220,7 +218,7 @@
   .livingCopy > p { max-width: 510px; font-size: 15px; }
   .livingCopy > .livingDetail { font-size: 13px; margin-top: 16px; }
   .lightLink { margin-top: 21px; font-size: 12px; }
-  .livingPhoto img { aspect-ratio: 1.1; object-position: 52% 50%; }
+  .livingPhoto img { object-position: 52% 50%; }
   .livingPhoto figcaption { font-size: 10px; }
   .livingFacts { margin-top: 28px; font-size: 9px; gap: 12px 22px; }
   .livingFacts li { gap: 8px; }
