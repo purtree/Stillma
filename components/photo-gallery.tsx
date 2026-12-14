@@ -22,12 +22,12 @@ const gallery = [
   { cs: "Ložnice", de: "Schlafzimmer", en: "Bedroom", src: "/images/bedroom.avif", width: 1600, height: 1066 },
   { cs: "Ložnice – pohled ke skříni", de: "Schlafzimmer – Blick zum Schrank", en: "Bedroom – view towards the wardrobe", src: "/images/bedroom-detail.avif", width: 1600, height: 1066 },
   { cs: "Pracovna / relaxační místnost", de: "Arbeits- und Entspannungszimmer", en: "Workspace & relaxation room", src: "/images/workspace.avif", width: 1600, height: 1066 },
-  { cs: "Koupelna", de: "Badezimmer", en: "Bathroom", src: "/images/bathroom-suite.avif", width: 1600, height: 1066 },
+  { cs: "Koupelna", de: "Badezimmer", en: "Bathroom", src: "/images/bathroom-suite-refreshed.webp", width: 1600, height: 1066 },
   { cs: "Umyvadlová část", de: "Waschtischbereich", en: "Vanity area", src: "/images/bathroom-vanity.avif", width: 1066, height: 1600 },
   { cs: "Koupelna – další pohled", de: "Badezimmer – weitere Perspektive", en: "Bathroom – another view", src: "/images/bathroom-wide.avif", width: 1600, height: 1088 },
   { cs: "Sprchový kout", de: "Dusche", en: "Shower", src: "/images/shower.avif", width: 1066, height: 1600 },
-  { cs: "Soukromá infrasauna", de: "Private Infrarotsauna", en: "Private infrared sauna", src: "/images/sauna.avif", width: 1066, height: 1600 },
-  { cs: "Koupelna a prádelní kout", de: "Bad und Hauswirtschaftsbereich", en: "Bathroom and laundry area", src: "/images/bathroom-sauna.avif", width: 1600, height: 1066 },
+  { cs: "Soukromá infrasauna", de: "Private Infrarotsauna", en: "Private infrared sauna", src: "/images/sauna-refreshed.webp", width: 1066, height: 1600 },
+  { cs: "Koupelna a prádelní kout", de: "Bad und Hauswirtschaftsbereich", en: "Bathroom and laundry area", src: "/images/bathroom-sauna-refreshed.webp", width: 1600, height: 1066 },
   { cs: "Samostatná toaleta", de: "Separates WC", en: "Separate toilet", src: "/images/toilet.avif", width: 1066, height: 1600 },
   { cs: "Předsíň", de: "Eingangsbereich", en: "Entrance hall", src: "/images/hallway-bench.avif", width: 1066, height: 1600 },
   { cs: "Vstupní prostor", de: "Flur", en: "Hallway", src: "/images/hallway-entry.avif", width: 1066, height: 1600 },
@@ -36,7 +36,7 @@ const gallery = [
 
 const overviewSources = [
   "/images/living-room.avif", "/images/bedroom.avif", "/images/kitchen-dining.avif",
-  "/images/workspace.avif", "/images/sauna.avif", "/images/bathroom-suite.avif", "/images/balcony.avif",
+  "/images/workspace.avif", "/images/sauna-refreshed.webp", "/images/bathroom-suite-refreshed.webp", "/images/balcony.avif",
 ];
 
 const ui = {
@@ -66,8 +66,9 @@ function Arrow({ direction = "right" }: { direction?: "right" | "left" | "diagon
 }
 
 type GalleryPhoto = (typeof gallery)[number];
-const variant = (photo: GalleryPhoto, width: number) => photo.src.replace(".avif", `-${width}.avif`);
+const variant = (photo: GalleryPhoto, width: number) => photo.src.endsWith(".webp") ? photo.src : photo.src.replace(".avif", `-${width}.avif`);
 const sourceSet = (photo: GalleryPhoto) => {
+  if (photo.src.endsWith(".webp")) return undefined;
   const mediumWidth = photo.width >= 1200 ? 1200 : 960;
   return `${variant(photo, 640)} 640w, ${variant(photo, mediumWidth)} ${mediumWidth}w, ${photo.src} ${photo.width}w`;
 };
