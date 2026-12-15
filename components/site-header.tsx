@@ -54,7 +54,7 @@ export function Header({ locale, page, links, languages, labels: n, enquire }: H
   return (
     <header ref={header} id="top" className="mast wrap">
       <a href={links.home} className="wordmark" onClick={() => setOpen(false)}>
-        <img src="/brand/stillma/stillma-wordmark-ink.svg" width="160" height="30" alt="STILLMA" />
+        <img src="/brand/stillma/stillma-logo-ink.svg" width="206" height="36" alt="STILLMA" />
       </a>
       <nav className="mast-nav" aria-label={n.label}>
         {nav.map(([url, name]) => <a key={url} href={url} aria-current={url === links[page] ? "page" : undefined}>{name}</a>)}

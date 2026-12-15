@@ -4,14 +4,14 @@ import { localeHosts, publicPageUrl, type Locale, type PageKind } from "../lib/r
 type Page = "kanso" | "property";
 const copy = {
   kanso: {
-    cs: {title: "Kanso Suites – pronájem zařízeného bytu v Praze | STILLMA", description: "Zařízené bydlení v Praze na měsíc i déle. Seznamte se s Kanso Suites a prohlédněte si byt 3+1 s pracovnou, balkonem a infrasaunou v Kobylisích."},
-    en: {title: "Kanso Suites – furnished apartment for rent in Prague | STILLMA", description: "Rent a furnished home in Prague for a month or longer. Discover Kanso Suites and explore our apartment with a private study, balcony and infrared sauna."},
-    de: {title: "Kanso Suites – möblierte Wohnung in Prag mieten | STILLMA", description: "Wohnen in Prag ab einem Monat. Entdecken Sie Kanso Suites und unsere möblierte Wohnung in Kobylisy mit Arbeitszimmer, Balkon und eigener Infrarotsauna."},
+    cs: {title: "Kanso Suites | Designový apartmán v Praze na měsíc i déle", description: "Hledáte ubytování v Praze na měsíc nebo déle? Prohlédněte si zařízený byt k pronájmu v Kobylisích s pracovnou, balkonem a vlastní infrasaunou."},
+    en: {title: "Kanso Suites | Boutique apartment in Prague near Ládví", description: "Looking for monthly accommodation in Prague? Rent a furnished apartment in Kobylisy with a private study, balcony and infrared sauna, a short walk from the metro."},
+    de: {title: "Kanso Suites | Möbliertes Design-Apartment in Prag", description: "Wohnen auf Zeit in Prag ab einem Monat. Entdecken Sie die Wohnung in Kobylisy mit separatem Arbeitszimmer, Balkon und Infrarotsauna nahe der Metro Ládví."},
   },
   property: {
-    cs: {title: "Kyselova 5 – pronájem bytu 3+1 v Praze 8 | Kanso Suites", description: "Zařízený byt 3+1, 65 m² u metra Ládví. Samostatná pracovna, balkon a vlastní infrasauna. Od 39 990 Kč měsíčně včetně služeb. Nájem od jednoho měsíce."},
-    en: {title: "Kyselova 5 – furnished 65 m² apartment in Prague 8 | Kanso Suites", description: "Rent a furnished 65 m² apartment near Ládví metro with a separate study, balcony and private infrared sauna. From CZK 39,990 per month including service charges."},
-    de: {title: "Kyselova 5 – möblierte 3-Zimmer-Wohnung in Prag 8 | Kanso Suites", description: "65 m² nahe der Metrostation Ládví mit Arbeitszimmer, Balkon und eigener Infrarotsauna. Ab 39.990 CZK monatlich inklusive Nebenkosten. Mietdauer ab einem Monat."}
+    cs: {title: "Pronájem bytu 3+1 u metra Ládví, Praha 8 | Kyselova 5", description: "Zařízený byt 65 m² v Kobylisích s pracovnou, balkonem a vlastní infrasaunou. Nájem od 39 990 Kč měsíčně včetně služeb. Prohlédněte si všech 28 fotografií."},
+    en: {title: "Furnished flat for rent in Prague 8 | Kyselova 5, Ládví", description: "Rent a 65 m² one-bedroom apartment with a separate study, balcony and private infrared sauna from CZK 39,990 per month including service charges. One month minimum."},
+    de: {title: "3-Zimmer-Wohnung in Prag 8 mieten | Kyselova 5, Ládví", description: "Möblierte 65 m² in Kobylisy mit Arbeitszimmer, Balkon und eigener Infrarotsauna. Ab 39.990 CZK monatlich inklusive Nebenkosten. Mietdauer ab einem Monat."}
   }
 };
 

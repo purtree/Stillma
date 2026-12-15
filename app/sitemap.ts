@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const locale = localeFromHostname(hostnameFromHeaders(await headers())) ?? "en";
   return pages.map(({ page, priority }) => ({
     url: publicPageUrl(locale, page),
+    lastModified: "2026-12-15",
     changeFrequency: "monthly",
     priority,
     alternates: {

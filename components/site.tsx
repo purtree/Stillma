@@ -20,6 +20,20 @@ function DirectContact() {
   return <a className="line-link" href={"mailto:" + person.email + "?subject=Kanso%20Suites%20%E2%80%93%20Kyselova%205"}>{person.email}<ArrowIcon /></a>;
 }
 
+function Breadcrumbs({ locale, detail = false }: { locale: Locale; detail?: boolean }) {
+  const links = [
+    { name: "STILLMA", item: publicPageUrl(locale, "home") },
+    { name: "Kanso Suites", item: publicPageUrl(locale, "collection") },
+  ];
+  if (detail) links.push({ name: "Kyselova 5", item: publicPageUrl(locale, "property") });
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: links.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g,"\\u003c") }} />;
+}
+
 export async function KansoPage({ locale }: { locale: Locale }) {
   const { c, links, header, footer } = await pageFrame(locale, "collection");
   const s = c.collection;
@@ -27,6 +41,7 @@ export async function KansoPage({ locale }: { locale: Locale }) {
     <>
       {header}
       <main id="main-content" tabIndex={-1}>
+        <Breadcrumbs locale={locale} />
         <section className="collection-lead" aria-labelledby="collection-title">
           <Photo name="living-sofa-detail" alt={c.alt.sofa} priority sizes="(max-width: 760px) max(100vw, 880px), 100vw" />
           <div className="wrap">
@@ -93,6 +108,12 @@ function ApartmentSchema({ locale }: { locale: Locale }) {
     description: editorialCopy[locale].property.desc,
     image: ["living-room.webp", "workspace.avif", "bedroom.avif"].map(f => localeHosts[locale] + "/images/" + f),
     address: { "@type":"PostalAddress", streetAddress:address, addressLocality:"Praha 8", postalCode:"182 00", addressCountry:"CZ" },
+    // Address point from RÚIAN 22369121, converted from S-JTSK to WGS84.
+    geo: { "@type": "GeoCoordinates", latitude: 50.127512, longitude: 14.466602 },
+    hasMap: mapURL,
+    amenityFeature: editorialCopy[locale].property.features.slice(3,5).map(([name]) => ({
+      "@type": "LocationFeatureSpecification", name, value: true,
+    })),
     floorSize: { "@type":"QuantitativeValue", value:65, unitCode:"MTK" },
     numberOfRooms: 3,
     numberOfBedrooms: 1,
@@ -108,6 +129,7 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
     <>
       {header}
       <main id="main-content" tabIndex={-1}>
+        <Breadcrumbs locale={locale} detail />
         <section className="wrap property-top" aria-labelledby="property-title">
           <div className="property-heading">
             <div>

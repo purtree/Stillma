@@ -18,7 +18,7 @@ export async function pageFrame(locale: Locale, page: PageKind) {
       <div className="wrap">
         <div className="foot-row">
           <a href={links.home} className="foot-brand">
-            <img src="/brand/stillma/stillma-wordmark-paper.svg" loading="lazy" width="160" height="30" alt="STILLMA" />
+            <img src="/brand/stillma/stillma-logo-paper.svg" loading="lazy" width="206" height="36" alt="STILLMA" />
             <span lang="en">Experience less. Live more.</span>
           </a>
           <nav aria-label={n.label}>

@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.stillma.com"),
   title: { default: "STILLMA — Experience less. Live more.", template: "%s — STILLMA" },
   description: "A family brand from Prague. Explore the furnished apartment for rent at Kanso Suites.",
+  icons: {
+    icon: [
+      { url: "/brand/stillma/favicon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/brand/stillma/favicon.svg", sizes: "any", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/brand/stillma/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   applicationName: "STILLMA",
   openGraph: {
     type: "website",
@@ -16,9 +23,9 @@ export const metadata: Metadata = {
     title: "STILLMA — Experience less. Live more.",
     description: "Discover Kanso Suites, a furnished apartment for rent in Prague for a month or longer.",
     url: "https://www.stillma.com/",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "STILLMA — Experience less. Live more." }],
+    images: [{ url: "/brand/stillma/og-stillma.png", width: 1200, height: 630, alt: "STILLMA — Experience less. Live more." }],
   },
-  twitter: { card: "summary_large_image", title: "STILLMA — Experience less. Live more.", images: ["/og-image.jpg"] },
+  twitter: { card: "summary_large_image", title: "STILLMA — Experience less. Live more.", images: ["/brand/stillma/og-stillma.png"] },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f6f0" };
@@ -33,6 +40,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     name: "STILLMA",
     url: `${localeHosts[language]}/`,
     inLanguage: language,
+    publisher: {
+      "@type": "Organization",
+      "@id": "https://www.stillma.com/#stillma",
+      name: "STILLMA",
+      url: "https://www.stillma.com/",
+      logo: "https://www.stillma.com/brand/stillma/stillma-ma.png",
+    },
   };
 
   return (
