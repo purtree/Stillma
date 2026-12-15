@@ -1,175 +1,201 @@
-import { accommodationContact } from "../lib/contacts";
-import Link from "next/link";
-import { headers } from "next/headers";
+import { rentalContact as person } from "../lib/contacts";
+import { localeHosts, publicPageUrl, type Locale } from "../lib/routing";
 import { AvailabilityCalendar } from "./availability-calendar";
 import { PhotoGallery } from "./photo-gallery";
-import { editorialCopy } from "./editorial-copy";
-import { Header } from "./site-header";
+import { address, editorialCopy, mapURL, routeURL, photoCount } from "./editorial-copy";
 import { ArrowIcon } from "./icons";
-import { hostnameFromHeaders, localeFromHostname, publicPageUrl, sitePaths, type Locale, type PageKind } from "../lib/routing";
+import { pageFrame, Rent } from "./site-frame";
+import { Photo } from "./photography";
+import { PropertyNav } from "./property-nav";
+import { OpenPhoto } from "./photo-tour";
 
 export type { Locale } from "../lib/routing";
 
-async function navigation(locale: Locale, page: PageKind = "home") {
-  const requestHeaders = await headers();
-  const publicDomain = Boolean(localeFromHostname(hostnameFromHeaders(requestHeaders)));
-  const links = sitePaths(locale, publicDomain);
-  const languages = Object.fromEntries((["cs", "de", "en"] as const).map(language => [language, publicDomain ? publicPageUrl(language, page) : sitePaths(language, false)[page]])) as Record<Locale, string>;
-  return { links, languages };
-}
-
-export async function SiteHeader({ locale, dark = false, page = "home" }: { locale: Locale; dark?: boolean; page?: PageKind }) {
-  const { links, languages } = await navigation(locale, page);
-  return <Header locale={locale} dark={dark} page={page} links={links} languages={languages} />;
-}
-
-export async function SiteFooter({ locale }: { locale: Locale }) {
-  const { links } = await navigation(locale);
+function Facts({locale}: {locale: Locale}) {
   const c = editorialCopy[locale];
-  return (
-    <footer className="st-footer">
-      <div className="st-footer-main">
-        <div className="st-footer-brand"><Link href={links.home} className="st-wordmark" aria-label={c.shared.navigation.home}>STILLMA <span aria-hidden="true">間</span></Link><p>Experience less. Live more.</p><small>{c.shared.footerLine}</small></div>
-        <nav className="st-footer-links" aria-label={c.shared.usefulLinks}>
-          <span className="st-eyebrow">{c.shared.usefulLinks}</span>
-          <Link href={links.collection}>Kanso Suites</Link>
-          <Link href={links.property}>Kyselova 5</Link>
-          <Link href={links.home + "#approach"}>{c.shared.navigation.philosophy}</Link>
-        </nav>
-        <div className="st-footer-contact"><span className="st-eyebrow">{c.shared.emailLabel}</span><a href={`mailto:${accommodationContact.email}`}>{accommodationContact.email}<ArrowIcon /></a><Link href={links.property + "#availability"}>{c.shared.primaryCTA}</Link></div>
-      </div>
-      <div className="st-footer-bottom"><span>© {new Date().getFullYear()} STILLMA</span><span>{c.home.heritage}</span><span>Prague · 間</span></div>
-    </footer>
-  );
+  return <ul className="facts">{["65 m²", c.size, c.minimum].map(f => <li key={f}>{f}</li>)}</ul>;
 }
 
-function ApartmentPhoto({ name = "living-room", alt, className = "", priority = false, sizes = "(max-width: 760px) 100vw, 55vw" }: { name?: string; alt: string; className?: string; priority?: boolean; sizes?: string }) {
-  return <img className={"st-apartment-photo " + className} src={"/images/" + name + ".avif"} srcSet={"/images/" + name + "-640.avif 640w, /images/" + name + "-1200.avif 1200w, /images/" + name + ".avif 1600w"} sizes={sizes} width={1600} height={1066} alt={alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" />;
-}
-
-function SectionLabel({ number, children }: { number?: string; children: React.ReactNode }) {
-  return <div className="st-section-label">{number && <span aria-hidden="true">{number}</span>}<span>{children}</span></div>;
-}
-
-function Principles({ items }: { items: { title: string; text: string }[] }) {
-  return <div className="st-principles">{items.map((item, index) => <article key={item.title}><span className="st-item-number" aria-hidden="true">0{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>;
-}
-
-const labels = {
-  cs: { rooms: "Místnosti a vybavení", photos: "Fotografie", location: "Lokalita", price: "Nájem", enquiry: "Poptávka", philosophy: "Náš přístup", about: "O STILLMA", collection: "Bydlení v Praze", viewPhotos: "Prohlédnout fotografie", apartment: "Apartmán", localNav: "Na této stránce", brand: "Značka STILLMA", study: "Pracovna", month: "Od jednoho měsíce", form: "Váš termín", questions: "Před nastěhováním", prague: "Praha" },
-  en: { rooms: "Rooms and furnishings", photos: "Photographs", location: "Location", price: "Rent", enquiry: "Enquire", philosophy: "Our approach", about: "About STILLMA", collection: "Living in Prague", viewPhotos: "View photographs", apartment: "Apartment", localNav: "On this page", brand: "A STILLMA brand", study: "The study", month: "One month or longer", form: "Your dates", questions: "Before moving in", prague: "Prague" },
-  de: { rooms: "Räume und Ausstattung", photos: "Fotografien", location: "Lage", price: "Miete", enquiry: "Anfrage", philosophy: "Unser Ansatz", about: "Über STILLMA", collection: "Wohnen in Prag", viewPhotos: "Fotos ansehen", apartment: "Apartment", localNav: "Auf dieser Seite", brand: "Eine Marke von STILLMA", study: "Das Arbeitszimmer", month: "Ab einem Monat", form: "Ihr Zeitraum", questions: "Vor dem Einzug", prague: "Prag" },
-};
-
-export async function HomePage({ locale }: { locale: Locale }) {
-  const { home: c, shared: s } = editorialCopy[locale];
-  const { links } = await navigation(locale);
-  const l = labels[locale];
-  return (
-    <>
-      <SiteHeader locale={locale} dark page="home" />
-      <main id="main-content" tabIndex={-1}>
-        <section className="st-home-hero" aria-labelledby="home-title">
-          <ApartmentPhoto alt={s.photoAlt.living} className="st-hero-photo" priority sizes="max(100vw, 1441px)" />
-          <div className="st-hero-shade" aria-hidden="true" />
-          <div className="st-hero-copy st-shell">
-            <p className="st-eyebrow">{c.eyebrow}</p>
-            <h1 id="home-title">Experience less.<br /><em>Live more.</em></h1>
-            <p className="st-hero-lead">{c.lead}</p>
-            <div className="st-hero-links"><Link className="st-link-light" href={links.collection}>{s.learnMore}<ArrowIcon /></Link><a className="st-text-link-light" href="#approach">{s.navigation.philosophy}</a></div>
-          </div>
-          <div className="st-hero-index" aria-hidden="true"><span>01</span><i />STILLMA / KANSO SUITES</div>
-        </section>
-
-        <section className="st-section st-home-project" aria-labelledby="home-project-title">
-          <SectionLabel number="01">{c.projectLabel}</SectionLabel>
-          <div className="st-editorial-split">
-            <div className="st-project-photo"><ApartmentPhoto name="kitchen-dining" alt={s.photoAlt.kitchen} sizes="(max-width: 760px) calc(112.6vw - 54px), 900px" /><span className="st-photo-label">Kyselova 5 · {l.prague} 8</span></div>
-            <div className="st-editorial-copy"><p className="st-eyebrow">{l.brand}</p><h2 id="home-project-title">Kanso<br /><em>Suites.</em></h2><p>{c.projectText}</p><div className="st-inline-facts"><span>65 m²</span><span>3+1</span><span>{l.month}</span></div><Link className="st-link-dark" href={links.property}>{s.viewApartment}<ArrowIcon /></Link></div>
-          </div>
-        </section>
-
-        <section className="st-section st-approach" id="approach" aria-labelledby="approach-title">
-          <SectionLabel number="02">{l.philosophy}</SectionLabel>
-          <div className="st-section-intro"><h2 id="approach-title">{c.introTitle}</h2><p>{c.introText}</p></div>
-          <Principles items={c.principles} />
-        </section>
-
-        <section className="st-section st-about" aria-labelledby="about-title">
-          <div><p className="st-eyebrow">{l.about}</p><h2 id="about-title">{c.aboutTitle}</h2></div>
-          <div><p>{c.aboutText}</p><p className="st-heritage"><span aria-hidden="true">2001</span>{c.heritage}</p></div>
-        </section>
-      </main>
-      <SiteFooter locale={locale} />
-    </>
-  );
+function DirectContact() {
+  return <a className="line-link" href={"mailto:" + person.email + "?subject=Kanso%20Suites%20%E2%80%93%20Kyselova%205"}>{person.email}<ArrowIcon /></a>;
 }
 
 export async function KansoPage({ locale }: { locale: Locale }) {
-  const { collection: c, shared: s } = editorialCopy[locale];
-  const { links } = await navigation(locale, "collection");
-  const l = labels[locale];
+  const { c, links, header, footer } = await pageFrame(locale, "collection");
+  const s = c.collection;
   return (
     <>
-      <SiteHeader locale={locale} dark page="collection" />
+      {header}
       <main id="main-content" tabIndex={-1}>
-        <section className="st-collection-hero" aria-labelledby="collection-title">
-          <div className="st-collection-copy"><p className="st-eyebrow">{l.brand} · {l.prague}</p><h1 id="collection-title">Kanso<br /><em>Suites.</em></h1><p>{c.lead}</p><Link className="st-link-light" href="#apartments">{s.viewApartment}<ArrowIcon /></Link></div>
-          <div className="st-collection-photo"><ApartmentPhoto name="living-room" alt={s.photoAlt.living} priority sizes="(max-width: 500px) max(100vw, 451px), (max-width: 760px) max(100vw, 571px), max(50vw, 1200px)" /><span>KANSO / 001</span></div>
+        <section className="collection-lead" aria-labelledby="collection-title">
+          <Photo name="living-sofa-detail" alt={c.alt.sofa} priority sizes="(max-width: 760px) max(100vw, 880px), 100vw" />
+          <div className="wrap">
+            <p className="kicker" lang="en">By STILLMA</p>
+            <h1 id="collection-title">Kanso <em>Suites</em></h1>
+            <p className="statement">{s.title}</p>
+            <a className="action reverse" href={links.property}>{s.see}<ArrowIcon diagonal={false}/></a>
+          </div>
         </section>
-
-        <section className="st-section st-listing-section" id="apartments" aria-labelledby="listing-title">
-          <SectionLabel number="01">{c.listingLabel}</SectionLabel>
-          <article className="st-apartment-listing">
-            <Link href={links.property} className="st-listing-photo" aria-label={s.viewApartment}><ApartmentPhoto name="kitchen-dining" alt={s.photoAlt.kitchen} sizes="(max-width: 760px) calc(112.6vw - 54px), 720px" /><span className="st-image-link-icon"><ArrowIcon /></span></Link>
-            <div className="st-listing-copy"><p className="st-eyebrow">Kobylisy · {l.prague} 8</p><h2 id="listing-title">Kyselova 5</h2><div className="st-inline-facts"><span>65 m²</span><span>3+1</span><span>{l.month}</span></div><p>{c.listingText}</p><div className="st-listing-price"><strong>{s.priceFrom}</strong><span>{s.pricePeriod}</span></div><Link className="st-link-dark" href={links.property}>{s.viewApartment}<ArrowIcon /></Link></div>
-          </article>
+        <a className="index-bar wrap" href="#apartments">
+          <span>Kyselova 5 <i>·</i> {c.city} 8</span>
+          <Facts locale={locale} />
+          <Rent locale={locale} />
+          <ArrowIcon diagonal={false} />
+        </a>
+        <section className="wrap apartment space" id="apartments" aria-labelledby="listing-title">
+          <a className="zoom" href={links.property} aria-label={s.see}>
+            <Photo name="bedroom" alt={c.alt.bedroom} />
+          </a>
+          <div>
+            <p className="kicker">{c.city} 8 · Kobylisy</p>
+            <h2 id="listing-title">Kyselova 5</h2>
+            <p className="prose">{s.listing}</p>
+            <Facts locale={locale} />
+            <Rent locale={locale} />
+            <a className="action" href={links.property}>{c.view}<ArrowIcon diagonal={false} /></a>
+          </div>
         </section>
-
-        <section className="st-section st-collection-story" aria-labelledby="collection-story-title"><SectionLabel number="02">{l.collection}</SectionLabel><div className="st-section-intro"><h2 id="collection-story-title">{c.introTitle}</h2><p>{c.introText}</p></div><Principles items={c.principles} /></section>
-        <section className="st-section st-kanso-note" aria-labelledby="kanso-principle"><span className="st-kanji" aria-hidden="true">間</span><div><p className="st-eyebrow">Kanso / 簡素</p><h2 id="kanso-principle">{c.philosophyTitle}</h2><p>{c.philosophyText}</p><Link className="st-link-dark" href={links.home + "#approach"}>{s.navigation.philosophy}<ArrowIcon /></Link></div></section>
-        <section className="st-contact-band"><div><p className="st-eyebrow">Kanso Suites · {l.prague}</p><h2>{s.contactTitle}</h2><p>{s.contactText}</p></div><Link className="st-button st-button--light" href={links.property + "#availability"}>{s.primaryCTA}<ArrowIcon /></Link></section>
+        <section className="kanso-note space" id="approach" aria-labelledby="principle-title">
+          <div className="wrap">
+            <div className="section-lead">
+              <h2 id="principle-title">{s.why}</h2>
+              <p className="prose">{s.meaning}</p>
+            </div>
+            <div className="vignettes">
+              {s.examples.map(([title, body], i) => <article key={title}>
+                <Photo name={["workspace", "wardrobe", "sauna-refreshed"][i]} alt={[c.alt.workspace,c.alt.entry,c.alt.sauna][i]} portrait={i !== 0} sizes="(max-width:760px) 96vw, 35vw" />
+                <h3>{title}</h3>
+                <p className="prose">{body}</p>
+              </article>)}
+            </div>
+          </div>
+        </section>
+        <section className="wrap contact-band space" id="contact">
+          <div><p className="kicker">{c.rentLabel}</p><h2>{s.ask}</h2></div>
+          <div><p className="prose">{c.contact}</p>
+            <div className="contact-actions"><a className="action" href={links.property + "#availability"}>{c.enquire}<ArrowIcon /></a><DirectContact /></div>
+          </div>
+        </section>
       </main>
-      <SiteFooter locale={locale} />
+      {footer}
     </>
   );
 }
 
+function ApartmentSchema({ locale }: { locale: Locale }) {
+  const url = publicPageUrl(locale, "property");
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Apartment",
+    "@id": url + "#apartment",
+    name: "Kyselova 5 · Kanso Suites",
+    url,
+    description: editorialCopy[locale].property.desc,
+    image: ["living-room.webp", "workspace.avif", "bedroom.avif"].map(f => localeHosts[locale] + "/images/" + f),
+    address: { "@type":"PostalAddress", streetAddress:address, addressLocality:"Praha 8", postalCode:"182 00", addressCountry:"CZ" },
+    floorSize: { "@type":"QuantitativeValue", value:65, unitCode:"MTK" },
+    numberOfRooms: 3,
+    numberOfBedrooms: 1,
+    leaseLength: { "@type":"QuantitativeValue", minValue:1, unitCode:"MON" }
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g,"\\u003c") }} />;
+}
+
 export async function PropertyPage({ locale }: { locale: Locale }) {
-  const { property: c, shared: s } = editorialCopy[locale];
-  const { links } = await navigation(locale, "property");
-  const l = labels[locale];
+  const { c, links, header, footer } = await pageFrame(locale, "property");
+  const p = c.property;
   return (
     <>
-      <SiteHeader locale={locale} dark page="property" />
+      {header}
       <main id="main-content" tabIndex={-1}>
-        <section className="st-property-hero" aria-labelledby="property-title">
-          <ApartmentPhoto alt={s.photoAlt.living} className="st-hero-photo" priority sizes="max(100vw, 1441px)" />
-          <div className="st-hero-shade" aria-hidden="true" />
-          <div className="st-hero-copy st-shell"><Link className="st-property-back" href={links.collection}>Kanso Suites</Link><p className="st-eyebrow">{c.locationLabel}</p><h1 id="property-title">Kyselova 5<span>.</span></h1><p className="st-hero-lead">{c.lead}</p><div className="st-hero-links"><a className="st-button st-button--light" href="#availability">{s.primaryCTA}<ArrowIcon /></a><a className="st-link-light" href="#gallery">{l.viewPhotos}<ArrowIcon /></a></div></div>
-          <div className="st-property-hero-caption" aria-hidden="true">KANSO SUITES / 001</div>
+        <section className="wrap property-top" aria-labelledby="property-title">
+          <div className="property-heading">
+            <div>
+              <p className="trail micro"><a href={links.collection}>Kanso Suites</a> <span>/</span> {c.city} 8 · Kobylisy</p>
+              <h1 id="property-title">Kyselova 5</h1>
+              <p>{p.desc}</p>
+              <Facts locale={locale} />
+            </div>
+            <div className="summary">
+              <a href="#pricing"><Rent locale={locale}/></a>
+              <a className="action" href="#availability">{c.enquire}<ArrowIcon /></a>
+            </div>
+          </div>
+          <div className="property-pics">
+            <OpenPhoto src="/images/living-room.avif" label={c.alt.living}>
+              <Photo name="living-room" priority alt={c.alt.living} sizes="(max-width: 760px) 100vw, 68vw" />
+            </OpenPhoto>
+            <OpenPhoto src="/images/bedroom.avif" label={c.alt.bedroom}>
+              <Photo name="bedroom" alt={c.alt.bedroom} sizes="(max-width: 760px) 45vw, 33vw" />
+            </OpenPhoto>
+            <OpenPhoto src="/images/kitchen-dining.avif" label={c.alt.kitchen}>
+              <Photo name="kitchen-dining" alt={c.alt.kitchen} sizes="(max-width: 760px) 45vw, 33vw" />
+            </OpenPhoto>
+            <a className="photo-jump" href="#gallery">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"><path d="M1 1h5.5v5.5H1zM9.5 1H15v5.5H9.5zM1 9.5h5.5V15H1zM9.5 9.5H15V15H9.5z"/></svg>
+              {c.photos} ({photoCount})
+            </a>
+          </div>
         </section>
-
-        <dl className="st-facts">{c.facts.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
-        <nav className="st-property-nav" aria-label={l.localNav}><a href="#gallery">{l.photos}</a><a href="#rooms">{l.rooms}</a><a href="#location">{l.location}</a><a href="#pricing">{l.price}</a><a href="#availability">{l.enquiry}<ArrowIcon /></a></nav>
-
-        <section className="st-section st-property-intro" aria-labelledby="property-intro-title"><SectionLabel number="01">Kyselova 5 · {l.apartment}</SectionLabel><div className="st-section-intro"><h2 id="property-intro-title">{c.introTitle}</h2><p>{c.introText}</p></div></section>
-
-        <section className="st-gallery-section" id="gallery" aria-labelledby="gallery-title"><div className="st-gallery-heading"><div><p className="st-eyebrow">KANSO / 001 · {l.photos}</p><h2 id="gallery-title">{s.galleryTitle}</h2></div><p>{s.galleryIntro}</p></div><PhotoGallery locale={locale} /></section>
-
-        <section className="st-section st-rooms" id="rooms" aria-labelledby="rooms-title"><SectionLabel number="02">{l.rooms}</SectionLabel><div className="st-rooms-heading"><h2 id="rooms-title">{locale === "cs" ? "Místo pro váš den." : locale === "de" ? "Raum für Ihren Alltag." : "Room for your day."}</h2><p>{s.oneMonth}</p></div><div className="st-feature-grid">{c.features.map((feature, index) => <article key={feature.title}><span className="st-item-number" aria-hidden="true">0{index + 1}</span><h3>{feature.title}</h3><p>{feature.text}</p></article>)}</div></section>
-
-        <section className="st-location" id="location" aria-labelledby="location-title"><div className="st-location-photo"><ApartmentPhoto name="workspace" alt={s.photoAlt.work} sizes="(max-width: 760px) 100vw, max(50vw, 900px)" /><span className="st-photo-label">{l.study} · Kyselova 5</span></div><div className="st-location-copy"><p className="st-eyebrow">{l.location}</p><h2 id="location-title">{c.locationTitle}</h2><p>{c.locationText}</p><address>Kyselova 1188/5<br />182 00 Praha 8 · Kobylisy</address><a className="st-link-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Kyselova%201188%2F5%2C%20182%2000%20Praha%208%2C%20Czechia" target="_blank" rel="noopener noreferrer">{s.mapLink}<ArrowIcon /></a></div></section>
-
-        <section className="st-pricing" id="pricing" aria-labelledby="price-title"><div><p className="st-eyebrow">Kanso Suites · Kyselova 5</p><h2 id="price-title">{s.priceTitle}</h2><p>{s.oneMonth}</p><a className="st-link-light" href="#availability">{s.primaryCTA}<ArrowIcon /></a></div><div className="st-price-card"><p className="st-price-value">{s.priceFrom}</p><p className="st-price-period">{s.pricePeriod}</p><p className="st-price-note">{s.priceNote}</p></div></section>
-
-        <section className="st-section st-process" aria-labelledby="process-title"><SectionLabel number="03">Kanso Suites · {l.enquiry}</SectionLabel><h2 id="process-title">{s.processTitle}</h2><Principles items={s.process} /></section>
-
-        <section className="st-section st-faq" id="rental-terms" aria-labelledby="faq-title"><div><p className="st-eyebrow">{l.questions}</p><h2 id="faq-title">{s.faqTitle}</h2></div><div className="st-faq-list">{s.faq.map(item => <details key={item.question} name="rental-faq"><summary><span>{item.question}</span><span className="st-plus" aria-hidden="true" /></summary><p>{item.answer}</p></details>)}<p className="st-terms-legal">{s.rentalNote}</p></div></section>
-
-        <section className="st-calendar-section" id="availability" aria-labelledby="enquiry-title"><div className="st-enquiry-intro"><p className="st-eyebrow">Kanso Suites · {l.form}</p><h2 id="enquiry-title">{s.contactTitle}</h2><p>{s.contactText}</p><a className="st-contact-email" href={`mailto:${accommodationContact.email}`}>{accommodationContact.email}<ArrowIcon /></a><p className="st-enquiry-note">{s.enquiryNote}</p></div><AvailabilityCalendar locale={locale} /></section>
+        <div className="property-guide">
+          <PropertyNav links={[["#gallery", c.photos], ["#rooms", c.rooms], ["#location", c.location], ["#pricing", c.priceLabel]]} enquire={c.enquire} />
+          <section className="wrap gallery-section space" id="gallery" aria-labelledby="gallery-title">
+            <h2 id="gallery-title">{p.tour}</h2>
+            <PhotoGallery locale={locale} />
+          </section>
+          <section id="rooms" className="wrap rooms" aria-labelledby="rooms-title">
+            <div>
+              <p className="kicker">Kyselova 5 · 65 m²</p>
+              <h2 id="rooms-title">{c.rooms}</h2>
+            </div>
+            <div className="feature-list">
+              {p.features.map(([title, body]) => <article key={title}><h3>{title}</h3><p className="prose">{body}</p></article>)}
+            </div>
+          </section>
+          <section className="location" id="location" aria-labelledby="location-title">
+            <Photo name="balcony" alt={c.alt.balcony}/>
+            <div className="location-copy">
+              <p className="kicker">{c.location}</p>
+              <h2 id="location-title">{p.neighbourhood}</h2>
+              <p>{p.transport}</p>
+              <p>{p.park}</p>
+              <address>{address}, 182 00 Praha 8</address>
+              <div className="contact-actions">
+                <a className="line-link" href={mapURL} target="_blank" rel="noopener noreferrer">{c.map}<ArrowIcon /></a>
+                <a className="line-link" href={routeURL} target="_blank" rel="noopener noreferrer">{c.route}<ArrowIcon /></a>
+              </div>
+            </div>
+          </section>
+          <section className="wrap price space" id="pricing" aria-labelledby="price-title">
+            <div>
+              <h2 className="kicker" id="price-title">{c.priceLabel}</h2>
+              <Rent locale={locale}/>
+              <p className="prose">{p.cost}</p>
+              <a className="line-link" href="#availability">{c.enquire}<ArrowIcon /></a>
+            </div>
+            <div className="answers" id="rental-terms">
+              {p.faq.map(([q, a]) => <details key={q}>
+                <summary>{q}<span aria-hidden="true" /></summary>
+                <p className="prose">{a}</p>
+              </details>)}
+            </div>
+          </section>
+        </div>
+        <section className="enquire space" id="availability" aria-labelledby="enquiry-title">
+          <div className="wrap enquiry-inner">
+            <div className="enquiry-intro">
+              <p className="kicker">{c.rentLabel}</p>
+              <h2 id="enquiry-title">{p.ask}</h2>
+              <p className="prose">{c.contact}</p>
+              <DirectContact />
+              <p className="prose">{p.dates}</p>
+            </div>
+            <AvailabilityCalendar locale={locale} />
+          </div>
+        </section>
+        <ApartmentSchema locale={locale} />
       </main>
-      <SiteFooter locale={locale} />
+      {footer}
     </>
   );
 }

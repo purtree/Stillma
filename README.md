@@ -2,16 +2,13 @@
 
 Editorial website for the STILLMA group and its Kanso Suites residential rental brand.
 
-## STILLMA parent identity
+## Identity and layout
 
-The three home routes use their own identity, copy and components. Kanso Suites retains its existing pages, shared components, styles, photography and enquiry flow.
-
-- `components/stillma-home.tsx` and `stillma-home-header.tsx` render the parent homepage and its responsive navigation.
-- `components/stillma-home-copy.ts` contains the separate Czech, English and German parent copy.
-- `components/stillma-home.module.css` scopes the paper, ink, blue and clay palette and self-hosted Work Sans typography to the parent homepage.
-- `components/stillma-home-metadata.ts` defines the parent canonical links, language alternates, social image and icons without changing Kanso Suites metadata.
-- `public/brand/stillma/` contains outlined vector wordmarks, the double-L mark, favicon and social exports, plus fonts and their license.
-- Keep `main-content` and `approach` anchors: existing Kanso Suites links depend on them.
+- `components/stillma-home.tsx` introduces the family story, the Prague apartment and separate contact details for rental enquiries and collaboration.
+- `components/site.tsx` renders Kanso Suites and the Kyselova apartment. All routes share the header, language switcher, footer and typography in `components/site-header.tsx`, `components/site-frame.tsx` and `app/globals.css`.
+- `components/stillma-home-copy.ts` and `components/editorial-copy.ts` contain localized text. `lib/contacts.ts` holds the email addresses. Vlastimil is the contact for rental enquiries and viewings. Petr is the contact for STILLMA and partnerships.
+- Body text uses the original Work Sans files in `public/brand/stillma/`. Newsreader is bundled locally via Fontsource. The site makes no external font requests.
+- Preserve the original section anchors, in particular `main-content`, `approach`, `living`, `story`, `contact`, `apartments`, `gallery`, `rooms`, `location`, `pricing`, `rental-terms` and `availability`.
 
 Only current public offers appear on the website. Do not publish internal strategy documents or unannounced projects. The year 2001 refers to the family business background, not the founding of STILLMA.
 
@@ -56,7 +53,7 @@ npm run dev
 
 ## Photography
 
-The gallery contains 28 unique photographs exported from the supplied source set. Seven representative views introduce the rooms; the full selection expands on request. The gallery uses native dialog navigation and static AVIF derivatives capped at 1600px on the longest edge, with smaller responsive variants. All public photo exports have EXIF, XMP, IPTC and ICC metadata removed. Source originals are not published in the repository. No client-side ZIP loading or image upscaling is used.
+The gallery contains 28 unique photographs exported from the supplied source set. Three lead images and six complementary views introduce the rooms. Filter the gallery by room or expand all 28 images. The gallery uses native dialog navigation, touch gestures, keyboard controls and static AVIF derivatives capped at 1600px on the longest edge, with smaller responsive variants. All public photo exports have EXIF, XMP, IPTC and ICC metadata removed. Source originals are not published in the repository. No client-side ZIP loading or image upscaling is used.
 
 Keep full-resolution originals archived outside the public repository. Publish curated, resized AVIF/WebP derivatives under `public/images`.
 
@@ -67,7 +64,7 @@ Keep full-resolution originals archived outside the public repository. Publish c
 - The enquiry form validates a minimum calendar month, including month-end dates, using the current date in Prague.
 - Preparing an enquiry opens the visitor's email application. The visitor sends the message themselves; no form backend or live availability integration is configured.
 - Direct contact, a copyable email draft, a keyboard-accessible calendar and localized form errors provide alternative ways to enquire.
-- Operator identity and final privacy information require the owner's confirmed public details. Do not invent them.
+- Confirm any additional legal disclosures or changes to the rental terms with the owner.
 
 ## Security and production release
 

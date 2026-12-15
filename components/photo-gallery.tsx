@@ -1,259 +1,280 @@
 "use client";
 
 import { useEffect, useRef, useState, type TouchEvent } from "react";
-import type { Locale } from "./site";
+import type { Locale } from "../lib/routing";
+import { ArrowIcon, ChevronIcon, MenuIcon } from "./icons";
+import s from "./gallery.module.css";
 
-const gallery = [
-  { cs: "Obývací pokoj", de: "Wohnbereich", en: "Living room", src: "/images/living-room.avif", width: 1600, height: 1066 },
-  { cs: "Sedačka a posezení", de: "Sofa und Sitzecke", en: "Sofa and lounge area", src: "/images/living-sofa.avif", width: 1600, height: 1066 },
-  { cs: "Obývací pokoj – detail", de: "Wohnbereich – Detail", en: "Living room detail", src: "/images/living-sofa-detail.avif", width: 1600, height: 1066 },
-  { cs: "Obývací pokoj s televizí", de: "Wohnbereich mit Fernseher", en: "Living room with TV", src: "/images/living-tv-angle.avif", width: 1600, height: 1066 },
-  { cs: "TV a obývací stěna", de: "TV- und Medienbereich", en: "TV and media area", src: "/images/living-tv-front.avif", width: 1600, height: 1066 },
-  { cs: "TV koutek", de: "TV-Ecke", en: "TV corner", src: "/images/living-media.avif", width: 1600, height: 1066 },
-  { cs: "Obývací pokoj – pohled z boku", de: "Wohnbereich – Seitenansicht", en: "Living room – side view", src: "/images/living-room-portrait.avif", width: 1066, height: 1600 },
-  { cs: "Pracovna – pohled ke dveřím", de: "Arbeitszimmer – Blick zur Tür", en: "Workspace – view towards the door", src: "/images/workspace-door.avif", width: 1600, height: 1066 },
-  { cs: "Detail povrchu stěny", de: "Detail der Wandoberfläche", en: "Wall finish detail", src: "/images/wall-detail.avif", width: 1600, height: 1066 },
-  { cs: "Jídelní kout", de: "Essbereich", en: "Dining area", src: "/images/dining-perspective.avif", width: 1600, height: 1066 },
-  { cs: "Jídelna – další pohled", de: "Essbereich – weitere Perspektive", en: "Dining area – another view", src: "/images/dining-alt.avif", width: 1600, height: 1066 },
-  { cs: "Kuchyně a jídelna", de: "Küche und Essbereich", en: "Kitchen and dining", src: "/images/kitchen-dining.avif", width: 1600, height: 1066 },
-  { cs: "Kuchyně – detail", de: "Küche – Detail", en: "Kitchen detail", src: "/images/kitchen-detail.avif", width: 1600, height: 1066 },
-  { cs: "Kuchyně z jídelní části", de: "Küche aus dem Essbereich", en: "Kitchen from the dining area", src: "/images/kitchen-portrait.avif", width: 1066, height: 1600 },
-  { cs: "Balkon", de: "Balkon", en: "Balcony", src: "/images/balcony.avif", width: 1600, height: 1066 },
-  { cs: "Ložnice", de: "Schlafzimmer", en: "Bedroom", src: "/images/bedroom.avif", width: 1600, height: 1066 },
-  { cs: "Ložnice – pohled ke skříni", de: "Schlafzimmer – Blick zum Schrank", en: "Bedroom – view towards the wardrobe", src: "/images/bedroom-detail.avif", width: 1600, height: 1066 },
-  { cs: "Pracovna / relaxační místnost", de: "Arbeits- und Entspannungszimmer", en: "Workspace & relaxation room", src: "/images/workspace.avif", width: 1600, height: 1066 },
-  { cs: "Koupelna", de: "Badezimmer", en: "Bathroom", src: "/images/bathroom-suite-refreshed.webp", width: 1600, height: 1066 },
-  { cs: "Umyvadlová část", de: "Waschtischbereich", en: "Vanity area", src: "/images/bathroom-vanity.avif", width: 1066, height: 1600 },
-  { cs: "Koupelna – další pohled", de: "Badezimmer – weitere Perspektive", en: "Bathroom – another view", src: "/images/bathroom-wide.avif", width: 1600, height: 1088 },
-  { cs: "Sprchový kout", de: "Dusche", en: "Shower", src: "/images/shower.avif", width: 1066, height: 1600 },
-  { cs: "Soukromá infrasauna", de: "Private Infrarotsauna", en: "Private infrared sauna", src: "/images/sauna-refreshed.webp", width: 1066, height: 1600 },
-  { cs: "Koupelna a prádelní kout", de: "Bad und Hauswirtschaftsbereich", en: "Bathroom and laundry area", src: "/images/bathroom-sauna-refreshed.webp", width: 1600, height: 1066 },
-  { cs: "Samostatná toaleta", de: "Separates WC", en: "Separate toilet", src: "/images/toilet.avif", width: 1066, height: 1600 },
-  { cs: "Předsíň", de: "Eingangsbereich", en: "Entrance hall", src: "/images/hallway-bench.avif", width: 1066, height: 1600 },
-  { cs: "Vstupní prostor", de: "Flur", en: "Hallway", src: "/images/hallway-entry.avif", width: 1066, height: 1600 },
-  { cs: "Vestavěné úložné prostory", de: "Einbauschränke", en: "Built-in storage", src: "/images/wardrobe.avif", width: 1066, height: 1600 },
-] as const;
+function photo(src: string, cs: string, en: string, de: string, width = 1600, height = 1066) {
+  return { src, cs, en, de, width, height, portrait: width < height };
+}
 
-const overviewSources = [
-  "/images/living-room.avif", "/images/bedroom.avif", "/images/kitchen-dining.avif",
-  "/images/workspace.avif", "/images/sauna-refreshed.webp", "/images/bathroom-suite-refreshed.webp", "/images/balcony.avif",
-];
+type Photo = ReturnType<typeof photo>;
+
+const sofa = photo("/images/living-sofa-detail.avif", "Rohová pohovka", "Corner sofa", "Ecksofa");
+const dining = photo("/images/dining-perspective.avif", "Jídelní kout", "Dining nook", "Essecke");
+const study = photo("/images/workspace.avif", "Pracovna", "Study", "Arbeitszimmer");
+const bedroom = photo("/images/bedroom-detail.avif", "Ložnice od okna", "Bedroom from the window", "Schlafzimmer mit Schrank");
+const sauna = photo("/images/sauna-refreshed.webp", "Infrasauna", "Infrared sauna", "Infrarotsauna", 1066, 1600);
+const bathroom = photo("/images/bathroom-suite-refreshed.webp", "Koupelna", "Bathroom", "Badezimmer");
+
+// Each row pairs photographs with complementary proportions. The room tour
+// also defines the reading order for the full gallery and its lightbox.
+const selection = [[sofa, dining, study], [bedroom, sauna, bathroom]];
+const rooms = {
+  living: [
+    [photo("/images/living-room.avif", "Obývací pokoj", "Living room", "Wohnzimmer"),
+      photo("/images/living-room-portrait.avif", "Průhled do kuchyně", "View into the kitchen", "Blick in die Küche", 1066, 1600),
+      photo("/images/balcony.avif", "Balkon", "Balcony", "Balkon")],
+    [photo("/images/living-sofa.avif", "Posezení", "Seating area", "Sitzecke"),
+      sofa,
+      photo("/images/living-tv-angle.avif", "Výhled z pohovky", "View from the sofa", "Blick vom Sofa")],
+    [photo("/images/living-tv-front.avif", "Pohled ke dveřím", "View towards the door", "Blick zur Tür"),
+      photo("/images/living-media.avif", "Televizní stolek", "TV cabinet", "TV-Möbel"),
+      photo("/images/wall-detail.avif", "Detail stěrky", "Wall finish", "Wandstruktur")],
+  ],
+  kitchen: [
+    [photo("/images/kitchen-dining.avif", "Kuchyň s jídelnou", "Kitchen and dining area", "Küche mit Essplatz"),
+      photo("/images/kitchen-portrait.avif", "Jídelní stůl", "Dining table", "Esstisch", 1066, 1600)],
+    [photo("/images/kitchen-detail.avif", "Kuchyňská linka", "Kitchen counter", "Küchenzeile"),
+      dining,
+      photo("/images/dining-alt.avif", "Průhled do obýváku", "View into the living room", "Blick ins Wohnzimmer")],
+  ],
+  study: [
+    [study, photo("/images/workspace-door.avif", "Kout k odpočinku", "Quiet corner", "Ruheecke")],
+  ],
+  bedroom: [
+    [photo("/images/bedroom.avif", "Ložnice", "Bedroom", "Schlafzimmer"), bedroom],
+  ],
+  bath: [
+    [bathroom, sauna],
+    [photo("/images/bathroom-sauna-refreshed.webp", "Koupelna s pračkou a sušičkou", "Washer and dryer", "Waschmaschine und Trockner"),
+      photo("/images/bathroom-vanity.avif", "Umyvadlo", "Washbasin", "Waschtisch", 1066, 1600)],
+    [photo("/images/bathroom-wide.avif", "Pohled ze sprchy", "View from the shower", "Blick von der Dusche", 1600, 1088),
+      photo("/images/shower.avif", "Sprcha", "Shower", "Dusche", 1066, 1600),
+      photo("/images/toilet.avif", "Samostatné WC", "Separate WC", "Separates WC", 1066, 1600)],
+  ],
+  hall: [
+    [photo("/images/hallway-bench.avif", "Předsíň", "Hallway", "Flur", 1066, 1600),
+      photo("/images/hallway-entry.avif", "Vchod", "Entrance", "Eingang", 1066, 1600),
+      photo("/images/wardrobe.avif", "Skříně", "Storage", "Schränke", 1066, 1600)],
+  ],
+};
+
+const albums = { selection, ...rooms, all: Object.values(rooms).flat() };
+type Album = keyof typeof albums;
+const filters = Object.keys(albums) as Album[];
+const fullTour = albums.all.flat();
+const highlightsFirst = [...new Set([...selection.flat(), ...fullTour])];
 
 const ui = {
   cs: {
-    close: "Zavřít galerii", previous: "Předchozí fotografie", next: "Následující fotografie", count: "z", open: "Otevřít fotografii",
-    title: "Fotografie apartmánu Kyselova 5", choose: "Vybrat fotografii", showAll: "Zobrazit všech 28 fotografií", showLess: "Zobrazit výběr místností",
-    preview: "Sedm pohledů pro první představu.", all: "Všechny místnosti a detaily bytu.", original: "Otevřít fotografii samostatně", newTab: "otevře se na nové kartě",
+    close: "Zavřít galerii", previous: "Předchozí fotografie", next: "Následující fotografie", count: "z", open: "Zvětšit",
+    title: "Fotografie bytu Kyselova 5", choose: "Vybrat fotografii", showAll: `Zobrazit všech ${fullTour.length} fotografií`,
+    showLess: "Zpět na výběr", original: "Plné rozlišení", newTab: "otevře se na nové kartě", filter: "Vybrat místnost",
+    albums: { selection: "Výběr", living: "Obývací pokoj a balkon", kitchen: "Kuchyň", study: "Pracovna", bedroom: "Ložnice", bath: "Koupelna a sauna", hall: "Předsíň", all: "Vše" },
   },
   de: {
-    close: "Galerie schließen", previous: "Vorheriges Foto", next: "Nächstes Foto", count: "von", open: "Foto öffnen",
-    title: "Fotos des Apartments Kyselova 5", choose: "Foto auswählen", showAll: "Alle 28 Fotos ansehen", showLess: "Raumauswahl anzeigen",
-    preview: "Sieben Ansichten für einen ersten Eindruck.", all: "Alle Räume und Details der Wohnung.", original: "Foto in einem neuen Tab öffnen", newTab: "öffnet in einem neuen Tab",
+    close: "Galerie schließen", previous: "Vorheriges Foto", next: "Nächstes Foto", count: "von", open: "Vergrößern",
+    title: "Fotos der Wohnung Kyselova 5", choose: "Foto auswählen", showAll: `Alle ${fullTour.length} Fotos ansehen`,
+    showLess: "Zurück zur Auswahl", original: "Volle Auflösung", newTab: "öffnet in einem neuen Tab", filter: "Raum wählen",
+    albums: { selection: "Auswahl", living: "Wohnzimmer und Balkon", kitchen: "Küche", study: "Arbeitszimmer", bedroom: "Schlafzimmer", bath: "Bad und Sauna", hall: "Flur", all: "Alle" },
   },
   en: {
-    close: "Close gallery", previous: "Previous photo", next: "Next photo", count: "of", open: "Open photo",
-    title: "Photographs of the Kyselova 5 apartment", choose: "Choose a photo", showAll: "View all 28 photos", showLess: "Show room overview",
-    preview: "Seven views to get a feel for the apartment.", all: "Every room and the details in between.", original: "Open image in a new tab", newTab: "opens in a new tab",
+    close: "Close gallery", previous: "Previous photo", next: "Next photo", count: "of", open: "Enlarge",
+    title: "Photos of the apartment at Kyselova 5", choose: "Choose a photo", showAll: `View all ${fullTour.length} photos`,
+    showLess: "Back to highlights", original: "Full resolution", newTab: "opens in a new tab", filter: "Choose a room",
+    albums: { selection: "Highlights", living: "Living room and balcony", kitchen: "Kitchen", study: "Study", bedroom: "Bedroom", bath: "Bathroom and sauna", hall: "Hallway", all: "All" },
   },
-} as const;
-
-function Arrow({ direction = "right" }: { direction?: "right" | "left" | "diagonal" }) {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" focusable="false">
-      {direction === "diagonal" ? <path d="M6 18 18 6M6 6h12v12" /> : direction === "left" ? <path d="m14 5-7 7 7 7" /> : <path d="m10 5 7 7-7 7" />}
-    </svg>
-  );
-}
-
-type GalleryPhoto = (typeof gallery)[number];
-const variant = (photo: GalleryPhoto, width: number) => photo.src.endsWith(".webp") ? photo.src : photo.src.replace(".avif", `-${width}.avif`);
-const sourceSet = (photo: GalleryPhoto) => {
-  if (photo.src.endsWith(".webp")) return undefined;
-  const mediumWidth = photo.width >= 1200 ? 1200 : 960;
-  return `${variant(photo, 640)} 640w, ${variant(photo, mediumWidth)} ${mediumWidth}w, ${photo.src} ${photo.width}w`;
 };
 
+function variant(item: Photo, width: number) {
+  return item.src.replace(".avif", `-${width}.avif`);
+}
+
+function sourceSet(item: Photo) {
+  if (item.src.endsWith(".webp")) return undefined;
+  const mid = item.portrait ? 960 : 1200;
+  return `${variant(item, 640)} 640w, ${variant(item, mid)} ${mid}w, ${item.src} ${item.width}w`;
+}
+
+type Viewer = { photos: Photo[]; start: number; opener: HTMLElement | null };
+
 export function PhotoGallery({ locale }: { locale: Locale }) {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [expanded, setExpanded] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const openerRef = useRef<HTMLElement | null>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const thumbsRef = useRef<HTMLDivElement>(null);
-  const activeThumbRef = useRef<HTMLButtonElement>(null);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const [album, setAlbum] = useState<Album>("selection");
+  const [viewer, setViewer] = useState<Viewer | null>(null);
+  const controls = useRef<HTMLDivElement>(null);
   const labels = ui[locale];
-  const isOpen = activeIndex !== null;
-  const current = activeIndex === null ? null : gallery[activeIndex];
-  const overview = overviewSources.map((src) => gallery.find((item) => item.src === src)!);
-  const visiblePhotos = expanded ? gallery : overview;
+  const rows = albums[album];
+  const photos = album === "selection" ? highlightsFirst : rows.flat();
 
   useEffect(() => {
-    if (!isOpen) return;
-    const dialog = dialogRef.current;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    if (dialog && !dialog.open) dialog.showModal();
-    closeRef.current?.focus();
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setActiveIndex(null);
-      } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-        event.preventDefault();
-        const direction = event.key === "ArrowLeft" ? -1 : 1;
-        setActiveIndex((value) => value === null ? null : (value + direction + gallery.length) % gallery.length);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      dialog?.close();
-      document.body.style.overflow = previousOverflow;
-      if (openerRef.current?.isConnected) openerRef.current.focus({ preventScroll: true });
-      openerRef.current = null;
-    };
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (activeIndex === null || !thumbsRef.current || !activeThumbRef.current) return;
-    const strip = thumbsRef.current;
-    const thumbRect = activeThumbRef.current.getBoundingClientRect();
-    const stripRect = strip.getBoundingClientRect();
-    strip.scrollLeft += thumbRect.left - stripRect.left - (stripRect.width - thumbRect.width) / 2;
-  }, [activeIndex]);
-
-  const step = (direction: -1 | 1) => {
-    setActiveIndex((value) => value === null ? null : (value + direction + gallery.length) % gallery.length);
-  };
-
-  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
-    const start = touchStart.current;
-    touchStart.current = null;
-    const end = event.changedTouches[0];
-    if (!start || !end) return;
-    const distanceX = end.clientX - start.x;
-    const distanceY = end.clientY - start.y;
-    if (Math.abs(distanceX) > 55 && Math.abs(distanceX) > Math.abs(distanceY) * 1.5) {
-      step(distanceX > 0 ? -1 : 1);
+    function fromHero(event: Event) {
+      const start = fullTour.findIndex(item => item.src === (event as CustomEvent<string>).detail);
+      if (start < 0) return;
+      const opener = (event.target instanceof Element && event.target.closest("button, a")) || document.activeElement;
+      setViewer({ photos: fullTour, start, opener: opener instanceof HTMLElement ? opener : null });
     }
-  };
+    window.addEventListener("stillma:photo", fromHero);
+    return () => window.removeEventListener("stillma:photo", fromHero);
+  }, []);
+
+  function toggleAll() {
+    setAlbum(album === "all" ? "selection" : "all");
+    requestAnimationFrame(() => {
+      const group = controls.current;
+      if (!group) return;
+      const selected = group.querySelector<HTMLElement>('button[aria-pressed="true"]');
+      (selected?.offsetWidth ? selected : group.querySelector("select"))?.focus({ preventScroll: true });
+      group.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
 
   return (
-    <>
-      <div className="st-photo-grid" id="st-photo-grid" ref={gridRef} role="group" aria-label={labels.title}>
-        {visiblePhotos.map((item, position) => {
-          const index = gallery.indexOf(item);
+    <div className={s.gallery}>
+      <div className={s.filters} ref={controls} role="group" aria-label={labels.filter}>
+        {filters.map(key => (
+          <button type="button" key={key} aria-pressed={key === album} aria-controls="st-photo-grid" onClick={() => setAlbum(key)}>
+            {labels.albums[key]}{key === "all" && ` (${fullTour.length})`}
+          </button>
+        ))}
+        <label className={s.mobileFilter}>
+          <span>{labels.filter}</span>
+          <select value={album} aria-controls="st-photo-grid" onChange={event => setAlbum(event.target.value as Album)}>
+            {filters.map(key => <option key={key} value={key}>{labels.albums[key]} ({albums[key].flat().length})</option>)}
+          </select>
+          <ChevronIcon direction="down" />
+        </label>
+        <span className={s.sr} role="status">{labels.albums[album]} · {rows.flat().length} {labels.count} {fullTour.length}</span>
+      </div>
+      <div id="st-photo-grid" role="group" aria-label={labels.title}>
+        {rows.map(row => {
+          const mobileLead = row.length === 3 && !row[0].portrait;
           return (
-            <figure className={"st-photo-card st-photo-card--" + position} key={item.src}>
-              <button
-                type="button"
-                className="st-photo-trigger"
-                onClick={(event) => {
-                  openerRef.current = event.currentTarget;
-                  setActiveIndex(index);
-                }}
-                aria-label={labels.open + ": " + item[locale]}
-                aria-haspopup="dialog"
-              >
-                <img
-                  className={"st-photo " + (position === 0 ? "st-photo--hero" : "st-photo--tile")}
-                  src={variant(item, 640)}
-                  srcSet={sourceSet(item)}
-                  sizes={position === 0
-                    ? "(max-width: 1248px) calc(100vw - 48px), 1200px"
-                    : "(max-width: 500px) calc((100vw - 60px) / 2), (max-width: 1248px) calc((100vw - 88px) / 3), 387px"}
-                  width={item.width}
-                  height={item.height}
-                  alt={item[locale]}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="st-photo-zoom" aria-hidden="true"><Arrow direction="diagonal" /></span>
-              </button>
-              <figcaption><span>{String(position + 1).padStart(2, "0")}</span><strong>{item[locale]}</strong></figcaption>
-            </figure>
+            <div className={`${s.row} ${mobileLead ? s.lead : ""}`} key={row[0].src}>
+              {row.map(item => (
+                <a key={item.src} href={item.src} aria-haspopup="dialog" aria-label={`${labels.open} · ${item[locale]}`}
+                  className={`${s.tile} ${item.portrait ? s.portrait : ""}`}
+                  onClick={event => {
+                    if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+                    event.preventDefault();
+                    setViewer({ photos, start: photos.indexOf(item), opener: event.currentTarget });
+                  }}>
+                  <span className={s.frame}>
+                    <img src={item.src} srcSet={sourceSet(item)} sizes="auto, (max-width: 700px) 100vw, (max-width: 1460px) 70vw, 980px"
+                      width={item.width} height={item.height} alt={item[locale]} loading="lazy" decoding="async" />
+                  </span>
+                  <span className={s.caption}>{item[locale]}
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+                      <path d="M8 3H3v5m9-5h5v5M3 12v5h5m4 0h5v-5" />
+                    </svg>
+                  </span>
+                </a>
+              ))}
+            </div>
           );
         })}
       </div>
-      <div className="st-gallery-controls">
-        <p className="st-gallery-note">{expanded ? labels.all : labels.preview}</p>
-        <button
-          type="button"
-          className="st-gallery-toggle"
-          aria-expanded={expanded}
-          aria-controls="st-photo-grid"
-          onClick={() => {
-            setExpanded(!expanded);
-            if (expanded) requestAnimationFrame(() => gridRef.current?.scrollIntoView({ block: "start" }));
-          }}
-        >
-          {expanded ? labels.showLess : labels.showAll}<Arrow direction="diagonal" />
-        </button>
-      </div>
+      <button type="button" className={s.more} aria-controls="st-photo-grid" aria-expanded={album === "all"} onClick={toggleAll}>
+        {album === "all" ? labels.showLess : labels.showAll}
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+          <path d="M2 10h16" />{album !== "all" && <path d="M10 2v16" />}
+        </svg>
+      </button>
+      {viewer && <Lightbox locale={locale} viewer={viewer} close={() => setViewer(null)} />}
+    </div>
+  );
+}
 
-      {activeIndex !== null && current && (
-        <dialog
-          className="st-lightbox"
-          ref={dialogRef}
-          aria-labelledby="st-lightbox-title"
-          onCancel={(event) => { event.preventDefault(); setActiveIndex(null); }}
-          onClick={(event) => { if (event.target === event.currentTarget) setActiveIndex(null); }}
-        >
-          <div className="st-lightbox-panel">
-            <div className="st-lightbox-top">
-              <span id="st-lightbox-title">{current[locale]}</span>
-              <span className="st-lightbox-counter" aria-live="polite" aria-atomic="true">{activeIndex + 1} {labels.count} {gallery.length}</span>
-              <button ref={closeRef} type="button" className="st-lightbox-close" onClick={() => setActiveIndex(null)} aria-label={labels.close}>
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" focusable="false"><path d="m6 6 12 12M6 18 18 6" /></svg>
-              </button>
-            </div>
-            <div
-              className="st-lightbox-stage"
-              onTouchStart={(event) => {
-                const touch = event.touches.length === 1 ? event.touches[0] : null;
-                touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
-              }}
-              onTouchEnd={handleTouchEnd}
-              onTouchCancel={() => { touchStart.current = null; }}
-            >
-              <button type="button" className="st-lightbox-arrow st-lightbox-prev" onClick={() => step(-1)} aria-label={labels.previous}><Arrow direction="left" /></button>
-              <img
-                key={current.src}
-                className="st-lightbox-image"
-                src={current.src}
-                srcSet={sourceSet(current)}
-                sizes="(max-width: 500px) calc(100vw - 24px), (max-width: 1248px) calc(100vw - 160px), 1088px"
-                width={current.width}
-                height={current.height}
-                alt={current[locale]}
-                decoding="async"
-              />
-              <button type="button" className="st-lightbox-arrow st-lightbox-next" onClick={() => step(1)} aria-label={labels.next}><Arrow direction="right" /></button>
-            </div>
-            <div className="st-lightbox-thumbs" ref={thumbsRef} role="group" aria-label={labels.choose}>
-              {gallery.map((item, index) => (
-                <button
-                  type="button"
-                  key={item.src}
-                  ref={index === activeIndex ? activeThumbRef : undefined}
-                  className={"st-lightbox-thumb" + (index === activeIndex ? " is-active" : "")}
-                  onClick={() => setActiveIndex(index)}
-                  aria-label={item[locale]}
-                  aria-current={index === activeIndex ? "true" : undefined}
-                >
-                  <img src={variant(item, 320)} alt="" width={item.width} height={item.height} loading="lazy" decoding="async" />
-                </button>
-              ))}
-            </div>
-            <a className="st-lightbox-original" href={current.src} target="_blank" rel="noopener noreferrer" aria-label={`${labels.original} (${labels.newTab})`}>
-              {labels.original}<Arrow direction="diagonal" />
-            </a>
-          </div>
-        </dialog>
-      )}
-    </>
+function Lightbox({ locale, viewer, close }: { locale: Locale; viewer: Viewer; close: () => void }) {
+  const { photos, start, opener } = viewer;
+  const [index, setIndex] = useState(start);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const labels = ui[locale];
+  const current = photos[index];
+
+  useEffect(() => {
+    const element = dialog.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    element?.showModal();
+    closeButton.current?.focus({ preventScroll: true });
+    return () => {
+      element?.close();
+      document.body.style.overflow = previousOverflow;
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [opener]);
+
+  useEffect(() => {
+    const reel = strip.current;
+    const active = reel?.querySelector<HTMLButtonElement>('[aria-current="true"]');
+    if (!reel || !active) return;
+    if (reel.contains(document.activeElement)) active.focus({ preventScroll: true });
+    reel.scrollLeft = active.offsetLeft - (reel.clientWidth - active.offsetWidth) / 2;
+  }, [index]);
+
+  function step(direction: number) {
+    setIndex(value => (value + direction + photos.length) % photos.length);
+  }
+
+  function swipe(event: TouchEvent) {
+    const startPoint = touch.current;
+    touch.current = null;
+    const end = event.changedTouches[0];
+    if (!startPoint || !end || event.touches.length) return;
+    const dx = end.clientX - startPoint.x;
+    const dy = end.clientY - startPoint.y;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx > 0 ? -1 : 1);
+  }
+
+  return (
+    <dialog className={s.dialog} ref={dialog} aria-label={labels.title}
+      onCancel={event => { event.preventDefault(); close(); }}
+      onClick={event => { if (event.target === event.currentTarget) close(); }}
+      onKeyDown={event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        switch (event.key) {
+          case "ArrowLeft": step(-1); break;
+          case "ArrowRight": step(1); break;
+          case "Home": setIndex(0); break;
+          case "End": setIndex(photos.length - 1); break;
+          default: return;
+        }
+        event.preventDefault();
+      }}>
+      <div className={s.bar}>
+        <div className={s.title} aria-live="polite" aria-atomic="true">
+          <span>{index + 1} {labels.count} {photos.length}</span>
+          {current[locale]}
+        </div>
+        <a href={current.src} target="_blank" rel="noopener noreferrer" aria-label={`${labels.original} (${labels.newTab})`} title={labels.original}>
+          <span>{labels.original}</span><ArrowIcon />
+        </a>
+        <button type="button" ref={closeButton} aria-label={labels.close} onClick={close}><MenuIcon open /></button>
+      </div>
+      <div className={s.stage}
+        onTouchStart={event => {
+          const point = event.touches.length === 1 ? event.touches[0] : null;
+          touch.current = point ? { x: point.clientX, y: point.clientY } : null;
+        }}
+        onTouchEnd={swipe} onTouchCancel={() => { touch.current = null; }}
+        onClick={event => { if (event.target === event.currentTarget) close(); }}>
+        <img key={current.src} src={current.src} alt={current[locale]} width={current.width} height={current.height} fetchPriority="high" />
+      </div>
+      <button className={s.prev} type="button" onClick={() => step(-1)} aria-label={labels.previous}><ChevronIcon direction="left" /></button>
+      <div className={s.strip} ref={strip} role="group" aria-label={labels.choose}>
+        {photos.map((item, i) => (
+          <button type="button" key={item.src} aria-label={item[locale]} tabIndex={i === index ? 0 : -1}
+            aria-current={i === index ? "true" : undefined} onClick={() => setIndex(i)}>
+            <img src={variant(item, 320)} alt="" width={item.width} height={item.height} loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+      <button className={s.next} type="button" onClick={() => step(1)} aria-label={labels.next}><ChevronIcon /></button>
+    </dialog>
   );
 }

@@ -1,382 +1,133 @@
-export type EditorialLocale = "cs" | "en" | "de";
+import type { Locale } from "../lib/routing";
 
-type TextItem = { title: string; text: string };
-type Question = { question: string; answer: string };
+export const photoCount = 28;
+export const address = "Kyselova 1188/5";
+export const mapURL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address + ", 182 00 Praha 8, Czechia");
+export const routeURL = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(address + ", 182 00 Praha 8, Czechia") + "&travelmode=transit";
 
-type EditorialCopy = {
-  home: {
-    eyebrow: string;
-    lead: string;
-    introTitle: string;
-    introText: string;
-    principles: TextItem[];
-    projectLabel: string;
-    projectText: string;
-    aboutTitle: string;
-    aboutText: string;
-    heritage: string;
-  };
-  collection: {
-    lead: string;
-    introTitle: string;
-    introText: string;
-    principles: TextItem[];
-    listingText: string;
-    listingLabel: string;
-    philosophyTitle: string;
-    philosophyText: string;
-  };
-  property: {
-    lead: string;
-    introTitle: string;
-    introText: string;
-    features: TextItem[];
-    locationTitle: string;
-    locationText: string;
-    locationLabel: string;
-    facts: { value: string; label: string }[];
-  };
-  shared: {
-    primaryCTA: string;
-    viewApartment: string;
-    learnMore: string;
-    galleryTitle: string;
-    galleryIntro: string;
-    priceTitle: string;
-    priceFrom: string;
-    pricePeriod: string;
-    priceNote: string;
-    oneMonth: string;
-    processTitle: string;
-    process: TextItem[];
-    faqTitle: string;
-    faq: Question[];
-    contactTitle: string;
-    contactText: string;
-    emailLabel: string;
-    footerLine: string;
-    usefulLinks: string;
-    rentalNote: string;
-    mapLink: string;
-    directEmail: string;
-    enquiryNote: string;
-    navigation: {
-      home: string;
-      apartments: string;
-      philosophy: string;
-      contact: string;
-      main: string;
-      language: string;
-      skip: string;
-      backToApartments: string;
-    };
-    photoAlt: {
-      living: string;
-      kitchen: string;
-      bedroom: string;
-      work: string;
-    };
-  };
+type Pair = [string, string];
+type Copy = {
+  nav: { approach: string; story: string; contact: string; label: string; language: string; open: string; close: string; top: string; privacy: string; privacyText: string };
+  city: string; rentLabel: string; contact: string; enquire: string; view: string;
+  from: string; perMonth: string; minimum: string; size: string; priceLabel: string;
+  photos: string; rooms: string; location: string; map: string; route: string;
+  collection: { title: string; why: string; meaning: string; examples: Pair[]; listing: string; see: string; ask: string };
+  property: { desc: string; tour: string; features: Pair[]; neighbourhood: string; transport: string; park: string; cost: string; faq: Pair[]; ask: string; dates: string; };
+  alt: { dining: string; kitchen: string; workspace: string; living: string; sofa: string; bedroom: string; balcony: string; sauna: string; detail: string; entry: string };
 };
-
-// Published offer facts are taken from the existing site. Unconfirmed details
-// such as capacity, internet speed, parking and included appliances are omitted.
-export const editorialCopy: Record<EditorialLocale, EditorialCopy> = {
+export const editorialCopy: Record<Locale, Copy> = {
   cs: {
-    home: {
-      eyebrow: "STILLMA · OD ROKU 2001",
-      lead: "STILLMA zastřešuje značky a projekty s dlouhodobým pohledem. V Kanso Suites se náš přístup promítá do zařízeného bydlení v Praze: užitečné věci, klidné interiéry a místo pro běžný den.",
-      introTitle: "Jednoduchost v každodenním životě.",
-      introText: "Stůl, u kterého se dá pracovat. Kuchyň, kde si uvaříte večeři. Pokoj, kde můžete zavřít dveře a odpočinout si. Právě u takových detailů pro nás začíná dobré bydlení.",
-      principles: [
-        { title: "Vybírat s rozmyslem", text: "U každé věci se ptáme, jak bude sloužit. Funkce, pohodlí a možnost dalšího používání jsou pro nás součástí jednoho rozhodnutí." },
-        { title: "Pečovat o to, co máme", text: "Zajímá nás život věcí i po jejich pořízení: údržba, oprava a další využití. Tak chápeme odpovědné zacházení se zdroji." },
-        { title: "Nechat prostor životu", text: "Interiér má dát místo vašim návykům. Ranní kávě, práci u stolu i večeru, kdy už nic neplánujete." },
-      ],
-      projectLabel: "BYDLENÍ V PRAZE · KANSO SUITES",
-      projectText: "Zařízené bydlení od jednoho měsíce. V Kyselově 5 najdete 65 m² se samostatnou ložnicí, pracovnou, kuchyní, balkonem a vlastní infrasaunou.",
-      aboutTitle: "Za STILLMA.",
-      aboutText: "STILLMA je společné zázemí pro značky a projekty z různých oblastí. Spojuje je zájem o to, jak se věci používají, jak dlouho vydrží a co se s nimi stane dál. Na tomto webu představujeme Kanso Suites, naši značku zařízeného bydlení.",
-      heritage: "Naše kořeny sahají do roku 2001.",
-    },
+    nav: { approach: "Náš přístup", story: "Náš příběh", contact: "Kontakt", label: "Hlavní navigace", language: "Jazyk", open: "Otevřít menu", close: "Zavřít menu", top: "Zpět nahoru", privacy: "Soukromí a cookies", privacyText: "Web nepoužívá analytické ani reklamní cookies. Údaje z formuláře zůstávají ve vašem prohlížeči, dokud je sami nezkopírujete nebo nepředáte poštovní aplikaci. E-mail odesíláte vy." },
+    city: "Praha", rentLabel: "Dotazy k pronájmu", contact: "Máte-li zájem o pronájem bytu nebo o prohlídku, napište prosím Vlastimilu Urbánkovi.",
+    enquire: "Poptat pronájem", view: "Prohlédnout byt", from: "Od 39 990 Kč", perMonth: "měsíčně včetně služeb", minimum: "Od 1 měsíce", size: "3+1", priceLabel: "Nájem a podmínky",
+    photos: "Fotografie", rooms: "Vybavení", location: "Okolí", map: "Otevřít v Mapách Google", route: "Naplánovat cestu",
     collection: {
-      lead: "Zařízené bydlení v Praze od jednoho měsíce. Vlastní kuchyň, samostatné místnosti a prostor žít po svém.",
-      introTitle: "Na měsíc. Na delší kapitolu.",
-      introText: "Na pracovní projekt, při stěhování nebo mezi dvěma adresami. Nájem sjednáváme od jednoho měsíce; jeho délku a podmínky domluvíme podle vašich plánů a dostupnosti apartmánu.",
-      principles: [
-        { title: "Vlastní rytmus", text: "Kuchyň na běžné vaření, místo k práci a samostatná ložnice. Zázemí pro dny, které mají svůj obvyklý průběh." },
-        { title: "Zařízené bydlení", text: "Nábytek a vybavení už jsou na místě. Konkrétní inventář je součástí předání apartmánu." },
-        { title: "Přímá domluva", text: "Napište nám, kdy chcete přijet a na jak dlouho. Dostupnost, cenu a podmínky potvrdíme pro váš konkrétní termín." },
+      title: "Zařízené bydlení v Praze na měsíc i déle.",
+      why: "Co znamená Kanso?",
+      meaning: "Japonské slovo kanso znamená jednoduchost. U nás v Kyselově začíná tím, že před večeří nemusíte ze stolu sklízet počítač.",
+      examples: [
+        ["Když zavřete dveře pracovny", "Notebook i poznámky mohou zůstat na stole. V kuchyni je druhý stůl, u kterého se můžete rovnou posadit k večeři."],
+        ["Kam s věcmi z kufru", "Kabáty a tašky můžete pověsit v předsíni. Na oblečení je tu vestavěná skříň a v ložnici další zásuvky."],
+        ["Večer doma", "Za skleněnými dveřmi v koupelně je vlastní infrasauna. O pár kroků dál čeká na balkoně dvojice křesel."]
       ],
-      listingLabel: "APARTMÁN KANSO SUITES · PRAHA 8",
-      listingText: "Kyselova 5 v Kobylisích: obývací pokoj, ložnice a samostatná pracovna, k tomu oddělená kuchyň, balkon a infrasauna. Celkem 65 m² v blízkosti metra.",
-      philosophyTitle: "Co pro nás znamená Kanso.",
-      philosophyText: "Kanso je japonský princip jednoduchosti. V bydlení si ho překládáme prakticky: dobře využitý prostor, vybavení s jasným účelem a dost místa pro člověka, který v něm žije.",
+      listing: "Kuchyň s kulatým stolem, samostatná pracovna a ložnice. Z obývacího pokoje vyjdete přímo na balkon. V koupelně najdete i vlastní infrasaunu.",
+      see: "Prohlédnout Kyselovu 5", ask: "Zajímá vás konkrétní termín?"
     },
     property: {
-      lead: "Zařízený byt 3+1 v pražských Kobylisích. 65 m², balkon, samostatná pracovna a vlastní infrasauna. K pronájmu od jednoho měsíce.",
-      introTitle: "Každá část dne má své místo.",
-      introText: "Obývací pokoj, samostatná ložnice a pracovna tvoří tři pokoje bytu; kuchyň je zvlášť. Můžete tak zavřít dveře za pracovním dnem a večer strávit jinde než u počítače. K bytu patří také balkon a vlastní infrasauna.",
-      features: [
-        { title: "Obývací pokoj", text: "Pohovka, televize a místo, kde můžete posedět nebo strávit společný večer." },
-        { title: "Ložnice", text: "Samostatný pokoj na spaní, oddělený od pracovního a obývacího prostoru." },
-        { title: "Pracovna", text: "Pokoj s pracovním stolkem a pohodlným křeslem. Místo pro váš notebook i chvíli s knihou." },
-        { title: "Kuchyň a jídelna", text: "Oddělená kuchyň s jídelním prostorem a vybavením pro každodenní vaření." },
-        { title: "Balkon", text: "Vlastní venkovní prostor přímo u bytu. Místo, kam můžete na chvíli vyjít během dne." },
-        { title: "Koupelna a infrasauna", text: "Koupelna se sprchou, vlastní infrasauna a samostatná toaleta." },
+      desc: "Zařízený byt s pracovnou, balkonem a vlastní infrasaunou u metra Ládví.", tour: "Projděte si byt", features: [
+        ["Obývací pokoj a balkon", "Rohová pohovka, televize a vstup na balkon se dvěma křesly a stolkem."],
+        ["Samostatná kuchyň", "Trouba, varná deska, pracovní plocha a kulatý jídelní stůl u okna."],
+        ["Ložnice", "Dvoulůžko s lampičkami na obou stranách a úložný prostor se zásuvkami."],
+        ["Pracovna", "Stůl u okna, pracovní židle a křeslo na čtení v samostatném pokoji."],
+        ["Koupelna a infrasauna", "Sprchový kout, umyvadlo se zásuvkami a vlastní infrasauna. Toaleta je zvlášť."],
+        ["Předsíň", "Vestavěné skříně, věšáky a lavice na přezouvání."]
       ],
-      locationTitle: "Kobylisy, Praha 8.",
-      locationLabel: "KYSELOVA 5 · PRAHA 8 · U METRA",
-      locationText: "Apartmán se nachází v Kyselově ulici v pražských Kobylisích, v blízkosti metra. Přesnou polohu najdete na mapě; snadno si tak ověříte cestu do práce nebo na místa, kam budete pravidelně jezdit.",
-      facts: [
-        { value: "65 m²", label: "Plocha bytu" },
-        { value: "3+1", label: "Tři pokoje a kuchyň" },
-        { value: "Balkon", label: "Vlastní místo venku" },
-        { value: "Infrasauna", label: "Součást apartmánu" },
-      ],
-    },
-    shared: {
-      primaryCTA: "Poptat termín",
-      viewApartment: "Prohlédnout Kyselovu 5",
-      learnMore: "Poznat Kanso Suites",
-      galleryTitle: "Projděte si byt.",
-      galleryIntro: "Obývací pokoj, ložnice i samostatná pracovna. Otevřete fotografii a prohlédněte si jednotlivé místnosti zblízka.",
-      priceTitle: "Nájem a podmínky.",
-      priceFrom: "Od 39 990 Kč",
-      pricePeriod: "za měsíc, včetně služeb",
-      priceNote: "Konečnou cenu, rozsah zahrnutých služeb, případnou jistotu a platební podmínky potvrdíme v nabídce pro váš termín.",
-      oneMonth: "Minimální doba nájmu: jeden měsíc.",
-      processTitle: "Jak se domluvíme.",
-      process: [
-        { title: "Napište nám svůj termín", text: "Vyberte začátek a konec nájmu nebo nám napište přímo. Přidejte, pro kolik osob bydlení hledáte a co potřebujete vědět." },
-        { title: "Potvrdíme nabídku", text: "Ověříme dostupnost a pošleme cenu s rozsahem služeb a podmínkami. Prostor je i pro vaše otázky." },
-        { title: "Domluvíme předání", text: "Po dohodě na podmínkách následuje nájemní smlouva a předání bytu s inventářem a předávacím protokolem." },
-      ],
-      faqTitle: "Co je dobré vědět předem.",
+      neighbourhood: "Kobylisy, Praha 8", transport: "Na metro Ládví dojdete pěšky. Linkou C se bez přestupu dostanete na Florenc, hlavní nádraží i k Muzeu.", park: "Na procházku nebo na běh můžete zamířit do nedalekého Ďáblického háje.", cost: "Minimální doba nájmu je jeden měsíc. Přesnou cenu, rozpis služeb a případnou vratnou jistotu vám Vlastimil potvrdí před podpisem smlouvy.",
       faq: [
-        { question: "Na jak dlouho si mohu byt pronajmout?", answer: "Minimální doba nájmu je jeden celý měsíc. Delší nájem domlouváme individuálně podle požadovaného termínu a dostupnosti bytu." },
-        { question: "Co zahrnuje uvedená cena?", answer: "Nájemné začíná na 39 990 Kč za měsíc včetně služeb. Jejich přesný rozsah, konečnou cenu a platební podmínky uvedeme v nabídce a nájemní smlouvě." },
-        { question: "Zarezervuji byt výběrem termínu?", answer: "Výběrem termínu připravíte nezávaznou e-mailovou poptávku. Kalendář nezobrazuje aktuální obsazenost a sám byt nerezervuje. Dostupnost vám potvrdíme osobně." },
-        { question: "Je byt zařízený?", answer: "Ano. Byt se předává zařízený a vybavený, s inventářem a předávacím protokolem. Máte-li požadavek na konkrétní vybavení, napište ho do poptávky." },
-        { question: "Jak je to s úklidem a ložním prádlem?", answer: "Běžný úklid zajišťuje nájemce. Průběžný ani závěrečný úklid, výměna prádla, recepce a snídaně nejsou součástí nabídky. Na přání můžeme doporučit nezávislou úklidovou službu; domluva i úhrada probíhají samostatně." },
-        { question: "Skládá se vratná jistota?", answer: "Případnou jistotu, její výši a podmínky domluvíme předem a uvedeme v nájemní smlouvě." },
+        ["Co je v ceně?", "Částka zahrnuje nájemné a služby spojené s užíváním bytu. Jejich rozsah, způsob úhrady a konečnou cenu pro váš termín dostanete v písemné nabídce."],
+        ["Můžu si byt nejdřív prohlédnout?", "Napište přímo Vlastimilu Urbánkovi a navrhněte, kdy by vám prohlídka vyhovovala. Přesné datum nastěhování zatím znát nemusíte."],
+        ["Jak probíhá předání bytu?", "Po domluvě na termínu a podmínkách podepíšeme nájemní smlouvu. Při předání společně projdeme byt, jeho vybavení i předávací protokol."],
+        ["Kdo se stará o úklid?", "O běžný úklid a praní se stará nájemce. Pravidelný úklid, závěrečný úklid ani výměna prádla nejsou součástí nájmu. Na požádání můžeme doporučit nezávislou úklidovou službu."],
+        ["Jak zjistím, jestli je byt volný?", "Stačí poslat přibližné datum nastěhování a délku nájmu. Dostupnost potvrdí Vlastimil e-mailem. Výběr termínu ve formuláři je nezávazný."]
       ],
-      contactTitle: "Kdy se chcete nastěhovat?",
-      contactText: "Ubytování provozuje Vlastimil Urbánek. Napište mu předpokládaný termín, délku nájmu a počet osob. Ozvat se můžete i bez přesného data.",
-      emailLabel: "Provozovatel ubytování · Vlastimil Urbánek",
-      footerLine: "Značky a projekty s dlouhodobým pohledem.",
-      usefulLinks: "Užitečné odkazy",
-      rentalNote: "Tento přehled popisuje nabídku. Konkrétní podmínky, platby, případnou jistotu, péči o byt, dobu nájmu a jeho skončení upravuje individuální nájemní smlouva.",
-      mapLink: "Zobrazit na mapě",
-      directEmail: "Napsat přímo e-mailem",
-      enquiryNote: "Nezávazná poptávka. Dostupnost potvrdíme v odpovědi.",
-      navigation: {
-        home: "STILLMA – úvodní stránka", apartments: "Apartmány", philosophy: "Náš přístup", contact: "Kontakt", main: "Hlavní navigace", language: "Jazyk", skip: "Přejít na obsah", backToApartments: "Vše o Kanso Suites",
-      },
-      photoAlt: {
-        living: "Obývací pokoj apartmánu Kyselova 5 s pohovkou a televizí",
-        kitchen: "Samostatná kuchyň s jídelním prostorem v Kyselově 5",
-        bedroom: "Samostatná ložnice v apartmánu Kyselova 5",
-        work: "Pracovna s pracovním stolkem a křeslem v Kyselově 5",
-      },
+      ask: "Kdy se chcete nastěhovat?", dates: "Znáte už termín? Připravte si zprávu ve formuláři. Pokud ho zatím jen odhadujete, stačí napsat přímo.",
     },
+    alt: { dining: "Kulatý jídelní stůl a průhled do obývacího pokoje", kitchen: "Kuchyň s dřevěnými skříňkami u jídelního stolu", workspace: "Pracovna s křeslem a stolem u okna", living: "Obývací pokoj s výhledem na balkon", sofa: "Olivově zelená pohovka v obývacím pokoji", bedroom: "Ložnice s dvoulůžkem a lampičkami", balcony: "Křesla a stolek na balkoně s výhledem na Kobylisy", sauna: "Dřevěná infrasauna v koupelně", detail: "Jídelní stůl zblízka", entry: "Vestavěné skříně v předsíni" }
   },
   en: {
-    home: {
-      eyebrow: "STILLMA · SINCE 2001",
-      lead: "STILLMA brings together brands and projects with a long view. At Kanso Suites, that means furnished homes in Prague, useful things and room for everyday life.",
-      introTitle: "Simplicity in everyday life.",
-      introText: "A table where you can work. A kitchen for making dinner. A room where you can close the door and rest. For us, a good home begins with these ordinary details.",
-      principles: [
-        { title: "Choose with care", text: "We start by asking how something will be used. Function, comfort and its useful life all belong in the same decision." },
-        { title: "Look after what we have", text: "We consider what happens after a purchase: maintenance, repair and further use. This is how we think about using resources responsibly." },
-        { title: "Leave room for living", text: "A home should make room for your routines. Morning coffee, a day at the desk or an evening with nothing planned." },
-      ],
-      projectLabel: "LIVING IN PRAGUE · KANSO SUITES",
-      projectText: "Furnished homes for a month or longer. At Kyselova 5, 65 m² includes a separate bedroom, study, kitchen, balcony and private infrared sauna.",
-      aboutTitle: "Behind STILLMA.",
-      aboutText: "STILLMA is a shared home for brands and projects in different fields. We take an interest in how things are used, how long they last and what comes next. Here, we introduce Kanso Suites, our furnished rental brand.",
-      heritage: "Our roots go back to 2001.",
-    },
+    nav: { approach: "Our approach", story: "Our story", contact: "Contact", label: "Main navigation", language: "Language", open: "Open menu", close: "Close menu", top: "Back to top", privacy: "Privacy and cookies", privacyText: "This site uses no analytics or advertising cookies. The details you enter in the form stay in your browser until you copy them or open a draft in your email app. You decide when to send it." },
+    city: "Prague", rentLabel: "Rental enquiries", contact: "If you’d like to rent the apartment or arrange a viewing, please email Vlastimil Urbánek.",
+    enquire: "Rental enquiry", view: "View apartment", from: "From CZK 39,990", perMonth: "per month including service charges", minimum: "1 month minimum", size: "1 bedroom + study", priceLabel: "Rent and terms",
+    photos: "Photos", rooms: "Rooms", location: "Neighbourhood", map: "Open in Google Maps", route: "Plan your journey",
     collection: {
-      lead: "Furnished homes in Prague for a month or longer. Your own kitchen, separate rooms and space for your daily routine.",
-      introTitle: "A month. Or your next chapter.",
-      introText: "For a work project, a move to Prague or the time between two addresses. Rentals start at one month. We agree the length and terms around your plans and the apartment’s availability.",
-      principles: [
-        { title: "Your daily routine", text: "A kitchen for everyday cooking, a place to work and a separate bedroom. The basics for getting on with life in Prague." },
-        { title: "Already furnished", text: "Furniture and equipment are in place. The apartment’s inventory forms part of the handover." },
-        { title: "A direct conversation", text: "Tell us when you would like to move in and for how long. We confirm availability, price and terms for your dates." },
+      title: "A furnished home in Prague for a month or longer.",
+      why: "What does Kanso mean?",
+      meaning: "Kanso means simplicity in Japanese. At Kyselova, it’s as simple as leaving your work on the desk when you sit down to dinner.",
+      examples: [
+        ["Close the study door", "Leave your laptop and notes on the desk. There’s a separate table in the kitchen, ready for dinner."],
+        ["Unpack your suitcase", "Hang coats and bags by the front door. There’s a built-in wardrobe in the hall and extra drawers in the bedroom."],
+        ["An evening at home", "Behind the glass door in the bathroom is your own infrared sauna. A few steps away, there are two chairs out on the balcony."]
       ],
-      listingLabel: "A KANSO SUITES APARTMENT · PRAGUE 8",
-      listingText: "Kyselova 5 in Kobylisy: a living room, bedroom and separate study, plus a kitchen, balcony and infrared sauna. A 65 m² apartment close to the metro.",
-      philosophyTitle: "What Kanso means to us.",
-      philosophyText: "Kanso is a Japanese principle of simplicity. We put it into practice through useful space, furniture with a clear purpose and room for the person who lives there.",
+      listing: "The apartment has a kitchen with a round dining table, a separate study and a bedroom. The living room opens onto the balcony, and the bathroom has its own infrared sauna.",
+      see: "Explore Kyselova 5", ask: "Have dates in mind?"
     },
     property: {
-      lead: "A furnished apartment in Prague’s Kobylisy district. 65 m² with a balcony, separate study and private infrared sauna. Available to rent for a month or longer.",
-      introTitle: "A place for each part of the day.",
-      introText: "The apartment has a living room, separate bedroom and study, with a kitchen of its own. This is what the Czech layout term 3+1 means: three rooms plus a separate kitchen. Close the study door at the end of the day, spend the evening in the living room or step out onto the balcony.",
-      features: [
-        { title: "Living room", text: "A sofa, television and space to sit down or spend an evening together." },
-        { title: "Bedroom", text: "A separate room for sleeping, away from the living and working areas." },
-        { title: "Study", text: "A room with a desk and a comfortable armchair. Space for your laptop or a quiet hour with a book." },
-        { title: "Kitchen and dining", text: "A separate kitchen with a dining area and equipment for everyday cooking." },
-        { title: "Balcony", text: "Your own outdoor space directly off the apartment, for a break during the day." },
-        { title: "Bathroom and sauna", text: "A bathroom with a shower, a private infrared sauna and a separate toilet." },
+      desc: "Furnished apartment with a balcony and private infrared sauna near Ládví metro station.", tour: "Explore the apartment", features: [
+        ["Living room and balcony", "A corner sofa, a TV and a door onto the balcony, where there are two chairs and a small table."],
+        ["Separate kitchen", "An oven, hob and worktop, with a round dining table by the window."],
+        ["Bedroom", "A double bed with a reading light on each side and drawers for your clothes."],
+        ["Study", "A desk and chair by the window, with a separate armchair for reading."],
+        ["Bathroom and infrared sauna", "A shower, a basin with drawers underneath and a private infrared sauna. The toilet is separate."],
+        ["Entrance hall", "Built-in cupboards, coat hooks and a bench for taking off your shoes."]
       ],
-      locationTitle: "Kobylisy, Prague 8.",
-      locationLabel: "KYSELOVA 5 · PRAGUE 8 · NEAR THE METRO",
-      locationText: "The apartment is on Kyselova street in Kobylisy, Prague 8, close to the metro. Open the map to see the address and check your route to work or the places you will visit regularly.",
-      facts: [
-        { value: "65 m²", label: "Apartment area" },
-        { value: "3+1", label: "Three rooms + kitchen" },
-        { value: "Balcony", label: "Private outdoor space" },
-        { value: "Infrared sauna", label: "Inside the apartment" },
-      ],
-    },
-    shared: {
-      primaryCTA: "Enquire about dates",
-      viewApartment: "View Kyselova 5",
-      learnMore: "Meet Kanso Suites",
-      galleryTitle: "Look around the apartment.",
-      galleryIntro: "The living room, bedroom and separate study. Open a photograph to take a closer look at each room.",
-      priceTitle: "Rent and terms.",
-      priceFrom: "From CZK 39,990",
-      pricePeriod: "per month, including services",
-      priceNote: "We confirm the final price, included services, any deposit and payment terms in the offer for your dates.",
-      oneMonth: "Minimum rental term: one month.",
-      processTitle: "How to arrange your rental.",
-      process: [
-        { title: "Tell us your dates", text: "Choose your move-in and move-out dates or email us directly. Let us know how many people the apartment is for and what you would like to ask." },
-        { title: "Receive your offer", text: "We check availability and send the price, included services and terms. You can ask us about anything you would like to clarify." },
-        { title: "Arrange the handover", text: "Once the terms are agreed, we arrange the lease and handover, including an inventory and handover record." },
-      ],
-      faqTitle: "Before you get in touch.",
+      neighbourhood: "Kobylisy, Prague 8", transport: "You can walk to Ládví metro station. Line C takes you straight to Florenc, Hlavní nádraží (the main railway station) and Muzeum.", park: "For a walk or a run, head to the nearby woods of Ďáblický háj.", cost: "The minimum rental period is one month. Before you sign the tenancy agreement, Vlastimil will confirm the final price, give you a breakdown of service charges and let you know if a refundable deposit is required.",
       faq: [
-        { question: "How long can I rent the apartment for?", answer: "The minimum rental term is one full month. Longer rentals are arranged individually, depending on your dates and the apartment’s availability." },
-        { question: "What does the advertised price include?", answer: "Rent starts at CZK 39,990 per month, including services. We set out the exact scope of those services, the final price and payment terms in your offer and lease." },
-        { question: "Does choosing dates reserve the apartment?", answer: "Choosing dates prepares a non-binding email enquiry. The calendar does not show live availability or reserve the apartment. We confirm availability personally." },
-        { question: "Is the apartment furnished?", answer: "Yes. It is handed over furnished and equipped, with an inventory and handover record. If you need a particular item, mention it in your enquiry." },
-        { question: "What about cleaning and bed linen?", answer: "Tenants look after day-to-day cleaning. Ongoing or final cleaning, linen changes, reception and breakfast are not part of the offer. We can recommend an independent cleaner on request; that service is arranged and paid for separately." },
-        { question: "Is there a security deposit?", answer: "Any security deposit, its amount and conditions are agreed in advance and included in the lease." },
+        ["What’s included in the price?", "The monthly price includes rent and service charges. Your written offer will list the charges covered, how to pay and the final price for your dates."],
+        ["Can I view the apartment first?", "Email Vlastimil Urbánek with a time that would suit you. You don’t need to know your exact move-in date yet."],
+        ["What happens when I move in?", "Once we’ve agreed on dates and terms, we’ll sign the tenancy agreement. At the handover, we’ll walk through the apartment together and check the inventory and handover report."],
+        ["Who takes care of cleaning?", "As the tenant, you look after day-to-day cleaning and laundry. Regular cleaning, end-of-tenancy cleaning and linen changes are not included. We can recommend an independent cleaner on request."],
+        ["How do I check availability?", "Send your approximate move-in date and how long you’d like to rent the apartment. Vlastimil will confirm availability by email. Choosing dates in the form doesn’t commit you to anything."]
       ],
-      contactTitle: "When would you like to move in?",
-      contactText: "Vlastimil Urbánek runs the accommodation. Write to him with your dates, intended rental length and number of people. You can also get in touch without exact dates.",
-      emailLabel: "Accommodation operator · Vlastimil Urbánek",
-      footerLine: "Brands and projects with a long view.",
-      usefulLinks: "Useful links",
-      rentalNote: "This overview describes the offer. The individual lease sets out the agreed terms, payments, any deposit, care of the apartment, rental period and termination.",
-      mapLink: "View on the map",
-      directEmail: "Email us directly",
-      enquiryNote: "A non-binding enquiry. We confirm availability in our reply.",
-      navigation: {
-        home: "STILLMA home", apartments: "Apartments", philosophy: "Our approach", contact: "Contact", main: "Main navigation", language: "Language", skip: "Skip to content", backToApartments: "About Kanso Suites",
-      },
-      photoAlt: {
-        living: "Living room at Kyselova 5 with a sofa and television",
-        kitchen: "Separate kitchen and dining area at Kyselova 5",
-        bedroom: "Separate bedroom in the Kyselova 5 apartment",
-        work: "Study with a desk and armchair at Kyselova 5",
-      },
+      ask: "When would you like to move in?", dates: "If you know your dates, use the form to draft an email. If you’re still working them out, feel free to email us directly.",
     },
+    alt: { dining: "Round dining table with a view into the living room", kitchen: "Kitchen with wooden cupboards beside the dining table", workspace: "Study with an armchair and a desk by the window", living: "Living room looking out onto the balcony", sofa: "Olive green sofa in the living room", bedroom: "Bedroom with a double bed and reading lights", balcony: "Chairs and a small table on the balcony overlooking Kobylisy", sauna: "Wooden infrared sauna in the bathroom", detail: "Close-up of the dining table", entry: "Built-in cupboards in the entrance hall" }
   },
   de: {
-    home: {
-      eyebrow: "STILLMA · SEIT 2001",
-      lead: "STILLMA vereint Marken und Projekte, die langfristig denken. Bei Kanso Suites wird daraus möbliertes Wohnen in Prag: nützliche Dinge, ruhige Räume und Platz für den Alltag.",
-      introTitle: "Einfachheit im Alltag.",
-      introText: "Ein Tisch zum Arbeiten. Eine Küche, in der das Abendessen entsteht. Ein Zimmer, dessen Tür man schließen kann, um zur Ruhe zu kommen. Für uns beginnt gutes Wohnen bei diesen alltäglichen Details.",
-      principles: [
-        { title: "Mit Bedacht auswählen", text: "Wir fragen zuerst, wie etwas genutzt wird. Funktion, Komfort und Nutzungsdauer gehören für uns zu derselben Entscheidung." },
-        { title: "Bestehendes pflegen", text: "Wir denken über den Kauf hinaus: an Pflege, Reparatur und weitere Nutzung. So verstehen wir den verantwortungsvollen Umgang mit Ressourcen." },
-        { title: "Raum zum Leben lassen", text: "Ein Zuhause soll Platz für Ihre Gewohnheiten bieten. Für den Kaffee am Morgen, die Arbeit am Schreibtisch oder einen Abend ohne Pläne." },
-      ],
-      projectLabel: "WOHNEN IN PRAG · KANSO SUITES",
-      projectText: "Möbliertes Wohnen ab einem Monat. In der Kyselova 5 finden Sie auf 65 m² ein separates Schlafzimmer, ein Arbeitszimmer, eine Küche, einen Balkon und eine private Infrarotsauna.",
-      aboutTitle: "Hinter STILLMA.",
-      aboutText: "STILLMA ist das gemeinsame Dach für Marken und Projekte aus verschiedenen Bereichen. Uns interessiert, wie Dinge genutzt werden, wie lange sie halten und was danach mit ihnen geschieht. Hier stellen wir Kanso Suites vor, unsere Marke für möbliertes Wohnen.",
-      heritage: "Unsere Wurzeln reichen bis 2001 zurück.",
-    },
+    nav: { approach: "Unser Ansatz", story: "Unsere Geschichte", contact: "Kontakt", label: "Hauptnavigation", language: "Sprache", open: "Menü öffnen", close: "Menü schließen", top: "Nach oben", privacy: "Datenschutz und Cookies", privacyText: "Diese Website verwendet keine Analyse- oder Werbe-Cookies. Ihre Eingaben bleiben im Browser, bis Sie sie kopieren oder einen Entwurf in Ihrem E-Mail-Programm öffnen. Sie entscheiden selbst, wann Sie die Nachricht versenden." },
+    city: "Prag", rentLabel: "Fragen zur Miete", contact: "Wenn Sie die Wohnung mieten oder besichtigen möchten, schreiben Sie bitte an Vlastimil Urbánek.",
+    enquire: "Mietanfrage", view: "Wohnung ansehen", from: "Ab 39.990 CZK", perMonth: "pro Monat inkl. Nebenkosten", minimum: "Ab 1 Monat", size: "3 Zimmer", priceLabel: "Miete und Konditionen",
+    photos: "Fotos", rooms: "Ausstattung", location: "Umgebung", map: "In Google Maps öffnen", route: "Route planen",
     collection: {
-      lead: "Möbliertes Wohnen in Prag ab einem Monat. Eine eigene Küche, separate Zimmer und Platz für Ihren Alltag.",
-      introTitle: "Für einen Monat. Oder einen neuen Abschnitt.",
-      introText: "Für ein berufliches Projekt, den Umzug nach Prag oder die Zeit zwischen zwei Wohnungen. Die Mindestmietdauer beträgt einen Monat. Dauer und Bedingungen stimmen wir mit Ihnen je nach Ihren Plänen und der Verfügbarkeit ab.",
-      principles: [
-        { title: "Ihr eigener Rhythmus", text: "Eine Küche zum täglichen Kochen, ein Arbeitsplatz und ein separates Schlafzimmer. Alles, um den Alltag in Prag einzurichten." },
-        { title: "Bereits eingerichtet", text: "Möbel und Ausstattung sind vor Ort. Eine Inventarliste gehört zur Wohnungsübergabe." },
-        { title: "Direkt miteinander sprechen", text: "Schreiben Sie uns, wann und wie lange Sie bleiben möchten. Wir bestätigen Verfügbarkeit, Preis und Bedingungen für Ihren Zeitraum." },
+      title: "Möbliert wohnen in Prag. Für einen Monat oder länger.",
+      why: "Was bedeutet Kanso?",
+      meaning: "Das japanische Wort Kanso bedeutet Einfachheit. In der Kyselova zeigt sie sich zum Beispiel darin, was Sie abends einfach liegen lassen können.",
+      examples: [
+        ["Nach Feierabend", "Laptop und Notizen bleiben auf dem Schreibtisch. In der Küche können Sie sich direkt zum Abendessen an den Tisch setzen."],
+        ["Den Koffer auspacken", "Mäntel und Taschen finden an den Haken im Flur Platz. Für Ihre Kleidung gibt es dort einen Einbauschrank und im Schlafzimmer weitere Schubladen."],
+        ["Ein Abend zu Hause", "Hinter der Glastür im Bad liegt Ihre eigene Infrarotsauna. Ein paar Schritte weiter stehen zwei Sessel auf dem Balkon."]
       ],
-      listingLabel: "EIN APARTMENT VON KANSO SUITES · PRAG 8",
-      listingText: "Kyselova 5 in Kobylisy: Wohnzimmer, Schlafzimmer und separates Arbeitszimmer, dazu Küche, Balkon und Infrarotsauna. Insgesamt 65 m² in der Nähe der Metro.",
-      philosophyTitle: "Was Kanso für uns bedeutet.",
-      philosophyText: "Kanso ist ein japanisches Prinzip der Einfachheit. Für das Wohnen übersetzen wir es ganz praktisch: sinnvoll genutzter Raum, Möbel mit einer klaren Aufgabe und Platz für den Menschen, der dort lebt.",
+      listing: "Eine Küche mit rundem Esstisch, ein separates Arbeitszimmer und ein Schlafzimmer. Vom Wohnzimmer aus gelangen Sie direkt auf den Balkon. Im Bad gibt es eine eigene Infrarotsauna.",
+      see: "Kyselova 5 ansehen", ask: "Haben Sie schon einen Zeitraum im Blick?"
     },
     property: {
-      lead: "Eine möblierte Wohnung im Prager Stadtteil Kobylisy. 65 m² mit Balkon, separatem Arbeitszimmer und privater Infrarotsauna. Zur Miete ab einem Monat.",
-      introTitle: "Ein Platz für jeden Teil des Tages.",
-      introText: "Die Wohnung hat ein Wohnzimmer, ein separates Schlafzimmer und ein Arbeitszimmer; die Küche liegt in einem eigenen Raum. Dafür steht die tschechische Bezeichnung 3+1: drei Zimmer und eine separate Küche. Nach der Arbeit können Sie die Tür zum Arbeitszimmer schließen und den Abend im Wohnzimmer oder auf dem Balkon verbringen.",
-      features: [
-        { title: "Wohnzimmer", text: "Ein Sofa, ein Fernseher und Platz zum Zusammensitzen oder für einen gemeinsamen Abend." },
-        { title: "Schlafzimmer", text: "Ein eigener Raum zum Schlafen, getrennt vom Wohn- und Arbeitsbereich." },
-        { title: "Arbeitszimmer", text: "Ein Zimmer mit Schreibtisch und bequemem Sessel. Platz für Ihren Laptop oder eine ruhige Stunde mit einem Buch." },
-        { title: "Küche und Essbereich", text: "Eine separate Küche mit Essbereich und Ausstattung für das tägliche Kochen." },
-        { title: "Balkon", text: "Ein eigener Außenbereich direkt an der Wohnung, um zwischendurch nach draußen zu gehen." },
-        { title: "Bad und Sauna", text: "Ein Badezimmer mit Dusche, eine private Infrarotsauna und eine separate Toilette." },
+      desc: "Möblierte Wohnung mit Arbeitszimmer, Balkon und eigener Infrarotsauna nahe der Metrostation Ládví.", tour: "Rundgang durch die Wohnung", features: [
+        ["Wohnzimmer und Balkon", "Ecksofa, Fernseher und Zugang zum Balkon mit zwei Sesseln und einem kleinen Tisch."],
+        ["Separate Küche", "Backofen, Kochfeld und Arbeitsfläche. Am Fenster steht ein runder Esstisch."],
+        ["Schlafzimmer", "Doppelbett mit Leselampen auf beiden Seiten und Schubladen für Ihre Kleidung."],
+        ["Arbeitszimmer", "Ein eigenes Zimmer mit Schreibtisch am Fenster, Schreibtischstuhl und Lesesessel."],
+        ["Bad und Infrarotsauna", "Dusche, Waschbecken mit Unterschrank und eigene Infrarotsauna. Das WC ist separat."],
+        ["Flur", "Einbauschränke, Garderobenhaken und eine Bank zum Schuhewechseln."]
       ],
-      locationTitle: "Kobylisy, Prag 8.",
-      locationLabel: "KYSELOVA 5 · PRAG 8 · NAHE DER METRO",
-      locationText: "Die Wohnung liegt in der Kyselova-Straße in Kobylisy, Prag 8, in der Nähe der Metro. Auf der Karte sehen Sie die genaue Lage und können Ihren Weg zur Arbeit oder zu anderen regelmäßigen Zielen prüfen.",
-      facts: [
-        { value: "65 m²", label: "Wohnfläche" },
-        { value: "3+1", label: "Drei Zimmer und Küche" },
-        { value: "Balkon", label: "Eigener Außenbereich" },
-        { value: "Infrarotsauna", label: "In der Wohnung" },
-      ],
-    },
-    shared: {
-      primaryCTA: "Zeitraum anfragen",
-      viewApartment: "Kyselova 5 ansehen",
-      learnMore: "Kanso Suites kennenlernen",
-      galleryTitle: "Sehen Sie sich um.",
-      galleryIntro: "Wohnzimmer, Schlafzimmer und separates Arbeitszimmer. Öffnen Sie ein Foto, um die einzelnen Räume genauer anzusehen.",
-      priceTitle: "Miete und Bedingungen.",
-      priceFrom: "Ab 39.990 CZK",
-      pricePeriod: "pro Monat, inklusive Nebenkosten",
-      priceNote: "Den endgültigen Preis, den Umfang der enthaltenen Nebenkosten, eine mögliche Kaution und die Zahlungsbedingungen bestätigen wir im Angebot für Ihren Zeitraum.",
-      oneMonth: "Mindestmietdauer: ein Monat.",
-      processTitle: "So vereinbaren wir Ihre Miete.",
-      process: [
-        { title: "Nennen Sie uns Ihren Zeitraum", text: "Wählen Sie Ein- und Auszugsdatum oder schreiben Sie uns direkt. Teilen Sie uns die Personenzahl und Ihre Fragen mit." },
-        { title: "Sie erhalten ein Angebot", text: "Wir prüfen die Verfügbarkeit und senden Ihnen Preis, enthaltene Nebenkosten und Bedingungen. Offene Fragen klären wir mit Ihnen." },
-        { title: "Wir vereinbaren die Übergabe", text: "Nach der Einigung folgen Mietvertrag und Wohnungsübergabe mit Inventarliste und Übergabeprotokoll." },
-      ],
-      faqTitle: "Gut zu wissen.",
+      neighbourhood: "Kobylisy, Prag 8", transport: "Die Metrostation Ládví erreichen Sie zu Fuß. Mit der Linie C fahren Sie ohne Umsteigen nach Florenc, zum Hauptbahnhof (Hlavní nádraží) und zur Station Muzeum.", park: "Zum Spazierengehen oder Joggen bietet sich das nahe Waldgebiet Ďáblický háj an.", cost: "Die Mindestmietdauer beträgt einen Monat. Vor Vertragsabschluss nennt Ihnen Vlastimil die genaue Miete, schlüsselt die Nebenkosten auf und klärt mit Ihnen, ob eine Kaution anfällt.",
       faq: [
-        { question: "Wie lange kann ich die Wohnung mieten?", answer: "Die Mindestmietdauer beträgt einen vollen Monat. Längere Mietzeiten vereinbaren wir individuell, abhängig vom gewünschten Zeitraum und der Verfügbarkeit." },
-        { question: "Was ist im angegebenen Preis enthalten?", answer: "Die Miete beginnt bei 39.990 CZK pro Monat inklusive Nebenkosten. Deren genauen Umfang, den endgültigen Preis und die Zahlungsbedingungen halten wir im Angebot und im Mietvertrag fest." },
-        { question: "Reserviere ich die Wohnung mit der Datumsauswahl?", answer: "Mit der Datumsauswahl bereiten Sie eine unverbindliche E-Mail-Anfrage vor. Der Kalender zeigt keine aktuelle Belegung an und reserviert die Wohnung nicht. Wir bestätigen die Verfügbarkeit persönlich." },
-        { question: "Ist die Wohnung möbliert?", answer: "Ja. Die Wohnung wird möbliert und ausgestattet übergeben, mit Inventarliste und Übergabeprotokoll. Wenn Sie eine bestimmte Ausstattung benötigen, erwähnen Sie dies bitte in Ihrer Anfrage." },
-        { question: "Wie ist es mit Reinigung und Bettwäsche?", answer: "Die laufende Reinigung übernimmt der Mieter. Regelmäßige Reinigung, Endreinigung, Wäschewechsel, Rezeption und Frühstück sind nicht Teil des Angebots. Auf Wunsch können wir eine unabhängige Reinigungskraft empfehlen; deren Leistung wird separat vereinbart und bezahlt." },
-        { question: "Ist eine Kaution erforderlich?", answer: "Eine mögliche Kaution sowie ihre Höhe und Bedingungen vereinbaren wir im Voraus und halten sie im Mietvertrag fest." },
+        ["Was ist im Preis enthalten?", "Der monatliche Betrag umfasst die Miete und die Nebenkosten. Im schriftlichen Angebot finden Sie die enthaltenen Nebenkosten, die Zahlungsbedingungen und den endgültigen Preis für Ihren Mietzeitraum."],
+        ["Kann ich die Wohnung vorher besichtigen?", "Schreiben Sie direkt an Vlastimil Urbánek und schlagen Sie einen passenden Besichtigungstermin vor. Den genauen Einzugstermin müssen Sie dafür noch nicht kennen."],
+        ["Wie läuft die Wohnungsübergabe ab?", "Sobald wir uns über Zeitraum und Konditionen einig sind, unterzeichnen wir den Mietvertrag. Bei der Übergabe gehen wir gemeinsam durch die Wohnung und prüfen die Ausstattung und das Übergabeprotokoll."],
+        ["Wer kümmert sich um die Reinigung?", "Während der Mietzeit kümmern Sie sich selbst um die Reinigung und die Wäsche. Regelmäßige Reinigung, Endreinigung und Wäschewechsel sind im Preis nicht enthalten. Auf Wunsch empfehlen wir Ihnen einen unabhängigen Reinigungsdienst."],
+        ["Wie erfahre ich, ob die Wohnung frei ist?", "Schicken Sie uns Ihren ungefähren Einzugstermin und die gewünschte Mietdauer. Vlastimil bestätigt die Verfügbarkeit per E-Mail. Die Auswahl der Daten im Formular ist unverbindlich."]
       ],
-      contactTitle: "Wann möchten Sie einziehen?",
-      contactText: "Die Unterkunft wird von Vlastimil Urbánek betrieben. Schreiben Sie ihm Ihren Zeitraum, die gewünschte Mietdauer und die Personenzahl. Sie können sich auch ohne genaue Daten melden.",
-      emailLabel: "Betreiber der Unterkunft · Vlastimil Urbánek",
-      footerLine: "Marken und Projekte mit langfristigem Blick.",
-      usefulLinks: "Nützliche Links",
-      rentalNote: "Diese Übersicht beschreibt das Angebot. Der individuelle Mietvertrag regelt die vereinbarten Bedingungen, Zahlungen, eine mögliche Kaution, die Pflege der Wohnung, die Mietdauer und die Beendigung.",
-      mapLink: "Auf der Karte ansehen",
-      directEmail: "Direkt per E-Mail schreiben",
-      enquiryNote: "Unverbindliche Anfrage. Wir bestätigen die Verfügbarkeit in unserer Antwort.",
-      navigation: {
-        home: "STILLMA Startseite", apartments: "Apartments", philosophy: "Unser Ansatz", contact: "Kontakt", main: "Hauptnavigation", language: "Sprache", skip: "Zum Inhalt springen", backToApartments: "Über Kanso Suites",
-      },
-      photoAlt: {
-        living: "Wohnzimmer der Kyselova 5 mit Sofa und Fernseher",
-        kitchen: "Separate Küche mit Essbereich in der Kyselova 5",
-        bedroom: "Separates Schlafzimmer in der Wohnung Kyselova 5",
-        work: "Arbeitszimmer mit Schreibtisch und Sessel in der Kyselova 5",
-      },
+      ask: "Wann möchten Sie einziehen?", dates: "Sie kennen Ihren Mietzeitraum schon? Dann können Sie Ihre E-Mail im Formular vorbereiten. Sonst schreiben Sie uns einfach direkt.",
     },
-  },
+    alt: { dining: "Runder Esstisch mit Blick ins Wohnzimmer", kitchen: "Küche mit Holzschränken am Esstisch", workspace: "Arbeitszimmer mit Sessel und Schreibtisch am Fenster", living: "Wohnzimmer mit Blick auf den Balkon", sofa: "Olivgrünes Sofa im Wohnzimmer", bedroom: "Schlafzimmer mit Doppelbett und Leselampen", balcony: "Sessel und kleiner Tisch auf dem Balkon mit Blick auf Kobylisy", sauna: "Infrarotsauna aus Holz im Bad", detail: "Nahaufnahme des Esstischs", entry: "Einbauschränke im Flur" }
+  }
 };

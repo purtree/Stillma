@@ -1,4 +1,4 @@
-export const accommodationContact = {
+export const rentalContact = {
   name: "Vlastimil Urbánek",
   email: "Vlastimil@stillma.com",
 } as const;

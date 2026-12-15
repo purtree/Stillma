@@ -11,13 +11,13 @@ const copy = {
   },
   cs: {
     title: "Tuhle stránku jsme nenašli.",
-    body: "Na této adrese jsme nic nenašli. Můžete se vrátit na úvodní stránku nebo si prohlédnout apartmán v Praze.",
+    body: "Na této adrese jsme nic nenašli. Můžete se vrátit na úvodní stránku nebo si prohlédnout byt v Praze.",
     home: "Zpět na STILLMA",
     property: "Prohlédnout Kyselovu 5",
   },
   de: {
     title: "Diese Seite haben wir nicht gefunden.",
-    body: "Unter dieser Adresse haben wir nichts gefunden. Sie können zur Startseite zurückkehren oder sich das Apartment in Prag ansehen.",
+    body: "Unter dieser Adresse haben wir nichts gefunden. Sie können zur Startseite zurückkehren oder sich die Wohnung in Prag ansehen.",
     home: "Zurück zu STILLMA",
     property: "Kyselova 5 ansehen",
   },

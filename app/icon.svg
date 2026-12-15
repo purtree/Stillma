@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#4e5947"/>
-  <text x="32" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#f3f0e9">間</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="title"><title id="title">STILLMA</title><path fill="#293E48" d="M0 0H32V32H0Z"/><path fill="#F3F0E8" d="M6 6H10V22H15V26H6ZM17 6H21V22H26V26H17Z"/></svg>
