@@ -3,6 +3,7 @@ import { rentalContact, brandContact } from "../lib/contacts";
 import { stillmaHomeCopy } from "./stillma-home-copy";
 import { HomeTour } from "./photo-tour";
 import { Photo } from "./photography";
+import { MoveIn } from "./move-in";
 import { pageFrame } from "./site-frame";
 import { ArrowIcon } from "./icons";
 
@@ -22,9 +23,13 @@ export async function StillmaHome({ locale }: { locale: Locale }) {
         <section className="home-lead wrap" aria-labelledby="home-title">
           <div className="home-heading">
             <p className="kicker">{h.label}</p>
-            <h1 id="home-title" lang="en">Experience less.<br/><em>Live more.</em></h1>
+            {locale === "ja" ? (
+              <h1 id="home-title">余白のある、<br/>豊かな暮らし。</h1>
+            ) : (
+              <h1 id="home-title" lang="en">Experience less.<br/><em>Live more.</em></h1>
+            )}
           </div>
-          <HomeTour frames={frames} url={links.property} previous={h.previous} next={h.next} place={"Kyselova 5  ·  " + c.city + " 8"} />
+          <HomeTour frames={frames} url={links.property} previous={h.previous} next={h.next} place={"Kyselova 5  ·  " + c.city + (locale === "ja" ? "8区" : " 8")} />
           <div className="home-body">
             <p>{h.intro}</p>
             <a className="action" href={links.collection}>{h.explore}<ArrowIcon diagonal={false}/></a>
@@ -53,6 +58,7 @@ export async function StillmaHome({ locale }: { locale: Locale }) {
             <p className="kicker">{h.living}</p>
             <h2 id="suite-title">Kanso <em>Suites</em></h2>
             <p>{h.apartment}</p>
+            <MoveIn locale={locale} />
             <a className="line-link" href={links.property}>{c.collection.see}<ArrowIcon /></a>
           </div>
         </section>

@@ -42,7 +42,7 @@ export function proxy(request: NextRequest) {
   if (/\.[^/]+$/.test(pathname)) return NextResponse.next();
 
   const domainLanguage = localeFromHostname(hostname);
-  const prefix = pathname.match(/^\/(en|cs|de)(?=\/|$)/);
+  const prefix = pathname.match(/^\/(en|cs|de|ja)(?=\/|$)/);
   const prefixedLanguage = prefix?.[1] as Locale | undefined;
   const unprefixedPath = prefix ? pathname.slice(prefix[0].length) || "/" : pathname;
   const canonicalPath = publicPath(unprefixedPath);
@@ -51,8 +51,9 @@ export function proxy(request: NextRequest) {
     const locale = prefixedLanguage ?? domainLanguage;
     const origin = localeHosts[locale];
     const canonicalHost = new URL(origin).hostname;
-    if (prefix || hostname !== canonicalHost || pathname !== canonicalPath) {
-      return redirect(request, canonicalPath, origin);
+    const localizedPath = locale === "ja" ? "/ja" + (canonicalPath === "/" ? "" : canonicalPath) : canonicalPath;
+    if (hostname !== canonicalHost || pathname !== localizedPath) {
+      return redirect(request, localizedPath, origin);
     }
     return route(request, locale, canonicalPath);
   }

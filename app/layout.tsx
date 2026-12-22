@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { localeFromHeaders, localeHosts } from "../lib/routing";
+import { localeFromHeaders, publicPageUrl } from "../lib/routing";
 import "@fontsource-variable/newsreader";
 import "@fontsource-variable/newsreader/wght-italic.css";
 import "./globals.css";
@@ -32,13 +32,13 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const language = localeFromHeaders(await headers());
-  const skipLabel = { en: "Skip to content", cs: "Přejít k obsahu", de: "Zum Inhalt springen" }[language];
+  const skipLabel = { en: "Skip to content", cs: "Přejít k obsahu", de: "Zum Inhalt springen", ja: "本文へ移動" }[language];
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${localeHosts[language]}/#website`,
+    "@id": publicPageUrl(language, "home") + "#website",
     name: "STILLMA",
-    url: `${localeHosts[language]}/`,
+    url: publicPageUrl(language, "home"),
     inLanguage: language,
     publisher: {
       "@type": "Organization",

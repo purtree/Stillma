@@ -3,6 +3,7 @@ import { localeHosts, publicPageUrl, type Locale } from "../lib/routing";
 import { AvailabilityCalendar } from "./availability-calendar";
 import { PhotoGallery } from "./photo-gallery";
 import { address, editorialCopy, mapURL, routeURL, photoCount } from "./editorial-copy";
+import { MoveIn } from "./move-in";
 import { ArrowIcon } from "./icons";
 import { pageFrame, Rent } from "./site-frame";
 import { Photo } from "./photography";
@@ -18,6 +19,19 @@ function Facts({locale}: {locale: Locale}) {
 
 function DirectContact() {
   return <a className="line-link" href={"mailto:" + person.email + "?subject=Kanso%20Suites%20%E2%80%93%20Kyselova%205"}>{person.email}<ArrowIcon /></a>;
+}
+
+const viewing = {
+  cs: ["Domluvit prohlídku", "Prohlídka bytu", "Dobrý den, pane Urbánku,\n\nmám zájem o pronájem bytu v Kyselově 5. Kdy by bylo možné domluvit prohlídku?\n\nDěkuji."],
+  en: ["Arrange a viewing", "Apartment viewing", "Dear Mr Urbánek,\n\nI am interested in renting the flat at Kyselova 5. Could you let me know when I could view it?\n\nThank you."],
+  de: ["Besichtigung anfragen", "Besichtigung", "Guten Tag, Herr Urbánek,\n\nich interessiere mich für die Wohnung in der Kyselova 5. Wann wäre eine Besichtigung möglich?\n\nVielen Dank."],
+  ja: ["内見を申し込む（英文メール）"],
+} as const;
+
+function ViewingLink({ locale }: { locale: Locale }) {
+  const [, subject, body] = viewing[locale === "ja" ? "en" : locale];
+  const query = "subject=" + encodeURIComponent("Kyselova 5 – " + subject) + "&body=" + encodeURIComponent(body);
+  return <a className="line-link" href={`mailto:${person.email}?${query}`}>{viewing[locale][0]}<ArrowIcon /></a>;
 }
 
 function Breadcrumbs({ locale, detail = false }: { locale: Locale; detail?: boolean }) {
@@ -51,8 +65,8 @@ export async function KansoPage({ locale }: { locale: Locale }) {
             <a className="action reverse" href={links.property}>{s.see}<ArrowIcon diagonal={false}/></a>
           </div>
         </section>
-        <a className="index-bar wrap" href="#apartments">
-          <span>Kyselova 5 <i>·</i> {c.city} 8</span>
+        <a className="index-bar wrap" href={links.property}>
+          <span>Kyselova 5 <i>·</i> {c.city}{locale === "ja" ? "8区" : " 8"}</span>
           <Facts locale={locale} />
           <Rent locale={locale} />
           <ArrowIcon diagonal={false} />
@@ -62,11 +76,12 @@ export async function KansoPage({ locale }: { locale: Locale }) {
             <Photo name="bedroom" alt={c.alt.bedroom} />
           </a>
           <div>
-            <p className="kicker">{c.city} 8 · Kobylisy</p>
+            <p className="kicker">{c.city}{locale === "ja" ? "8区" : " 8"} · Kobylisy</p>
             <h2 id="listing-title">Kyselova 5</h2>
             <p className="prose">{s.listing}</p>
             <Facts locale={locale} />
             <Rent locale={locale} />
+            <MoveIn locale={locale} />
             <a className="action" href={links.property}>{c.view}<ArrowIcon diagonal={false} /></a>
           </div>
         </section>
@@ -133,10 +148,13 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
         <section className="wrap property-top" aria-labelledby="property-title">
           <div className="property-heading">
             <div>
-              <p className="trail micro"><a href={links.collection}>Kanso Suites</a> <span>/</span> {c.city} 8 · Kobylisy</p>
+              <p className="trail micro"><a href={links.collection}>Kanso Suites</a> <span>/</span> {c.city}{locale === "ja" ? "8区" : " 8"} · Kobylisy</p>
               <h1 id="property-title">Kyselova 5</h1>
               <p>{p.desc}</p>
-              <Facts locale={locale} />
+              <div className="key-facts">
+                <Facts locale={locale} />
+                <MoveIn locale={locale} />
+              </div>
             </div>
             <div className="summary">
               <a href="#pricing"><Rent locale={locale}/></a>
@@ -193,7 +211,10 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
               <h2 className="kicker" id="price-title">{c.priceLabel}</h2>
               <Rent locale={locale}/>
               <p className="prose">{p.cost}</p>
-              <a className="line-link" href="#availability">{c.enquire}<ArrowIcon /></a>
+              <div className="rent-actions">
+                <a className="line-link" href="#availability">{c.enquire}<ArrowIcon /></a>
+                <ViewingLink locale={locale} />
+              </div>
             </div>
             <div className="answers" id="rental-terms">
               {p.faq.map(([q, a]) => <details key={q}>
@@ -208,6 +229,7 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
             <div className="enquiry-intro">
               <p className="kicker">{c.rentLabel}</p>
               <h2 id="enquiry-title">{p.ask}</h2>
+              <MoveIn locale={locale} />
               <p className="prose">{c.contact}</p>
               <DirectContact />
               <p className="prose">{p.dates}</p>

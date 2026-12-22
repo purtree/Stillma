@@ -15,10 +15,11 @@ Only current public offers appear on the website. Do not publish internal strate
 ## Public domains
 
 - `www.stillma.com` — English
+- `www.stillma.com/ja` — Japanese (including the Kanso Suites collection and Kyselova detail)
 - `www.stillma.cz` — Czech
 - `www.stillma.de` — German
 
-Apex domains redirect to their `www` host. Each country domain displays its language at the root. The public property URL is `/kanso-suites/Kyselova` on all three domains.
+Apex domains redirect to their `www` host. Each country domain displays its language at the root. The public property URL is `/kanso-suites/Kyselova` on all three domains. Japanese uses `/ja/kanso-suites/Kyselova`.
 
 ## Internal application routes
 
@@ -59,8 +60,10 @@ Keep full-resolution originals archived outside the public repository. Publish c
 
 ## Content and enquiry
 
-- `components/editorial-copy.ts` holds the existing Kanso Suites content in Czech, English and German. Keep commercial facts consistent across languages. Parent homepage copy lives separately in `components/stillma-home-copy.ts`.
+- `components/editorial-copy.ts` holds the existing Kanso Suites content in Czech, English, German and Japanese. Keep commercial facts consistent across languages. Parent homepage copy lives separately in `components/stillma-home-copy.ts`.
 - `lib/routing.ts` defines public language domains and preview routes. Public links omit language prefixes; preview links retain them.
+- Update `firstMoveIn` in `lib/rental-dates.ts` to change the move-in date across the site. Once that day has passed, the notice disappears and the calendar starts on the current Prague date. The date is not a live vacancy feed.
+- The Japanese enquiry interface prepares a draft in English, with the original user message preserved.
 - The enquiry form validates a minimum calendar month, including month-end dates, using the current date in Prague.
 - Preparing an enquiry opens the visitor's email application. The visitor sends the message themselves; no form backend or live availability integration is configured.
 - Direct contact, a copyable email draft, a keyboard-accessible calendar and localized form errors provide alternative ways to enquire.

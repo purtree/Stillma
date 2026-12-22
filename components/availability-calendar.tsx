@@ -4,10 +4,11 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowIcon, ChevronIcon } from "./icons";
 import type { Locale } from "../lib/routing";
 import { rentalContact } from "../lib/contacts";
+import { earliestMoveIn, pragueTodayISO } from "../lib/rental-dates";
 import s from "./rental-form.module.css";
 
 const enquiryEmail = rentalContact.email;
-const dateLocales = { cs: "cs-CZ", en: "en-GB", de: "de-DE" };
+const dateLocales = { cs: "cs-CZ", en: "en-GB", de: "de-DE", ja: "ja-JP" };
 const durations = [1, 3, 6, 12] as const;
 
 function isoDate(date: Date) {
@@ -18,14 +19,6 @@ function parseDate(value: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const date = new Date(value + "T12:00:00Z");
   return Number.isNaN(date.getTime()) || isoDate(date) !== value ? null : date;
-}
-
-function pragueTodayISO() {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Prague", year: "numeric", month: "2-digit", day: "2-digit",
-  }).formatToParts(new Date());
-  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
-  return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
 // Use calendar months. An enquiry starting on 31 January can end on 28/29 February.
@@ -46,9 +39,9 @@ const text = {
     lengths: ["1 měsíc", "3 měsíce", "6 měsíců", "1 rok"], length: "Délka nájmu",
     in: "Začátek nájmu", out: "Konec nájmu", residents: "Počet osob", optional: "nepovinné",
     message: "Vzkaz", messageHint: "Třeba kdy by se vám hodila prohlídka.",
-    earliest: "Nájem může skončit nejdříve", emptyDate: "doplnit datum",
+    earliest: (date: string) => `Nájem může skončit nejdříve ${date}.`, emptyDate: "doplnit datum",
     startMissing: "Vyberte začátek nájmu.", endMissing: "Zvolte datum nebo délku nájmu.",
-    dateInvalid: "Zadejte platné datum.", past: "Vyberte dnešní nebo pozdější datum.",
+    dateInvalid: "Zadejte platné datum.", past: (date: string) => `Nájem může začít nejdříve ${date}.`,
     residentsInvalid: "Zadejte kladné celé číslo nebo nechte pole prázdné.",
     fix: "Zkontrolujte prosím označená pole.", button: "Připravit e-mail", copy: "Kopírovat text",
     mailNote: "Zprávu si zkontrolujete a odešlete ve své e-mailové aplikaci.",
@@ -60,7 +53,7 @@ const text = {
     greeting: "Dobrý den, pane Urbánku,", request: "mám zájem o pronájem bytu v Kyselově 5.",
     confirm: "Je byt v tomto termínu volný? Prosím o upřesnění měsíčního nájmu a služeb zahrnutých v ceně.", thanks: "Děkuji.",
     calendar: "Vybrat v kalendáři", calendarNote: "Volný termín vám potvrdí Vlastimil Urbánek e-mailem. Kalendář nezobrazuje obsazenost.",
-    chooseStart: "Vyberte začátek nájmu.", chooseEnd: "Vyberte konec nájmu, nejdříve", selected: "Vybraný termín",
+    chooseStart: "Vyberte začátek nájmu.", chooseEnd: (date: string) => `Vyberte konec nájmu, nejdříve ${date}.`, selected: "Vybraný termín",
     prev: "Předchozí měsíc", next: "Další měsíc", clear: "Vymazat termín",
     days: ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"],
   },
@@ -69,9 +62,9 @@ const text = {
     lengths: ["1 month", "3 months", "6 months", "1 year"], length: "Rental term",
     in: "Move-in date", out: "Move-out date", residents: "Number of people", optional: "optional",
     message: "Message", messageHint: "For example, when would you like to view the flat?",
-    earliest: "The earliest move-out date is", emptyDate: "add date",
+    earliest: (date: string) => `The earliest move-out date is ${date}.`, emptyDate: "add date",
     startMissing: "Choose a move-in date.", endMissing: "Choose a date or a rental term.",
-    dateInvalid: "Enter a valid date.", past: "Choose today or a later date.",
+    dateInvalid: "Enter a valid date.", past: (date: string) => `Choose a move-in date on or after ${date}.`,
     residentsInvalid: "Enter a whole number of 1 or more, or leave this field blank.",
     fix: "Please check the highlighted fields.", button: "Prepare email", copy: "Copy message",
     mailNote: "You’ll review and send the message in your email app.",
@@ -83,7 +76,7 @@ const text = {
     greeting: "Dear Mr Urbánek,", request: "I’m interested in renting the flat at Kyselova 5.",
     confirm: "Is the flat available for these dates? Could you confirm the monthly rent and what it includes?", thanks: "Thank you.",
     calendar: "Choose on a calendar", calendarNote: "Vlastimil Urbánek will confirm availability by email. This calendar only helps you select dates.",
-    chooseStart: "Choose a move-in date.", chooseEnd: "Choose a move-out date on or after", selected: "Selected dates",
+    chooseStart: "Choose a move-in date.", chooseEnd: (date: string) => `Choose a move-out date on or after ${date}.`, selected: "Selected dates",
     prev: "Previous month", next: "Next month", clear: "Clear dates",
     days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   },
@@ -92,9 +85,9 @@ const text = {
     lengths: ["1 Monat", "3 Monate", "6 Monate", "1 Jahr"], length: "Mietdauer",
     in: "Einzugsdatum", out: "Auszugsdatum", residents: "Personenzahl", optional: "optional",
     message: "Nachricht", messageHint: "Wann hätten Sie Zeit für eine Besichtigung?",
-    earliest: "Das früheste Auszugsdatum ist der", emptyDate: "Datum ergänzen",
+    earliest: (date: string) => `Das früheste Auszugsdatum ist der ${date}.`, emptyDate: "Datum ergänzen",
     startMissing: "Wählen Sie ein Einzugsdatum.", endMissing: "Wählen Sie ein Datum oder die Mietdauer.",
-    dateInvalid: "Geben Sie ein gültiges Datum ein.", past: "Wählen Sie heute oder einen späteren Tag.",
+    dateInvalid: "Geben Sie ein gültiges Datum ein.", past: (date: string) => `Das früheste Einzugsdatum ist der ${date}.`,
     residentsInvalid: "Geben Sie eine ganze Zahl ab 1 ein oder lassen Sie das Feld leer.",
     fix: "Bitte überprüfen Sie die markierten Felder.", button: "E-Mail vorbereiten", copy: "Text kopieren",
     mailNote: "Sie prüfen und versenden die Nachricht in Ihrem E-Mail-Programm.",
@@ -106,15 +99,38 @@ const text = {
     greeting: "Guten Tag, Herr Urbánek,", request: "ich interessiere mich für die Wohnung in der Kyselova 5.",
     confirm: "Ist die Wohnung in diesem Zeitraum frei? Bitte teilen Sie mir die monatliche Miete und die enthaltenen Nebenkosten mit.", thanks: "Vielen Dank.",
     calendar: "Im Kalender auswählen", calendarNote: "Vlastimil Urbánek bestätigt die Verfügbarkeit per E-Mail. Der Kalender zeigt keine Belegung an.",
-    chooseStart: "Wählen Sie das Einzugsdatum.", chooseEnd: "Wählen Sie das Auszugsdatum, frühestens am", selected: "Gewählter Zeitraum",
+    chooseStart: "Wählen Sie das Einzugsdatum.", chooseEnd: (date: string) => `Wählen Sie das Auszugsdatum, frühestens am ${date}.`, selected: "Gewählter Zeitraum",
     prev: "Vorheriger Monat", next: "Nächster Monat", clear: "Auswahl löschen",
     days: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+  },
+  ja: {
+    choose: "ご希望の入居期間", intro: "入居希望日を入力し、退去予定日または入居期間をお選びください。最短で1か月からご契約いただけます。",
+    lengths: ["1か月", "3か月", "6か月", "1年"], length: "入居期間",
+    in: "入居希望日", out: "退去予定日", residents: "入居人数", optional: "任意",
+    message: "ご質問・ご要望", messageHint: "内見のご希望日時などを英語でご記入ください。",
+    earliest: (date: string) => `退去予定日は${date}以降となります。`, emptyDate: "日付を入力",
+    startMissing: "入居希望日をお選びください。", endMissing: "退去予定日または入居期間をお選びください。",
+    dateInvalid: "正しい日付を入力してください。", past: (date: string) => `入居希望日は${date}以降の日付をお選びください。`,
+    residentsInvalid: "入居人数は1以上の整数で入力するか、空欄のままにしてください。",
+    fix: "入力内容をご確認ください。", button: "英文メールを作成", copy: "本文をコピー",
+    mailNote: "英語でお問い合わせの下書きを作成します。ご記入のメッセージはそのまま添えられます。メールアプリで内容をご確認のうえ、送信してください。",
+    emailAction: "メールアプリが開かない場合は、本文をコピーしてメールに貼り付けてください。自動送信はされません。",
+    copied: `本文をコピーしました。${enquiryEmail} 宛てのメールに貼り付けてください。`,
+    copyFailed: "選択されている本文を手動でコピーしてください。",
+    direct: "メールでのお問い合わせ", draft: "英文メールの下書き", draftLabel: "英文メールの本文",
+    to: "宛先", subjectLabel: "件名",
+    calendar: "カレンダーから選ぶ", calendarNote: "このカレンダーは日付の選択用です。空き状況はVlastimil Urbánekがメールでお知らせします。",
+    chooseStart: "入居希望日をお選びください。", chooseEnd: (date: string) => `${date}以降の退去予定日をお選びください。`, selected: "ご希望の期間",
+    prev: "前の月", next: "次の月", clear: "日付をクリア",
+    days: ["月", "火", "水", "木", "金", "土", "日"],
   },
 };
 
 export function AvailabilityCalendar({ locale }: { locale: Locale }) {
   const id = useId();
   const copy = text[locale];
+  const mailLocale = locale === "ja" ? "en" : locale;
+  const mail = text[mailLocale];
   const [today, setToday] = useState("");
   const [month, setMonth] = useState("");
   const [start, setStart] = useState("");
@@ -135,8 +151,9 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
   useEffect(() => {
     function refreshToday() {
       const currentDay = pragueTodayISO();
+      const firstMonth = earliestMoveIn(currentDay).slice(0, 7);
       setToday(currentDay);
-      setMonth((current) => current && current >= currentDay.slice(0, 7) ? current : currentDay.slice(0, 7));
+      setMonth((current) => current >= firstMonth ? current : firstMonth);
     }
     function onVisibilityChange() {
       if (document.visibilityState === "visible") refreshToday();
@@ -157,18 +174,25 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
     }
   }, [month, start]);
 
+  const minStart = earliestMoveIn(today);
+  const minMonth = minStart.slice(0, 7);
   const minEnd = endAfter(start, 1);
   const end = duration ? endAfter(start, duration) : customEnd;
-  const dateFormat = new Intl.DateTimeFormat(dateLocales[locale], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const formatDate = (value: string) => {
-    const date = parseDate(value);
-    return date ? dateFormat.format(date) : copy.emptyDate;
+  const dateFormatter = (language: Locale) => {
+    const formatter = new Intl.DateTimeFormat(dateLocales[language], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    return (value: string) => {
+      const date = parseDate(value);
+      return date ? formatter.format(date) : text[language].emptyDate;
+    };
   };
+  const formatDate = dateFormatter(locale);
+  const mailDate = mailLocale === locale ? formatDate : dateFormatter(mailLocale);
 
   function getErrors(currentDay: string) {
+    const earliest = earliestMoveIn(currentDay);
     return {
-      start: !start ? copy.startMissing : !parseDate(start) || !minEnd ? copy.dateInvalid : start < currentDay ? copy.past : "",
-      end: !end ? copy.endMissing : !parseDate(end) ? copy.dateInvalid : minEnd && end < minEnd ? `${copy.earliest} ${formatDate(minEnd)}.` : "",
+      start: !start ? copy.startMissing : !parseDate(start) || !minEnd ? copy.dateInvalid : start < earliest ? copy.past(formatDate(earliest)) : "",
+      end: !end ? copy.endMissing : !parseDate(end) ? copy.dateInvalid : minEnd && end < minEnd ? copy.earliest(formatDate(minEnd)) : "",
       residents: residents && (!/^[1-9]\d*$/.test(residents) || !Number.isSafeInteger(Number(residents))) ? copy.residentsInvalid : "",
     };
   }
@@ -179,20 +203,20 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
   const endError = (attempted || end) && !(duration && errors.start) ? errors.end : "";
   const residentsError = errors.residents;
   const body = [
-    copy.greeting, "", copy.request, "",
-    `${copy.in}: ${formatDate(start)}`,
-    `${copy.out}: ${formatDate(end)}`,
-    ...(residents ? [`${copy.residents}: ${residents}`] : []),
-    "", copy.confirm,
+    mail.greeting, "", mail.request, "",
+    `${mail.in}: ${mailDate(start)}`,
+    `${mail.out}: ${mailDate(end)}`,
+    ...(residents ? [`${mail.residents}: ${residents}`] : []),
+    "", mail.confirm,
     ...(message.trim() ? ["", message.trim()] : []),
-    "", copy.thanks,
+    "", mail.thanks,
   ].join("\n");
-  const emailHref = `mailto:${enquiryEmail}?subject=${encodeURIComponent(copy.subject)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
+  const emailHref = `mailto:${enquiryEmail}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
 
   function updateStart(value: string) {
     setStart(value);
     setStatus("");
-    if (parseDate(value) && value >= today) {
+    if (parseDate(value) && value >= minStart) {
       const earliest = endAfter(value, 1);
       setMonth((!duration && earliest && end < earliest ? earliest : value).slice(0, 7));
     }
@@ -209,7 +233,7 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
     setStart("");
     setCustomEnd("");
     setDuration(null);
-    setMonth(today.slice(0, 7));
+    setMonth(minMonth);
     setStatus("");
     setAttempted(false);
     startRef.current?.focus();
@@ -255,9 +279,10 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
   function chooseCalendarDate(value: string) {
     const currentDay = pragueTodayISO();
     setToday(currentDay);
-    if (value < currentDay) return;
+    const earliestStart = earliestMoveIn(currentDay);
+    if (value < earliestStart) return;
     setStatus("");
-    if (!minEnd || start < currentDay || !errors.end || value <= start) {
+    if (!minEnd || start < earliestStart || !errors.end || value <= start) {
       setStart(value);
       setCustomEnd("");
       setAttempted(false);
@@ -277,7 +302,7 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
     if (!date) return;
     date.setUTCMonth(date.getUTCMonth() + delta);
     const nextMonth = isoDate(date).slice(0, 7);
-    if (nextMonth >= today.slice(0, 7) && date.getUTCFullYear() <= 9999) setMonth(nextMonth);
+    if (nextMonth >= minMonth && date.getUTCFullYear() <= 9999) setMonth(nextMonth);
   }
 
   if (!today || !month) {
@@ -289,7 +314,7 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
   const offset = (firstDay.getUTCDay() + 6) % 7;
   const cells: Array<number | null> = [...Array(offset).fill(null), ...Array.from({ length: daysInMonth }, (_, index) => index + 1)];
   const monthLabel = new Intl.DateTimeFormat(dateLocales[locale], { month: "long", year: "numeric", timeZone: "UTC" }).format(firstDay);
-  const selectedDates = errors.start || errors.end ? "" : `${formatDate(start)} – ${formatDate(end)}`;
+  const selectedDates = errors.start || errors.end ? "" : [formatDate(start), formatDate(end)].join(locale === "ja" ? "〜" : " – ");
 
   return (
     <div className={s.card}>
@@ -301,14 +326,14 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
         <div className={s.dates}>
           <div className={s.field}>
             <label htmlFor={`${id}-start`}>{copy.in}</label>
-            <input ref={startRef} id={`${id}-start`} name="move-in" type="date" required min={today} value={start}
+            <input ref={startRef} id={`${id}-start`} name="move-in" type="date" required min={minStart} value={start}
               onChange={(event) => updateStart(event.target.value)}
               aria-invalid={Boolean(startError)} aria-describedby={startError ? `${id}-start-error` : `${id}-intro`} />
             {startError && <p className={s.error} id={`${id}-start-error`}>{startError}</p>}
           </div>
           <div className={s.field}>
             <label htmlFor={`${id}-end`}>{copy.out}</label>
-            <input ref={endRef} id={`${id}-end`} name="move-out" type="date" required min={minEnd || today} value={end}
+            <input ref={endRef} id={`${id}-end`} name="move-out" type="date" required min={errors.start ? endAfter(minStart, 1) : minEnd} value={end}
               onChange={(event) => { setCustomEnd(event.target.value); setDuration(null); setStatus(""); }}
               aria-invalid={Boolean(endError)} aria-describedby={endError ? `${id}-end-error` : `${id}-minimum`} />
             {endError && <p className={s.error} id={`${id}-end-error`}>{endError}</p>}
@@ -322,18 +347,18 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
           ))}
         </div>
         <p id={`${id}-minimum`} className={s.hint} aria-live="polite">
-          {selectedDates ? `${copy.selected} · ${selectedDates}` : !errors.start && !endError ? `${copy.earliest} ${formatDate(minEnd)}.` : duration ? copy.chooseStart : null}
+          {selectedDates ? `${copy.selected} · ${selectedDates}` : !errors.start && !endError ? copy.earliest(formatDate(minEnd)) : duration ? copy.chooseStart : null}
         </p>
         <div className={s.selector}>
           <details className={s.details}>
             <summary>{copy.calendar}<ChevronIcon direction="down" /></summary>
             <p>{copy.calendarNote}</p>
             <div className={s.navigation}>
-              <button type="button" onClick={() => changeMonth(-1)} aria-label={copy.prev} disabled={month <= today.slice(0, 7)}><ChevronIcon direction="left" /></button>
+              <button type="button" onClick={() => changeMonth(-1)} aria-label={copy.prev} disabled={month <= minMonth}><ChevronIcon direction="left" /></button>
               <strong aria-live="polite">{monthLabel}</strong>
               <button type="button" onClick={() => changeMonth(1)} aria-label={copy.next} disabled={month === "9999-12"}><ChevronIcon /></button>
             </div>
-            <p className={s.step} aria-live="polite">{selectedDates || (!errors.start ? `${copy.chooseEnd} ${formatDate(minEnd)}.` : copy.chooseStart)}</p>
+            <p className={s.step} aria-live="polite">{selectedDates || (!errors.start ? copy.chooseEnd(formatDate(minEnd)) : copy.chooseStart)}</p>
             <div className={s.grid} ref={daysRef} role="group" aria-label={`${copy.calendar} · ${monthLabel}`}>
               {copy.days.map((day) => <span key={day} aria-hidden="true">{day}</span>)}
               {cells.map((day, index) => {
@@ -342,7 +367,7 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
                 const isStart = value === start;
                 const isEnd = value === end;
                 const inRange = start && end && value > start && value < end;
-                const disabled = value < today || Boolean(!errors.start && errors.end && value > start && value < minEnd);
+                const disabled = value < minStart || Boolean(!errors.start && errors.end && value > start && value < minEnd);
                 return (
                   <button type="button" key={value} data-date={value} disabled={disabled} onClick={() => chooseCalendarDate(value)}
                     className={inRange ? s.range : undefined} aria-pressed={isStart || isEnd}
@@ -358,7 +383,7 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
           <div className={s.field}>
             <label htmlFor={`${id}-residents`}>{copy.residents} <span>({copy.optional})</span></label>
             <input ref={residentsRef} id={`${id}-residents`} name="residents" type="text" inputMode="numeric"
-              value={residents} onChange={(event) => { setResidents(event.target.value); setStatus(""); }}
+              value={residents} onChange={(event) => { setResidents(event.target.value.replace(/[０-９]/g, digit => digit.normalize("NFKC"))); setStatus(""); }}
               aria-invalid={Boolean(residentsError)} aria-describedby={residentsError ? `${id}-residents-error` : undefined} />
             {residentsError && <p className={s.error} id={`${id}-residents-error`}>{residentsError}</p>}
           </div>
@@ -380,8 +405,8 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
       <details className={s.details} open={draftOpen} onToggle={(event) => setDraftOpen(event.currentTarget.open)}>
         <summary>{copy.draft}<ChevronIcon direction="down" /></summary>
         <p>{copy.to} · <a href={`mailto:${enquiryEmail}`}>{enquiryEmail}</a></p>
-        <p>{copy.subjectLabel} · {copy.subject}</p>
-        <textarea ref={draftRef} aria-label={copy.draftLabel} rows={12} value={body} readOnly />
+        <p>{copy.subjectLabel} · <span lang={mailLocale}>{mail.subject}</span></p>
+        <textarea ref={draftRef} lang={mailLocale} aria-label={copy.draftLabel} rows={12} value={body} readOnly />
       </details>
     </div>
   );

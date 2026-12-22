@@ -34,7 +34,7 @@ export const editorialCopy: Record<Locale, Copy> = {
       see: "Prohlédnout Kyselovu 5", ask: "Zajímá vás konkrétní termín?"
     },
     property: {
-      desc: "Zařízený byt 3+1 k pronájmu u metra Ládví. Se samostatnou pracovnou, balkonem a vlastní infrasaunou.", tour: "Projděte si byt", features: [
+      desc: "Zařízený byt 3+1 u metra Ládví se samostatnou pracovnou, balkonem a vlastní infrasaunou.", tour: "Projděte si byt", features: [
         ["Obývací pokoj a balkon", "Rohová pohovka, televize a vstup na balkon se dvěma křesly a stolkem."],
         ["Samostatná kuchyň", "Trouba, varná deska, pracovní plocha a kulatý jídelní stůl u okna."],
         ["Ložnice", "Dvoulůžko s lampičkami na obou stranách a úložný prostor se zásuvkami."],
@@ -42,7 +42,7 @@ export const editorialCopy: Record<Locale, Copy> = {
         ["Koupelna a infrasauna", "Sprchový kout, umyvadlo se zásuvkami a vlastní infrasauna. Toaleta je zvlášť."],
         ["Předsíň", "Vestavěné skříně, věšáky a lavice na přezouvání."]
       ],
-      neighbourhood: "Kobylisy, Praha 8", transport: "Na metro Ládví dojdete pěšky. Linkou C se bez přestupu dostanete na Florenc, hlavní nádraží i k Muzeu.", park: "Na procházku nebo na běh můžete zamířit do nedalekého Ďáblického háje.", cost: "Minimální doba nájmu je jeden měsíc. Přesnou cenu, rozpis služeb a případnou vratnou jistotu vám Vlastimil potvrdí před podpisem smlouvy.",
+      neighbourhood: "Kobylisy, Praha 8", transport: "Na metro Ládví dojdete pěšky. Linkou C se bez přestupu dostanete na Florenc, hlavní nádraží i k Muzeu. Nedaleko bytu sídlí také několik ústavů Akademie věd ČR.", park: "Na procházku nebo na běh můžete zamířit do nedalekého Ďáblického háje.", cost: "Minimální doba nájmu je jeden měsíc. Přesnou cenu, rozpis služeb a případnou vratnou jistotu vám Vlastimil potvrdí před podpisem smlouvy.",
       faq: [
         ["Hledám ubytování v Praze na měsíc. Můžu si pronajmout celý byt?", "Ano. Na měsíc i déle si pronajmete celý byt v Kobylisích včetně pracovny a infrasauny. Nájem sjednáváme na základě nájemní smlouvy. Jednotlivé noci nenabízíme."],
         ["Co je v ceně?", "Částka zahrnuje nájemné a služby spojené s užíváním bytu. Jejich rozsah, způsob úhrady a konečnou cenu pro váš termín dostanete v písemné nabídce."],
@@ -81,7 +81,7 @@ export const editorialCopy: Record<Locale, Copy> = {
         ["Bathroom and infrared sauna", "A shower, a basin with drawers underneath and a private infrared sauna. The toilet is separate."],
         ["Entrance hall", "Built-in cupboards, coat hooks and a bench for taking off your shoes."]
       ],
-      neighbourhood: "Kobylisy, Prague 8", transport: "You can walk to Ládví metro station. Line C takes you straight to Florenc, Hlavní nádraží (the main railway station) and Muzeum.", park: "For a walk or a run, head to the nearby woods of Ďáblický háj.", cost: "The minimum rental period is one month. Before you sign the tenancy agreement, Vlastimil will confirm the final price, give you a breakdown of service charges and let you know if a refundable deposit is required.",
+      neighbourhood: "Kobylisy, Prague 8", transport: "You can walk to Ládví metro station. Line C takes you straight to Florenc, Hlavní nádraží (the main railway station) and Muzeum. Several research institutes of the Czech Academy of Sciences are nearby.", park: "For a walk or a run, head to the nearby woods of Ďáblický háj.", cost: "The minimum rental period is one month. Before you sign the tenancy agreement, Vlastimil will confirm the final price, give you a breakdown of service charges and let you know if a refundable deposit is required.",
       faq: [
         ["Can I rent the whole apartment for one month?", "Yes. The lease covers the entire apartment in Kobylisy, including the study and infrared sauna. The minimum rental term is one month. We do not offer nightly bookings."],
         ["What’s included in the price?", "The monthly price includes rent and service charges. Your written offer will list the charges covered, how to pay and the final price for your dates."],
@@ -120,7 +120,7 @@ export const editorialCopy: Record<Locale, Copy> = {
         ["Bad und Infrarotsauna", "Dusche, Waschbecken mit Unterschrank und eigene Infrarotsauna. Das WC ist separat."],
         ["Flur", "Einbauschränke, Garderobenhaken und eine Bank zum Schuhewechseln."]
       ],
-      neighbourhood: "Kobylisy, Prag 8", transport: "Die Metrostation Ládví erreichen Sie zu Fuß. Mit der Linie C fahren Sie ohne Umsteigen nach Florenc, zum Hauptbahnhof (Hlavní nádraží) und zur Station Muzeum.", park: "Zum Spazierengehen oder Joggen bietet sich das nahe Waldgebiet Ďáblický háj an.", cost: "Die Mindestmietdauer beträgt einen Monat. Vor Vertragsabschluss nennt Ihnen Vlastimil die genaue Miete, schlüsselt die Nebenkosten auf und klärt mit Ihnen, ob eine Kaution anfällt.",
+      neighbourhood: "Kobylisy, Prag 8", transport: "Die Metrostation Ládví erreichen Sie zu Fuß. Mit der Linie C fahren Sie ohne Umsteigen nach Florenc, zum Hauptbahnhof (Hlavní nádraží) und zur Station Muzeum. In der Nähe liegen auch mehrere Institute der Tschechischen Akademie der Wissenschaften.", park: "Zum Spazierengehen oder Joggen bietet sich das nahe Waldgebiet Ďáblický háj an.", cost: "Die Mindestmietdauer beträgt einen Monat. Vor Vertragsabschluss nennt Ihnen Vlastimil die genaue Miete, schlüsselt die Nebenkosten auf und klärt mit Ihnen, ob eine Kaution anfällt.",
       faq: [
         ["Kann ich die ganze Wohnung für einen Monat mieten?", "Ja. Sie mieten die gesamte Wohnung in Kobylisy einschließlich Arbeitszimmer und Infrarotsauna. Der Mietvertrag läuft mindestens einen Monat. Einzelne Übernachtungen bieten wir nicht an."],
         ["Was ist im Preis enthalten?", "Der monatliche Betrag umfasst die Miete und die Nebenkosten. Im schriftlichen Angebot finden Sie die enthaltenen Nebenkosten, die Zahlungsbedingungen und den endgültigen Preis für Ihren Mietzeitraum."],
@@ -132,5 +132,63 @@ export const editorialCopy: Record<Locale, Copy> = {
       ask: "Wann möchten Sie einziehen?", dates: "Sie kennen Ihren Mietzeitraum schon? Dann können Sie Ihre E-Mail im Formular vorbereiten. Sonst schreiben Sie uns einfach direkt.",
     },
     alt: { dining: "Runder Esstisch mit Blick ins Wohnzimmer", kitchen: "Küche mit Holzschränken am Esstisch", workspace: "Arbeitszimmer mit Sessel und Schreibtisch am Fenster", living: "Wohnzimmer mit Blick auf den Balkon", sofa: "Olivgrünes Sofa im Wohnzimmer", bedroom: "Schlafzimmer mit Doppelbett und Leselampen", balcony: "Sessel und kleiner Tisch auf dem Balkon mit Blick auf Kobylisy", sauna: "Infrarotsauna aus Holz im Bad", detail: "Nahaufnahme des Esstischs", entry: "Einbauschränke im Flur" }
+  },
+  ja: {
+    nav: {
+      approach: "私たちの考え方", story: "家族の歩み", contact: "お問い合わせ",
+      label: "メインナビゲーション", language: "言語を選ぶ", open: "メニューを開く", close: "メニューを閉じる", top: "ページの先頭へ",
+      privacy: "プライバシーとCookie",
+      privacyText: "当サイトでは、アクセス解析や広告のためのCookieは使用していません。フォームの入力内容は、コピーするかメールアプリで下書きを開くまで、お使いのブラウザ内にとどまります。メールはご自身で内容を確認してから送信してください。"
+    },
+    city: "プラハ", rentLabel: "入居・内見のご相談",
+    contact: "ご入居や内見については、Vlastimil Urbánek までメールでお問い合わせください。",
+    enquire: "入居のご相談", view: "物件の詳細を見る", from: "月額39,990 CZK〜", perMonth: "諸費用込み",
+    minimum: "1か月から", size: "寝室＋書斎", priceLabel: "賃料と契約条件",
+    photos: "写真", rooms: "間取り・設備", location: "周辺環境", map: "Google マップで見る", route: "経路を調べる",
+    collection: {
+      title: "プラハで、ひと月から暮らせる家具付きの住まい。",
+      why: "「簡素」ということ",
+      meaning: "たとえば、夕食のたびにパソコンを片づけなくていいこと。Kanso Suites の名前に込めた「簡素」は、そんな日々の小さな工夫に表れています。",
+      examples: [
+        ["書斎の扉を閉めて", "パソコンもノートも、机に広げたままで。キッチンには、夕食を並べるための丸いテーブルがあります。"],
+        ["荷ほどきのあと", "コートやバッグは玄関のフックへ。衣類は、玄関の造り付けの収納と寝室の引き出しにしまえます。"],
+        ["夜のひととき", "浴室のガラス扉の奥には、専用の赤外線サウナ。体が温まったら、椅子が二脚並ぶバルコニーでひと休み。"]
+      ],
+      listing: "丸い食卓のあるキッチン。寝室とは別に、窓辺に机を置いた書斎があります。リビングからはバルコニーへ。浴室には専用の赤外線サウナを備えています。",
+      see: "Kyselova 5 を見る", ask: "入居のご希望はいつ頃ですか？"
+    },
+    property: {
+      desc: "地下鉄C線Ládví駅近くの家具付き賃貸住宅。独立した書斎とバルコニー、専用の赤外線サウナがあります。",
+      tour: "写真で見る室内",
+      features: [
+        ["リビングとバルコニー", "リビングにはL字型のソファとテレビ。バルコニーには小さなテーブルと椅子が二脚あります。"],
+        ["独立したキッチン", "オーブンとコンロ、調理台を備え、窓辺には丸いダイニングテーブルを置きました。"],
+        ["寝室", "ダブルベッドの両側に読書灯があり、衣類をしまえる引き出しも備えています。"],
+        ["書斎", "窓辺のデスクとワークチェアのほかに、読書用の一人掛けの椅子があります。"],
+        ["浴室と赤外線サウナ", "シャワーブース、収納付きの洗面台、専用の赤外線サウナがあります。トイレは別室です。"],
+        ["玄関", "造り付けの収納とコート掛け、靴の脱ぎ履きに便利なベンチがあります。"]
+      ],
+      neighbourhood: "プラハ8区・Kobylisy",
+      transport: "地下鉄C線のLádví駅まで徒歩圏内です。Florenc駅、プラハ中央駅（Hlavní nádraží）、Muzeum駅へは乗り換えなしで行けます。近隣にはチェコ科学アカデミーの研究所がいくつかあります。",
+      park: "散歩やジョギングには、近くの森「Ďáblický háj」がおすすめです。",
+      cost: "契約期間は1か月からです。ご希望の期間の総額と諸費用の内訳、保証金の有無や金額は、ご契約前に Vlastimil Urbánek からお知らせします。",
+      faq: [
+        ["1か月だけでも借りられますか？", "はい。書斎や赤外線サウナを含む住戸全体を、1か月から賃貸借契約でお貸ししています。1泊単位のご利用は承っていません。"],
+        ["月額料金には何が含まれますか？", "賃料と、住まいの利用に伴う諸費用が含まれます。具体的な内訳、お支払い方法、ご希望の期間の総額は書面でご案内します。"],
+        ["契約前に内見できますか？", "はい。内見のご希望日時を Vlastimil Urbánek までメールでお知らせください。入居日がまだ決まっていなくても構いません。"],
+        ["入居時の引き渡しはどのように行いますか？", "期間や条件について合意したうえで、賃貸借契約を結びます。引き渡しの際には、室内を一緒に見て回り、設備や備品の状態を引き渡し確認書と照らし合わせます。"],
+        ["掃除や洗濯はどうすればよいですか？", "日々の掃除や洗濯は入居者ご自身にお願いしています。定期清掃、退去時の清掃、リネンの交換は料金に含まれません。ご希望の方には外部の清掃業者をご紹介できます。"],
+        ["空き状況はどうすれば分かりますか？", "おおよその入居日とご希望の期間をお知らせください。Vlastimil Urbánek が空き状況を確認し、メールでお返事します。フォームで日付を選んだだけで契約が成立することはありません。"]
+      ],
+      ask: "ご入居の希望時期はいつですか？",
+      dates: "日程がお決まりなら、フォームでお問い合わせのメールを作成できます。まだおおよその時期しか分からない場合は、直接メールでご相談ください。"
+    },
+    alt: {
+      dining: "丸い食卓の向こうに見えるリビング", kitchen: "食卓のそばに木製の収納棚が並ぶキッチン",
+      workspace: "窓辺のデスクと読書用の椅子がある書斎", living: "バルコニーに面したリビング",
+      sofa: "リビングのオリーブグリーンのソファ", bedroom: "ダブルベッドの両側に読書灯を備えた寝室",
+      balcony: "Kobylisyの街並みを望むバルコニーの椅子とテーブル", sauna: "浴室にある木製の赤外線サウナ",
+      detail: "ダイニングテーブルを間近から見た様子", entry: "玄関の造り付けの収納"
+    }
   }
 };

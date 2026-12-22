@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
-import { hostnameFromHeaders, localeFromHostname, publicPageUrl, type PageKind } from "../lib/routing";
+import { hostnameFromHeaders, localeFromHostname, publicPageUrl, type Locale, type PageKind } from "../lib/routing";
 
 const pages: { page: PageKind; priority: number }[] = [
   { page: "home", priority: 1 },
@@ -9,10 +9,11 @@ const pages: { page: PageKind; priority: number }[] = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const locale = localeFromHostname(hostnameFromHeaders(await headers())) ?? "en";
-  return pages.map(({ page, priority }) => ({
+  const domain = localeFromHostname(hostnameFromHeaders(await headers())) ?? "en";
+  const locales: Locale[] = domain === "en" ? ["en", "ja"] : [domain];
+  return locales.flatMap(locale => pages.map(({ page, priority }) => ({
     url: publicPageUrl(locale, page),
-    lastModified: "2026-12-15",
+    lastModified: "2026-12-22",
     changeFrequency: "monthly",
     priority,
     alternates: {
@@ -20,8 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         en: publicPageUrl("en", page),
         cs: publicPageUrl("cs", page),
         de: publicPageUrl("de", page),
+        ja: publicPageUrl("ja", page),
         "x-default": publicPageUrl("en", page),
       },
     },
-  }));
+  })));
 }

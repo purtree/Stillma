@@ -78,5 +78,25 @@ export const stillmaHomeCopy: Record<Locale, HomeText> = {
     collaboration: "STILLMA und Zusammenarbeit",
     previous: "Vorheriges Foto",
     next: "Nächstes Foto",
+  },
+  ja: {
+    description: "プラハで家族が営むブランド、STILLMA。地下鉄Ládví駅近くの家具付き賃貸住宅 Kanso Suites は、書斎とバルコニー、専用の赤外線サウナを備えています。ご入居は1か月から。",
+    label: "プラハで家族が営むブランド",
+    intro: "プラハのKobylisy地区に、Kanso Suites の最初の一戸をしつらえました。家具付きで、ひと月からお住まいいただけます。",
+    explore: "Kanso Suites を見る",
+    philosophy: "何もないテーブルに、何を置きますか？",
+    approach: "朝は、コーヒーを二杯。午後は、読みかけの本を一冊。夜は、四人分の夕食を。",
+    approachBody: "ロゴにあしらった「間（ま）」は、暮らしに残しておきたい余白です。テーブルの木材と形、その上を照らす明かりは、私たちが選びました。そこに何を置くかは、住む人にお任せします。",
+    living: "プラハで暮らす",
+    apartment: "仕事の続きは、書斎の扉の向こうに。バルコニーには二人分の椅子を、浴室には専用の赤外線サウナを用意しました。",
+    story: "始まりは、父でした。",
+    paragraphs: [
+      "2001年、父の Vlastimil Urbánek は、使い終えたプリンターのカートリッジを買い取り、もう一度使えるようにと販売を始めました。それが私たち家族の仕事の始まりです。",
+      "今、私が住まいに置くテーブルを選ぶとき、気にかけているのは、何年か先に壊れても直せるかどうかです。そんなところに、父の仕事とのつながりを感じます。STILLMA でも、手をかけながら長く使えるものを選んでいきたいと思っています。"
+    ],
+    contact: "お問い合わせ",
+    collaboration: "STILLMA・協業のご相談",
+    previous: "前の写真",
+    next: "次の写真",
   }
 };

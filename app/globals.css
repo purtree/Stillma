@@ -162,7 +162,7 @@ a .st-icon { transition:transform .28s }
 .index-bar { justify-content:space-between; padding-block:23px; gap:20px; border-bottom:1px solid var(--rule) }
 .index-bar>span { font:380 clamp(23px,2vw,32px)/1 var(--serif); letter-spacing:-.02em }
 .index-bar i { font-style:normal; padding:0 .2em }
-.index-bar svg { transform:rotate(90deg) }
+.index-bar svg { flex:none }
 .facts { padding:0; list-style:none; color:var(--ink); font-size:clamp(14px,1.1vw,17px) }
 .facts li { display:flex; align-items:center; line-height:1.5 }
 .facts li+li::before { content:""; display:block; height:15px; width:1px; background:#b9c1b6; margin:0 clamp(12px,1.7vw,30px) }
@@ -229,7 +229,8 @@ a .st-icon { transition:transform .28s }
 .location .line-link { gap:12px; font-size:14px }
 .price .rent { font-size:18px; margin-bottom:22px }
 .price .rent strong { font-size:clamp(37px,3.8vw,61px) }
-.price .line-link { margin-top:20px }
+.rent-actions { display:flex; flex-wrap:wrap; gap:4px 24px; margin-top:20px }
+.rent-actions .line-link { gap:14px }
 .price .prose { max-width:47ch }
 .answers { border-top:1px solid var(--rule) }
 .answers details { border-bottom:1px solid var(--rule) }
@@ -409,4 +410,57 @@ a .st-icon { transition:transform .28s }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }
   *,*::before,*::after { animation:none!important; transition:none!important }
+}
+
+/* The first move-in day and the minimum term answer different questions. */
+.property-heading .key-facts { margin-top:17px; display:flex; flex-wrap:wrap; gap:9px 24px; align-items:center }
+.property-heading .key-facts .facts { margin:0 }
+.move-in { display:flex; align-items:center; gap:9px; color:var(--pine); font:400 15px/1.5 var(--sans); width:fit-content }
+.move-in::before { content:""; width:7px; height:7px; background:#54805e; border-radius:50%; flex:none }
+.apartment .move-in,.home-suite .move-in { margin-top:14px }
+.home-suite .move-in { color:var(--paper) }
+.home-suite .move-in::before { background:#bad3a9 }
+.enquiry-intro .move-in { margin:-5px 0 16px }
+.languages a:lang(ja) { width:52px; letter-spacing:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif }
+.mast-end,.languages a,.wordmark { flex-shrink:0 }
+.mast-nav,.mast-action { white-space:nowrap }
+
+/* Let Japanese text follow Japanese line breaking and local type conventions. */
+html:lang(ja) {
+  --serif:"Newsreader Variable","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;
+  --sans:"Work Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP","Noto Sans JP",sans-serif;
+  line-break:strict;
+}
+:lang(ja) :is(.prose,.home-body p,.story-text p,.home-suite-copy p:not(.kicker),.location-copy p:not(.kicker),.property-heading h1+p,.statement) { line-height:1.9; letter-spacing:.025em; max-width:35em }
+html:lang(ja) .home-heading h1 { font-size:clamp(34px,4.7vw,72px); letter-spacing:.04em; line-height:1.43 }
+html:lang(ja) h2:not(#listing-title,#suite-title,.kicker) { font-size:clamp(29px,3vw,48px); line-height:1.48; letter-spacing:.025em }
+html:lang(ja) :is(h3,.quote,.answers summary) { letter-spacing:.015em; line-height:1.6 }
+html:lang(ja) .approach-copy h2 { max-width:12em }
+html:lang(ja) .answers summary { font-size:clamp(17px,1.35vw,22px) }
+html:lang(ja) .summary .rent strong { white-space:nowrap }
+@media(min-width:951px) and (max-width:1180px) {
+  .mast-nav { padding:0; gap:18px }
+  .mast-end { gap:12px }
+  .mast-action::before { margin-right:4px }
+  .mast { gap:10px }
+}
+@media(max-width:760px) {
+  html:lang(ja) .home-heading h1 { font-size:clamp(34px,9vw,54px) }
+  .property-heading .key-facts { margin-top:12px }
+  .move-in { font-size:14px }
+  html:lang(ja) .summary .rent strong { font-size:clamp(18px,4.8vw,25px) }
+  html:lang(ja) .summary .action { padding-inline:11px; gap:6px }
+}
+@media(max-width:440px) {
+  .mast { gap:6px }
+  .mast-end { gap:2px }
+  .wordmark img { width:clamp(98px,calc(100vw - 245px),150px) }
+  .languages a { width:31px }
+  .languages a:lang(ja) { width:45px }
+  .languages a:lang(ja)::after { left:5px; right:5px }
+}
+@media(max-width:345px) {
+  .languages a { width:27px }
+  .languages a:lang(ja) { width:40px }
+  .menu-toggle { width:36px }
 }

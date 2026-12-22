@@ -9,7 +9,7 @@ export async function pageFrame(locale: Locale, page: PageKind) {
   const publicHost = !!localeFromHostname(hostnameFromHeaders(await headers()));
   const links = sitePaths(locale, publicHost);
   const languagePath = (lang: Locale) => publicHost ? publicPageUrl(lang, page) : sitePaths(lang, false)[page];
-  const languages = { cs: languagePath("cs"), en: languagePath("en"), de: languagePath("de") };
+  const languages = { cs: languagePath("cs"), en: languagePath("en"), de: languagePath("de"), ja: languagePath("ja") };
   const c = editorialCopy[locale];
   const n = c.nav;
   const header = <Header locale={locale} page={page} links={links} languages={languages} labels={n} enquire={c.enquire} />;

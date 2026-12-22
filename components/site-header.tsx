@@ -14,7 +14,7 @@ type HeaderProps = {
   enquire: string;
 };
 
-const languageNames = { cs: "CZ · Čeština", de: "DE · Deutsch", en: "EN · English" };
+const languageNames = { cs: "CZ · Čeština", de: "DE · Deutsch", en: "EN · English", ja: "日本語" };
 
 export function Header({ locale, page, links, languages, labels: n, enquire }: HeaderProps) {
   const [open, setOpen] = useState(false);
@@ -61,7 +61,7 @@ export function Header({ locale, page, links, languages, labels: n, enquire }: H
       </nav>
       <div className="mast-end">
         <nav className="languages" aria-label={n.language}>
-          {(["cs", "en", "de"] as const).map(language => <a key={language} href={languages[language]} lang={language} hrefLang={language} aria-label={languageNames[language]} aria-current={language === locale ? "page" : undefined}>{language === "cs" ? "CZ" : language.toUpperCase()}</a>)}
+          {(["cs", "en", "de", "ja"] as const).map(language => <a key={language} href={languages[language]} lang={language} hrefLang={language} aria-label={languageNames[language]} aria-current={language === locale ? "page" : undefined}>{language === "cs" ? "CZ" : language === "ja" ? "日本語" : language.toUpperCase()}</a>)}
         </nav>
         <a className="mast-action" href={cta}>{ctaTitle}<ArrowIcon /></a>
         <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? n.close : n.open} aria-expanded={open} aria-controls="small-menu" onClick={() => setOpen(v => !v)}><MenuIcon open={open} /></button>

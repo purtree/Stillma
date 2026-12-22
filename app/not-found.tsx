@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { headers } from "next/headers";
-import { hostnameFromHeaders, localeFromHeaders, localeFromHostname, publicPaths } from "../lib/routing";
+import { hostnameFromHeaders, localeFromHeaders, localeFromHostname, sitePaths } from "../lib/routing";
 
 const copy = {
   en: {
@@ -15,6 +15,12 @@ const copy = {
     home: "Zpět na STILLMA",
     property: "Prohlédnout Kyselovu 5",
   },
+  ja: {
+    title: "ページが見つかりませんでした",
+    body: "STILLMAのトップページ、またはプラハの賃貸物件のページからお探しください。",
+    home: "STILLMAのトップへ",
+    property: "Kyselova 5を見る",
+  },
   de: {
     title: "Diese Seite haben wir nicht gefunden.",
     body: "Unter dieser Adresse haben wir nichts gefunden. Sie können zur Startseite zurückkehren oder sich die Wohnung in Prag ansehen.",
@@ -27,7 +33,7 @@ export default async function NotFound() {
   const requestHeaders = await headers();
   const locale = localeFromHeaders(requestHeaders);
   const onPublicDomain = !!localeFromHostname(hostnameFromHeaders(requestHeaders));
-  const prefix = onPublicDomain || locale === "en" ? "" : `/${locale}`;
+  const links = sitePaths(locale, onPublicDomain);
   const c = copy[locale];
 
   return (
@@ -36,8 +42,8 @@ export default async function NotFound() {
       <h1>{c.title}</h1>
       <p>{c.body}</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "20px 36px", marginTop: 32 }}>
-        <Link className="st-link-dark" href={prefix || "/"}>{c.home}<span aria-hidden="true">↗</span></Link>
-        <Link className="st-link-dark" href={prefix + publicPaths.property}>{c.property}<span aria-hidden="true">↗</span></Link>
+        <Link className="st-link-dark" href={links.home}>{c.home}<span aria-hidden="true">↗</span></Link>
+        <Link className="st-link-dark" href={links.property}>{c.property}<span aria-hidden="true">↗</span></Link>
       </div>
     </main>
   );
