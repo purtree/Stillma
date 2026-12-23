@@ -2,7 +2,7 @@ import { rentalContact as person } from "../lib/contacts";
 import { localeHosts, publicPageUrl, type Locale } from "../lib/routing";
 import { AvailabilityCalendar } from "./availability-calendar";
 import { PhotoGallery } from "./photo-gallery";
-import { address, editorialCopy, mapURL, routeURL, photoCount } from "./editorial-copy";
+import { address, editorialCopy, mapURL, routeURL, photoCount, kyselovaAreaM2 } from "./editorial-copy";
 import { MoveIn } from "./move-in";
 import { ArrowIcon } from "./icons";
 import { pageFrame, Rent } from "./site-frame";
@@ -14,7 +14,7 @@ export type { Locale } from "../lib/routing";
 
 function Facts({locale}: {locale: Locale}) {
   const c = editorialCopy[locale];
-  return <ul className="facts">{["65 m²", c.size, c.minimum].map(f => <li key={f}>{f}</li>)}</ul>;
+  return <ul className="facts">{[`${kyselovaAreaM2} m²`, c.size, c.minimum].map(f => <li key={f}>{f}</li>)}</ul>;
 }
 
 function DirectContact() {
@@ -129,7 +129,7 @@ function ApartmentSchema({ locale }: { locale: Locale }) {
     amenityFeature: editorialCopy[locale].property.features.slice(3,5).map(([name]) => ({
       "@type": "LocationFeatureSpecification", name, value: true,
     })),
-    floorSize: { "@type":"QuantitativeValue", value:65, unitCode:"MTK" },
+    floorSize: { "@type":"QuantitativeValue", value: kyselovaAreaM2, unitCode:"MTK" },
     numberOfRooms: 3,
     numberOfBedrooms: 1,
     leaseLength: { "@type":"QuantitativeValue", minValue:1, unitCode:"MON" }
@@ -185,7 +185,7 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
           </section>
           <section id="rooms" className="wrap rooms" aria-labelledby="rooms-title">
             <div>
-              <p className="kicker">Kyselova 5 · 65 m²</p>
+              <p className="kicker">Kyselova 5 · {kyselovaAreaM2} m²</p>
               <h2 id="rooms-title">{c.rooms}</h2>
             </div>
             <div className="feature-list">

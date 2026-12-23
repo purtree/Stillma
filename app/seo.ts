@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { kyselovaAreaM2 } from "../components/editorial-copy";
 import { localeHosts, publicPageUrl, type Locale, type PageKind } from "../lib/routing";
 
 type Page = "kanso" | "property";
@@ -10,10 +11,10 @@ const copy = {
     de: {title: "Kanso Suites | Möbliertes Design-Apartment in Prag", description: "Wohnen auf Zeit in Prag ab einem Monat. Entdecken Sie die Wohnung in Kobylisy mit separatem Arbeitszimmer, Balkon und Infrarotsauna nahe der Metro Ládví."},
   },
   property: {
-    ja: {title: "Kyselova 5｜プラハ8区、書斎付きの家具付き賃貸住宅", description: "地下鉄Ládví駅近くの65㎡の住まい。寝室と書斎が独立し、専用の赤外線サウナもあります。月額39,990 CZKから（諸費用込み）。賃貸期間は1か月から。"},
-    cs: {title: "Pronájem bytu 3+1 u metra Ládví, Praha 8 | Kyselova 5", description: "Zařízený byt 65 m² v Kobylisích s pracovnou, balkonem a vlastní infrasaunou. Nájem od 39 990 Kč měsíčně včetně služeb. Prohlédněte si všech 28 fotografií."},
-    en: {title: "Furnished flat for rent in Prague 8 | Kyselova 5, Ládví", description: "Rent a 65 m² one-bedroom apartment with a separate study, balcony and private infrared sauna from CZK 39,990 per month including service charges. One month minimum."},
-    de: {title: "3-Zimmer-Wohnung in Prag 8 mieten | Kyselova 5, Ládví", description: "Möblierte 65 m² in Kobylisy mit Arbeitszimmer, Balkon und eigener Infrarotsauna. Ab 39.990 CZK monatlich inklusive Nebenkosten. Mietdauer ab einem Monat."}
+    ja: {title: "Kyselova 5｜プラハ8区、書斎付きの家具付き賃貸住宅", description: `地下鉄Ládví駅近くの${kyselovaAreaM2}㎡の住まい。寝室と書斎が独立し、専用の赤外線サウナもあります。月額39,990 CZKから（諸費用込み）。賃貸期間は1か月から。`},
+    cs: {title: "Pronájem bytu 3+1 u metra Ládví, Praha 8 | Kyselova 5", description: `Zařízený byt ${kyselovaAreaM2} m² v Kobylisích s pracovnou, balkonem a vlastní infrasaunou. Nájem od 39 990 Kč měsíčně včetně služeb. Prohlédněte si všech 28 fotografií.`},
+    en: {title: "Furnished flat for rent in Prague 8 | Kyselova 5, Ládví", description: `Rent a ${kyselovaAreaM2} m² one-bedroom apartment with a separate study, balcony and private infrared sauna from CZK 39,990 per month including service charges. One month minimum.`},
+    de: {title: "3-Zimmer-Wohnung in Prag 8 mieten | Kyselova 5, Ládví", description: `Möblierte ${kyselovaAreaM2} m² in Kobylisy mit Arbeitszimmer, Balkon und eigener Infrarotsauna. Ab 39.990 CZK monatlich inklusive Nebenkosten. Mietdauer ab einem Monat.`}
   }
 };
 

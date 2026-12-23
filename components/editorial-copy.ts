@@ -1,6 +1,7 @@
 import type { Locale } from "../lib/routing";
 
 export const photoCount = 28;
+export const kyselovaAreaM2 = 63;
 export const address = "Kyselova 1188/5";
 export const mapURL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address + ", 182 00 Praha 8, Czechia");
 export const routeURL = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(address + ", 182 00 Praha 8, Czechia") + "&travelmode=transit";
