@@ -1,6 +1,8 @@
 import { headers } from "next/headers";
 import { hostnameFromHeaders, localeFromHostname, publicPageUrl, sitePaths, type Locale, type PageKind } from "../lib/routing";
-import { rentalContact as person } from "../lib/contacts";
+import { stillmaHomeCopy } from "./stillma-home-copy";
+import { SuitesMark } from "./suites-mark";
+import { brandContact, rentalContact } from "../lib/contacts";
 import { Header } from "./site-header";
 import { ArrowIcon } from "./icons";
 import { editorialCopy } from "./editorial-copy";
@@ -12,22 +14,29 @@ export async function pageFrame(locale: Locale, page: PageKind) {
   const languages = { cs: languagePath("cs"), en: languagePath("en"), de: languagePath("de"), ja: languagePath("ja") };
   const c = editorialCopy[locale];
   const n = c.nav;
-  const header = <Header locale={locale} page={page} links={links} languages={languages} labels={n} enquire={c.enquire} />;
+  const h = stillmaHomeCopy[locale];
+  const home = page === "home";
+  const person = home ? brandContact : rentalContact;
+  const detail = page === "property" ? "" : links.property;
+  const nav: [string,string][] = home
+    ? [["#projects", h.projects], ["#about", h.about], ["#story", c.nav.story], ["#approach", h.why]]
+    : [[links.property, "Kyselova 5"], [detail + "#gallery", c.photos], [detail + "#location", c.location], [detail + "#rental-terms", "FAQ"]];
+  const header = <Header locale={locale} page={page} nav={nav} links={links} languages={languages} labels={n} enquire={c.enquire} />;
   const footer = (
     <footer className="foot">
       <div className="wrap">
         <div className="foot-row">
-          <a href={links.home} className="foot-brand">
-            <img src="/brand/stillma/stillma-logo-paper.svg" loading="lazy" width="206" height="36" alt="STILLMA" />
-            <span lang="en">Experience less. Live more.</span>
-          </a>
+          <div className="foot-brand">
+            {home ? <a href={links.home}><img src="/brand/stillma/stillma-logo-paper.svg" loading="lazy" width="206" height="36" alt="STILLMA" /></a> : <a href={links.collection}><SuitesMark /></a>}
+            {home ? <p lang="en">Experience less. Live more.</p> : <a className="parent" href={links.home} lang="en">By STILLMA <ArrowIcon /></a>}
+          </div>
           <nav aria-label={n.label}>
             <a href={links.collection}>Kanso Suites</a>
             <a href={links.property}>Kyselova 5</a>
-            <a href={links.home + "#contact"}>{n.contact}</a>
+            {home ? <a href={"https://www.kansoway.com" + h.wayPath}>Kanso Way <ArrowIcon /></a> : <a href={detail + "#availability"}>{c.enquire}</a>}
           </nav>
           <div className="foot-mail">
-            <p>{c.rentLabel}</p>
+            <p>{home ? h.collaboration : c.rentLabel}</p>
             <span>{person.name}</span>
             <a href={"mailto:" + person.email}>{person.email}<ArrowIcon /></a>
           </div>

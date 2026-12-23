@@ -4,14 +4,14 @@ import { stillmaHomeCopy } from "./stillma-home-copy";
 
 const localeTags: Record<Locale, string> = { cs: "cs_CZ", en: "en_GB", de: "de_DE", ja: "ja_JP" };
 
-export const stillmaHomeViewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f6f0" };
+export const stillmaHomeViewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#102f40" };
 
 export function stillmaHomeMetadata(locale: Locale): Metadata {
   const title = {
-    ja: "STILLMA｜プラハの家族が考える、心地よい暮らし",
-    cs: "STILLMA | Designové bydlení v Praze od jednoho měsíce",
-    en: "STILLMA | Boutique apartment in Prague for monthly rent",
-    de: "STILLMA | Designwohnung in Prag auf Zeit mieten",
+    ja: "STILLMA｜プラハの家族が育てる Kanso Suites と Kanso Way",
+    cs: "STILLMA | Rodinná skupina z Prahy – Kanso Suites a Kanso Way",
+    en: "STILLMA | A family group from Prague – Kanso Suites and Kanso Way",
+    de: "STILLMA | Prager Familiengruppe – Kanso Suites und Kanso Way",
   }[locale];
   const description = stillmaHomeCopy[locale].description;
   const canonical = publicPageUrl(locale, "home");

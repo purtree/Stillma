@@ -1,92 +1,98 @@
 import type { Locale } from "../lib/routing";
 import { rentalContact, brandContact } from "../lib/contacts";
 import { stillmaHomeCopy } from "./stillma-home-copy";
-import { HomeTour } from "./photo-tour";
 import { Photo } from "./photography";
-import { MoveIn } from "./move-in";
 import { pageFrame } from "./site-frame";
 import { ArrowIcon } from "./icons";
 
 export async function StillmaHome({ locale }: { locale: Locale }) {
   const h = stillmaHomeCopy[locale];
   const { c, links, header, footer } = await pageFrame(locale, "home");
-  const frames = [
-    {name: "dining-alt", alt: c.alt.dining},
-    {name: "workspace", alt: c.alt.workspace},
-    {name: "living-sofa-detail", alt: c.alt.sofa},
-    {name: "bedroom", alt: c.alt.bedroom}
-  ];
+  const way = "https://www.kansoway.com" + h.wayPath;
   return (
-    <>
+    <div className="holding">
       {header}
       <main id="main-content" tabIndex={-1}>
-        <section className="home-lead wrap" aria-labelledby="home-title">
-          <div className="home-heading">
-            <p className="kicker">{h.label}</p>
-            {locale === "ja" ? (
-              <h1 id="home-title">余白のある、<br/>豊かな暮らし。</h1>
-            ) : (
-              <h1 id="home-title" lang="en">Experience less.<br/><em>Live more.</em></h1>
-            )}
-          </div>
-          <HomeTour frames={frames} url={links.property} previous={h.previous} next={h.next} place={"Kyselova 5  ·  " + c.city + (locale === "ja" ? "8区" : " 8")} />
-          <div className="home-body">
+        <section className="panorama">
+          <img alt="" src="/brand/stillma/horizon.webp" width="1935" height="812" fetchPriority="high"
+            srcSet="/brand/stillma/horizon-small.webp 1000w, /brand/stillma/horizon.webp 1935w"
+            sizes="max(100vw, 175svh)" />
+          <div className="wrap">
+            <h1 lang="en">Experience less.<br/>Live more.</h1>
             <p>{h.intro}</p>
-            <a className="action" href={links.collection}>{h.explore}<ArrowIcon diagonal={false}/></a>
-          </div>
-          <a className="down" href="#approach"><ArrowIcon diagonal={false}/>{c.nav.approach}</a>
-        </section>
-
-        <section id="approach" className="approach space" aria-labelledby="approach-heading">
-          <div className="wrap approach-grid">
-            <div className="approach-copy">
-              <p className="kicker">{c.nav.approach}</p>
-              <h2 id="approach-heading">{h.philosophy}</h2>
-              <p className="quote">{h.approach}</p>
-              <p className="prose">{h.approachBody}</p>
+            <div className="group-actions">
+              <a href="#projects" className="explore">{h.projects}<ArrowIcon diagonal={false}/></a>
+              <a className="suite-door" href={links.collection}>Kanso Suites<ArrowIcon /></a>
             </div>
-            <figure className="detail-pair">
-              <Photo name="kitchen-portrait" alt={c.alt.detail} portrait sizes="(max-width:760px) 65vw, 36vw"/>
-              <Photo name="kitchen-detail" alt={c.alt.kitchen} sizes="(max-width:760px) 50vw, 30vw"/>
-            </figure>
           </div>
         </section>
 
-        <section className="home-suite" id="living" aria-labelledby="suite-title">
-          <a href={links.property} className="zoom" aria-label={c.collection.see}><Photo name="living-room" alt={c.alt.living} sizes="(max-width:760px) 100vw, 65vw" /></a>
-          <div className="home-suite-copy">
-            <p className="kicker">{h.living}</p>
-            <h2 id="suite-title">Kanso <em>Suites</em></h2>
-            <p>{h.apartment}</p>
-            <MoveIn locale={locale} />
-            <a className="line-link" href={links.property}>{c.collection.see}<ArrowIcon /></a>
+        <section className="wrap portfolio" id="projects">
+          <h2>{h.projects}</h2>
+          <div className="brands">
+            <a id="living" href={links.collection}>
+              <div className="zoom"><Photo name="living-sofa-detail" alt={c.alt.sofa}/></div>
+              <small>{h.suitesCategory}</small>
+              <h3>Kanso Suites <ArrowIcon /></h3>
+              <p>{h.suites}</p>
+              <span>{h.suitesLink}</span>
+            </a>
+            <a href={way} hrefLang={locale === "ja" ? "en" : locale}>
+              <div className="zoom"><img src="/brand/stillma/kanso-way.webp" alt="" width="1200" height="800" loading="lazy"/></div>
+              <small>{h.wayCategory}</small>
+              <h3>Kanso Way <ArrowIcon /></h3>
+              <p>{h.way}</p>
+              <span>{h.wayLink}</span>
+            </a>
           </div>
         </section>
-
-        <section className="wrap story space" id="story" aria-labelledby="story-title">
+        <section id="about">
+          <div className="wrap group-grid space">
+            <div>
+              <small>{h.about} &nbsp; / &nbsp; {h.family}</small>
+              <h2>{h.together}</h2>
+            </div>
+            <div>
+              <p>{h.aboutBody}</p>
+              <h3>{h.mission}</h3>
+              <p>{h.missionBody}</p>
+              <h3>{h.vision}</h3>
+              <p>{h.visionBody}</p>
+            </div>
+          </div>
+        </section>
+        <section id="story" className="wrap group-grid space">
           <div>
-            <p className="kicker">{c.nav.story}</p>
-            <h2 id="story-title">{h.story}</h2>
-            <img className="monogram" src="/brand/stillma/stillma-mark-blue.svg" loading="lazy" alt="" width="62" height="62" />
+            <small>{h.roots} &nbsp; / &nbsp; 2001</small>
+            <h2>{h.story}</h2>
           </div>
-          <div className="story-text">
+          <div>
             {h.paragraphs.map(p => <p key={p}>{p}</p>)}
-            <p className="signature">Petr Urbánek</p>
+            <p className="byline">{brandContact.name}</p>
           </div>
         </section>
-
-        <section id="contact" className="wrap contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">{h.contact}</h2>
-          {([[rentalContact,c.rentLabel],[brandContact,h.collaboration]] as const).map(([person, role]) => (
+        <section className="wrap principle" id="approach">
+          <Photo name="dining-alt" alt={c.alt.dining}/>
+          <div>
+            <img className="ma" alt="" src="/brand/stillma/stillma-mark-ink.svg" width="60" height="60" loading="lazy"/>
+            <small>{h.why}</small>
+            <h2>{h.simple}</h2>
+            <p>{h.meaning}</p>
+            <p>{h.example}</p>
+          </div>
+        </section>
+        <section className="wrap directory space" id="contact">
+          <h2>{h.contact}</h2>
+          {([[h.collaboration, brandContact], [c.rentLabel, rentalContact]] as const).map(([label, person]) =>
             <div key={person.email}>
-              <p className="micro">{role}</p>
+              <small>{label}</small>
               <h3>{person.name}</h3>
               <a className="line-link" href={"mailto:" + person.email}>{person.email}<ArrowIcon /></a>
             </div>
-          ))}
+          )}
         </section>
       </main>
       {footer}
-    </>
+    </div>
   );
 }

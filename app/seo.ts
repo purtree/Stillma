@@ -40,12 +40,14 @@ export function buildPageMetadata(locale: Locale, page: Page): Metadata {
   };
 
   return {
+    applicationName: "Kanso Suites",
+    icons: { icon: "/brand/kanso-suites.svg", apple: "/brand/kanso-suites.png" },
     title: { absolute: current.title },
     description: current.description,
     alternates: { canonical, languages },
     openGraph: {
       type: "website",
-      siteName: "STILLMA",
+      siteName: "Kanso Suites",
       title: current.title,
       description: current.description,
       url: canonical,

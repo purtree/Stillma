@@ -4,11 +4,12 @@ import { localeFromHeaders, publicPageUrl } from "../lib/routing";
 import "@fontsource-variable/newsreader";
 import "@fontsource-variable/newsreader/wght-italic.css";
 import "./globals.css";
+import "./brands.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.stillma.com"),
   title: { default: "STILLMA — Experience less. Live more.", template: "%s — STILLMA" },
-  description: "A family brand from Prague. Explore the furnished apartment for rent at Kanso Suites.",
+  description: "A family group from Prague, home to Kanso Suites and Kanso Way.",
   icons: {
     icon: [
       { url: "/brand/stillma/favicon-96.png", sizes: "96x96", type: "image/png" },
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "STILLMA",
     title: "STILLMA — Experience less. Live more.",
-    description: "Discover Kanso Suites, a furnished apartment for rent in Prague for a month or longer.",
+    description: "A family group from Prague, home to Kanso Suites and Kanso Way.",
     url: "https://www.stillma.com/",
     images: [{ url: "/brand/stillma/og-stillma.png", width: 1200, height: 630, alt: "STILLMA — Experience less. Live more." }],
   },
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       "@type": "Organization",
       "@id": "https://www.stillma.com/#stillma",
       name: "STILLMA",
+      brand: [{ "@type": "Brand", name: "Kanso Suites", url: publicPageUrl(language, "collection") }, { "@type": "Brand", name: "Kanso Way", url: "https://www.kansoway.com/" }],
       url: "https://www.stillma.com/",
       logo: "https://www.stillma.com/brand/stillma/stillma-ma.png",
     },

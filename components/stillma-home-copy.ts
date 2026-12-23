@@ -1,34 +1,30 @@
 import type { Locale } from "../lib/routing";
 
-type HomeText = {
-  description: string;
-  label: string;
-  intro: string;
-  explore: string;
-  philosophy: string;
-  approach: string;
-  approachBody: string;
-  living: string;
-  apartment: string;
-  story: string;
-  paragraphs: string[];
-  contact: string;
-  collaboration: string;
-  previous: string;
-  next: string;
-};
-
-export const stillmaHomeCopy: Record<Locale, HomeText> = {
+export const stillmaHomeCopy = {
   cs: {
-    description: "První byt Kanso Suites najdete v Praze 8 u metra Ládví. Poznejte rodinnou značku STILLMA a prohlédněte si interiér s pracovnou, balkonem a vlastní infrasaunou.",
-    label: "Rodinná značka z Prahy",
-    intro: "V pražských Kobylisích jsme zařídili první byt Kanso Suites. Pronajmout si ho můžete na měsíc i déle.",
-    explore: "Objevit Kanso Suites",
-    philosophy: "Co se vejde na prázdný stůl?",
-    approach: "Ráno dva hrnky kávy. Odpoledne rozečtená kniha. Večer večeře pro čtyři.",
-    approachBody: "Japonský znak ma v našem logu pro nás znamená volný prostor. U stolu jsme vybrali dřevo, tvar i světlo nad ním. Co bude na desce, necháváme na vás.",
-    living: "Bydlení v Praze",
-    apartment: "Za dveřmi pracovny můžete nechat rozdělanou práci. Na balkoně je místo pro dva a v koupelně vlastní infrasauna.",
+    description: "Skupina STILLMA z Prahy zastřešuje Kanso Suites a Kanso Way. Poznejte rodinu Urbánkových a náš přístup k bydlení a věcem pro každý den.",
+    intro: "Jsme rodinná skupina z Prahy. Pod značkou STILLMA tvoříme domovy a navrhujeme věci pro každý den.",
+    projects: "Naše projekty",
+    about: "O nás",
+    why: "Proč kanso",
+    family: "Rodina Urbánkových",
+    together: "Dvě generace u jednoho stolu.",
+    aboutBody: "Společně rozhodujeme o tom, čemu se jako rodina budeme věnovat. A někdy taky o tom, kam v bytě postavit lampu. Petr se věnuje značkám a spolupráci s partnery. S Vlastimilem si můžete projít byt a domluvit se na pronájmu.",
+    mission: "Naše poslání",
+    missionBody: "Usnadnit lidem zabydlení. Od prvního dne v novém bytě až po výběr věcí, které berou do ruky každý den.",
+    vision: "Naše vize",
+    visionBody: "Chceme, aby se lidé do našich bytů vraceli a věci, které navrhneme, si brali i do dalšího domova.",
+    roots: "Rodinné kořeny",
+    simple: "Jednoduchost a prostor.",
+    meaning: "Kanso (簡素) znamená v japonštině jednoduchost. Slovo ma (間) označuje prostor mezi věcmi nebo pauzu v čase. Jeho znak najdete v našem logu.",
+    example: "V bytě v Kyselově má práce vlastní pokoj. Když za sebou večer zavřete dveře pracovny, jídelní stůl je volný. Právě tak si představujeme prostor pro život.",
+    suitesCategory: "Zařízené byty",
+    suites: "První byt v Praze u metra Ládví. Samostatná pracovna, balkon a vlastní infrasauna. K pronájmu od jednoho měsíce.",
+    wayCategory: "Předměty pro domov",
+    way: "Vybíráme věci pro každodenní použití a navrhujeme vlastní. První kolekci věnujeme koupelnovému textilu.",
+    suitesLink: "Prohlédnout byt",
+    wayLink: "Objevit Kanso Way",
+    wayPath: "/",
     story: "Začalo to u táty.",
     paragraphs: [
       "V roce 2001 začal můj táta Vlastimil Urbánek vykupovat a prodávat prázdné tiskové kazety, aby se daly znovu použít. Tím položil základy našeho rodinného podnikání.",
@@ -40,15 +36,29 @@ export const stillmaHomeCopy: Record<Locale, HomeText> = {
     next: "Další fotografie",
   },
   en: {
-    description: "Meet STILLMA, a family brand from Prague. Explore Kanso Suites, a furnished apartment near Ládví with a study, a balcony and a private infrared sauna.",
-    label: "A family brand from Prague",
-    intro: "Our first Kanso Suites apartment is in Kobylisy, Prague. You can rent it fully furnished for a month or longer.",
-    explore: "Discover Kanso Suites",
-    philosophy: "What fits on an empty table?",
-    approach: "Two cups of coffee in the morning. An open book in the afternoon. Dinner for four in the evening.",
-    approachBody: "The Japanese character in our logo, ma, stands for the space we leave open. We chose the wood, the shape of the table and the light above it. What goes on the table is up to you.",
-    living: "Living in Prague",
-    apartment: "Close the study door at the end of the working day. There’s room for two on the balcony and a private infrared sauna in the bathroom.",
+    description: "STILLMA is the Prague family group behind Kanso Suites and Kanso Way. Meet the Urbánek family and explore our approach to homes and everyday objects.",
+    intro: "STILLMA is a Prague-based family group. We create homes and design objects for everyday life.",
+    projects: "Our projects",
+    about: "About us",
+    why: "Why kanso",
+    family: "The Urbánek family",
+    together: "Two generations at the same table.",
+    aboutBody: "As a family, we talk through everything from big decisions to where a lamp should go. Petr looks after our brands and partnerships. Vlastimil can show you around the apartment and discuss the rental terms.",
+    mission: "Our mission",
+    missionBody: "To make it easier to feel at home, from your first day in a new apartment to choosing the objects you reach for every morning.",
+    vision: "Our vision",
+    visionBody: "We want to make homes people return to and objects they take with them the next time they move.",
+    roots: "Family roots",
+    simple: "Simplicity and space.",
+    meaning: "Kanso (簡素) is the Japanese word for simplicity. Ma (間) is the space between things or a pause in time. It’s the character in our logo.",
+    example: "At Kyselova, work has a room of its own. Close the door in the evening and the dining table is already clear. That’s our idea of making room for life.",
+    suitesCategory: "Furnished homes",
+    suites: "Our first apartment in Prague, near Ládví metro. A separate study, balcony and private infrared sauna. Rent for one month or more.",
+    wayCategory: "Objects for the home",
+    way: "We select and design objects for everyday use. Our first collection focuses on bath textiles.",
+    suitesLink: "Explore the apartment",
+    wayLink: "Discover Kanso Way",
+    wayPath: "/en/index.html",
     story: "It started with my dad.",
     paragraphs: [
       "In 2001 my dad, Vlastimil Urbánek, began buying and selling empty printer cartridges so they could be used again. That was the start of our family business.",
@@ -60,15 +70,29 @@ export const stillmaHomeCopy: Record<Locale, HomeText> = {
     next: "Next photograph",
   },
   de: {
-    description: "STILLMA ist eine Prager Familienmarke. Entdecken Sie Kanso Suites und unsere möblierte Wohnung mit Arbeitszimmer, Balkon und Infrarotsauna nahe der Metro Ládví.",
-    label: "Eine Familienmarke aus Prag",
-    intro: "Unsere erste Wohnung von Kanso Suites liegt in Prag-Kobylisy. Sie können sie möbliert für einen Monat oder länger mieten.",
-    explore: "Kanso Suites entdecken",
-    philosophy: "Was passt auf einen leeren Tisch?",
-    approach: "Morgens zwei Tassen Kaffee. Nachmittags ein aufgeschlagenes Buch. Abends ein Essen zu viert.",
-    approachBody: "Das japanische Zeichen Ma in unserem Logo steht für den Freiraum, den wir lassen. Wir haben das Holz, die Form des Tisches und die Leuchte darüber ausgesucht. Was auf dem Tisch liegt, entscheiden Sie.",
-    living: "Wohnen in Prag",
-    apartment: "Nach Feierabend machen Sie die Tür zum Arbeitszimmer zu. Auf dem Balkon ist Platz für zwei, und im Bad gibt es eine eigene Infrarotsauna.",
+    description: "STILLMA ist die Prager Familiengruppe hinter Kanso Suites und Kanso Way. Lernen Sie die Familie Urbánek und ihre Ideen für den Alltag kennen.",
+    intro: "STILLMA ist eine Prager Familiengruppe. Wir gestalten Wohnräume und entwerfen Dinge für den Alltag.",
+    projects: "Unsere Projekte",
+    about: "Über uns",
+    why: "Warum Kanso",
+    family: "Familie Urbánek",
+    together: "Zwei Generationen an einem Tisch.",
+    aboutBody: "Wir besprechen in der Familie die großen Entscheidungen ebenso wie die Frage, wo eine Lampe stehen soll. Petr betreut unsere Marken und Partnerschaften. Vlastimil zeigt Ihnen die Wohnung und bespricht mit Ihnen die Vermietung.",
+    mission: "Unsere Aufgabe",
+    missionBody: "Das Ankommen leichter machen. Vom ersten Tag in der neuen Wohnung bis zur Wahl der Dinge, die man jeden Morgen in die Hand nimmt.",
+    vision: "Unsere Vision",
+    visionBody: "Wir wünschen uns Wohnungen, in die Menschen gerne zurückkehren, und Dinge, die sie beim nächsten Umzug mitnehmen.",
+    roots: "Unsere Wurzeln",
+    simple: "Einfachheit und Raum.",
+    meaning: "Kanso (簡素) bedeutet auf Japanisch Einfachheit. Ma (間) steht für den Raum zwischen Dingen oder für eine Pause. Dieses Zeichen finden Sie in unserem Logo.",
+    example: "In der Kyselova hat die Arbeit ein eigenes Zimmer. Schließen Sie abends die Tür, ist der Esstisch schon frei. So verstehen wir Freiraum im Alltag.",
+    suitesCategory: "Möbliertes Wohnen",
+    suites: "Unsere erste Wohnung in Prag nahe der Metro Ládví. Mit Arbeitszimmer, Balkon und eigener Infrarotsauna. Mietdauer ab einem Monat.",
+    wayCategory: "Dinge für zu Hause",
+    way: "Wir wählen Alltagsgegenstände aus und entwerfen eigene Produkte. Unsere erste Kollektion widmet sich Badtextilien.",
+    suitesLink: "Wohnung ansehen",
+    wayLink: "Kanso Way entdecken",
+    wayPath: "/de/index.html",
     story: "Mit meinem Vater fing es an.",
     paragraphs: [
       "Im Jahr 2001 begann mein Vater Vlastimil Urbánek, leere Druckerpatronen zur Wiederverwendung an- und zu verkaufen. Damit legte er den Grundstein für unser Familienunternehmen.",
@@ -80,15 +104,29 @@ export const stillmaHomeCopy: Record<Locale, HomeText> = {
     next: "Nächstes Foto",
   },
   ja: {
-    description: "プラハで家族が営むブランド、STILLMA。地下鉄Ládví駅近くの家具付き賃貸住宅 Kanso Suites は、書斎とバルコニー、専用の赤外線サウナを備えています。ご入居は1か月から。",
-    label: "プラハで家族が営むブランド",
-    intro: "プラハのKobylisy地区に、Kanso Suites の最初の一戸をしつらえました。家具付きで、ひと月からお住まいいただけます。",
-    explore: "Kanso Suites を見る",
-    philosophy: "何もないテーブルに、何を置きますか？",
-    approach: "朝は、コーヒーを二杯。午後は、読みかけの本を一冊。夜は、四人分の夕食を。",
-    approachBody: "ロゴにあしらった「間（ま）」は、暮らしに残しておきたい余白です。テーブルの木材と形、その上を照らす明かりは、私たちが選びました。そこに何を置くかは、住む人にお任せします。",
-    living: "プラハで暮らす",
-    apartment: "仕事の続きは、書斎の扉の向こうに。バルコニーには二人分の椅子を、浴室には専用の赤外線サウナを用意しました。",
+    description: "プラハの家族が営むSTILLMA。Kanso SuitesとKanso Wayを通して、住まいと日々の道具についての考え方をお伝えします。",
+    intro: "プラハを拠点に家族で営むSTILLMA。住まいと日用品のデザインに取り組み、自分たちのブランドを育てています。",
+    projects: "プロジェクト",
+    about: "私たちについて",
+    why: "簡素とは",
+    family: "ウルバーネク家",
+    together: "親子二代、同じ食卓を囲んで。",
+    aboutBody: "事業の方針から、部屋の照明をどこに置くかまで、家族で話し合います。ブランドづくりと協業の窓口はPetr、内見や賃貸のご相談はVlastimilが担当します。",
+    mission: "私たちの役割",
+    missionBody: "新しい住まいで過ごす初日も、毎朝手に取る道具を選ぶときも。自分の暮らしに馴染むものを見つけるお手伝いをします。",
+    vision: "目指すもの",
+    visionBody: "また帰りたくなる住まいと、次の家にも連れていきたくなる道具をつくること。",
+    roots: "家族の歩み",
+    simple: "簡素と、間。",
+    meaning: "余分なものをそぎ落とす「簡素」と、ものとものの間や時間のひと区切りを表す「間」。ロゴには、この「間」の一文字を選びました。",
+    example: "Kyselovaの住まいには独立した書斎があります。夕方、その扉を閉めれば、食卓にはもう何も広がっていません。私たちが大切にしたいのは、そんな余白です。",
+    suitesCategory: "家具付き賃貸住宅",
+    suites: "プラハの地下鉄Ládví駅近くにある最初の一戸。書斎、バルコニー、専用の赤外線サウナを備え、1か月からお住まいいただけます。",
+    wayCategory: "暮らしの道具",
+    way: "毎日使うものを選び、自分たちでもデザインしています。最初のコレクションはバスリネンです。",
+    suitesLink: "住まいを見る",
+    wayLink: "Kanso Wayを見る（英語）",
+    wayPath: "/en/index.html",
     story: "始まりは、父でした。",
     paragraphs: [
       "2001年、父の Vlastimil Urbánek は、使い終えたプリンターのカートリッジを買い取り、もう一度使えるようにと販売を始めました。それが私たち家族の仕事の始まりです。",
@@ -98,5 +136,5 @@ export const stillmaHomeCopy: Record<Locale, HomeText> = {
     collaboration: "STILLMA・協業のご相談",
     previous: "前の写真",
     next: "次の写真",
-  }
-};
+  },
+} as const satisfies Record<Locale, object>;

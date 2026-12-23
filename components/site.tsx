@@ -8,7 +8,10 @@ import { ArrowIcon } from "./icons";
 import { pageFrame, Rent } from "./site-frame";
 import { Photo } from "./photography";
 import { PropertyNav } from "./property-nav";
-import { OpenPhoto } from "./photo-tour";
+import { stillmaHomeCopy } from "./stillma-home-copy";
+import { BookingBar, PlatformLink, suitesCopy } from "./suites-booking";
+import { earliestMoveIn, pragueTodayISO } from "../lib/rental-dates";
+import { HomeTour, OpenPhoto } from "./photo-tour";
 
 export type { Locale } from "../lib/routing";
 
@@ -51,26 +54,28 @@ function Breadcrumbs({ locale, detail = false }: { locale: Locale; detail?: bool
 export async function KansoPage({ locale }: { locale: Locale }) {
   const { c, links, header, footer } = await pageFrame(locale, "collection");
   const s = c.collection;
+  const h = stillmaHomeCopy[locale];
+  const t = suitesCopy[locale];
+  const frames = [
+    { name:"living-room", alt:c.alt.living }, { name:"bedroom", alt:c.alt.bedroom },
+    { name:"kitchen-dining", alt:c.alt.kitchen }, { name:"workspace", alt:c.alt.workspace },
+    { name:"bathroom-suite-refreshed", alt:c.alt.sauna }, { name:"balcony", alt:c.alt.balcony }
+  ];
   return (
     <>
       {header}
       <main id="main-content" tabIndex={-1}>
         <Breadcrumbs locale={locale} />
-        <section className="collection-lead" aria-labelledby="collection-title">
-          <Photo name="living-sofa-detail" alt={c.alt.sofa} priority sizes="(max-width: 760px) max(100vw, 880px), 100vw" />
-          <div className="wrap">
-            <p className="kicker" lang="en">By STILLMA</p>
-            <h1 id="collection-title">Kanso <em>Suites</em></h1>
-            <p className="statement">{s.title}</p>
-            <a className="action reverse" href={links.property}>{s.see}<ArrowIcon diagonal={false}/></a>
+        <section className="showcase" aria-labelledby="collection-title">
+          <div className="suite-intro">
+            <p className="kicker">{t.label}</p>
+            <h1 id="collection-title"><span className="sr-only">Kanso Suites · </span>{t.title} <br/><em>{t.city}</em></h1>
+            <p className="statement">{t.body}</p>
+            <a className="line-link" href={links.property}>{s.see}<ArrowIcon diagonal={false}/></a>
           </div>
+          <HomeTour frames={frames} previous={h.previous} next={h.next} url={links.property + "#gallery"} place={"Kyselova 5 · " + c.city + (locale==="ja" ? "8区" : " 8")} />
+          <BookingBar locale={locale} property={links.property} earliest={earliestMoveIn(pragueTodayISO())} />
         </section>
-        <a className="index-bar wrap" href={links.property}>
-          <span>Kyselova 5 <i>·</i> {c.city}{locale === "ja" ? "8区" : " 8"}</span>
-          <Facts locale={locale} />
-          <Rent locale={locale} />
-          <ArrowIcon diagonal={false} />
-        </a>
         <section className="wrap apartment space" id="apartments" aria-labelledby="listing-title">
           <a className="zoom" href={links.property} aria-label={s.see}>
             <Photo name="bedroom" alt={c.alt.bedroom} />
@@ -82,7 +87,9 @@ export async function KansoPage({ locale }: { locale: Locale }) {
             <Facts locale={locale} />
             <Rent locale={locale} />
             <MoveIn locale={locale} />
-            <a className="action" href={links.property}>{c.view}<ArrowIcon diagonal={false} /></a>
+            <div className="contact-actions"><a className="action" href={links.property}>{c.view}<ArrowIcon diagonal={false} /></a>
+            <PlatformLink locale={locale}/></div>
+            <p className="platform-note">{t.note}</p>
           </div>
         </section>
         <section className="kanso-note space" id="approach" aria-labelledby="principle-title">
@@ -130,6 +137,8 @@ function ApartmentSchema({ locale }: { locale: Locale }) {
       "@type": "LocationFeatureSpecification", name, value: true,
     })),
     floorSize: { "@type":"QuantitativeValue", value: kyselovaAreaM2, unitCode:"MTK" },
+    floorLevel: "5",
+    occupancy: { "@type":"QuantitativeValue", maxValue:2 },
     numberOfRooms: 3,
     numberOfBedrooms: 1,
     leaseLength: { "@type":"QuantitativeValue", minValue:1, unitCode:"MON" }
@@ -189,7 +198,7 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
               <h2 id="rooms-title">{c.rooms}</h2>
             </div>
             <div className="feature-list">
-              {p.features.map(([title, body]) => <article key={title}><h3>{title}</h3><p className="prose">{body}</p></article>)}
+              {[...p.features, ...suitesCopy[locale].features].map(([title, body]) => <article key={title}><h3>{title}</h3><p className="prose">{body}</p></article>)}
             </div>
           </section>
           <section className="location" id="location" aria-labelledby="location-title">
@@ -233,6 +242,10 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
               <p className="prose">{c.contact}</p>
               <DirectContact />
               <p className="prose">{p.dates}</p>
+              <aside className="platform">
+                <PlatformLink locale={locale} />
+                <p className="platform-note">{suitesCopy[locale].note}</p>
+              </aside>
             </div>
             <AvailabilityCalendar locale={locale} />
           </div>

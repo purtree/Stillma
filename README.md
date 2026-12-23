@@ -4,11 +4,11 @@ Editorial website for the STILLMA group and its Kanso Suites residential rental 
 
 ## Identity and layout
 
-- `components/stillma-home.tsx` introduces the family story, the Prague apartment and separate contact details for rental enquiries and collaboration.
-- `components/site.tsx` renders Kanso Suites and the Kyselova apartment. All routes share the header, language switcher, footer and typography in `components/site-header.tsx`, `components/site-frame.tsx` and `app/globals.css`.
+- `components/stillma-home.tsx` introduces the family group, Kanso Suites and Kanso Way, the story behind the two Japanese concepts and contacts for rentals and partnerships. The generated mountain landscape is exclusive to the group page. The Kanso Way project illustration is from the Kanso Way site.
+- `components/site.tsx` renders Kanso Suites and the Kyselova apartment. The header, footer, logos and navigation adapt to the brand in `components/site-header.tsx` and `components/site-frame.tsx`. See `app/brands.css` for the brand systems and `app/globals.css` for shared and apartment styles.
 - `components/stillma-home-copy.ts` and `components/editorial-copy.ts` contain localized text. `lib/contacts.ts` holds the email addresses. Vlastimil is the contact for rental enquiries and viewings. Petr is the contact for STILLMA and partnerships.
 - Body text uses the original Work Sans files in `public/brand/stillma/`. Newsreader is bundled locally via Fontsource. The site makes no external font requests.
-- Preserve the original section anchors, in particular `main-content`, `approach`, `living`, `story`, `contact`, `apartments`, `gallery`, `rooms`, `location`, `pricing`, `rental-terms` and `availability`.
+- Preserve the original section anchors, in particular `main-content`, `projects`, `about`, `approach`, `living`, `story`, `contact`, `apartments`, `gallery`, `rooms`, `location`, `pricing`, `rental-terms` and `availability`.
 
 Only current public offers appear on the website. Do not publish internal strategy documents or unannounced projects. The year 2001 refers to the family business background, not the founding of STILLMA.
 
@@ -63,6 +63,7 @@ Keep full-resolution originals archived outside the public repository. Publish c
 - `components/editorial-copy.ts` holds the existing Kanso Suites content in Czech, English, German and Japanese. Keep commercial facts consistent across languages. Parent homepage copy lives separately in `components/stillma-home-copy.ts`.
 - `lib/routing.ts` defines public language domains and preview routes. Public links omit language prefixes; preview links retain them.
 - Update `firstMoveIn` in `lib/rental-dates.ts` to change the move-in date across the site. Once that day has passed, the notice disappears and the calendar starts on the current Prague date. The date is not a live vacancy feed.
+- The collection date bar passes move-in, rental length and occupancy to the detail page via the URL fragment. Flatio is a separate booking option with its own pricing and availability. No personal details are passed to Flatio.
 - The Japanese enquiry interface prepares a draft in English, with the original user message preserved.
 - The enquiry form validates a minimum calendar month, including month-end dates, using the current date in Prague.
 - Preparing an enquiry opens the visitor's email application. The visitor sends the message themselves; no form backend or live availability integration is configured.

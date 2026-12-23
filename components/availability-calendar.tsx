@@ -33,16 +33,28 @@ function endAfter(value: string, months: number) {
   return date.getUTCFullYear() > 9999 ? "" : isoDate(date);
 }
 
+// Only carry the three public fields from the rental search into the enquiry.
+function readSearch(search: string, today: string) {
+  const values = new URLSearchParams(search);
+  const single = (key: string) => values.getAll(key).length === 1 ? values.get(key) || "" : "";
+  const requested = single("moveIn");
+  const guests = single("guests");
+  const months = single("months");
+  const start = requested >= earliestMoveIn(today) && endAfter(requested, 1) ? requested : "";
+  const duration = durations.find(n => String(n) === months && (!start || endAfter(start, n))) ?? null;
+  return { start, duration, residents: guests === "2" ? "2" : "1" };
+}
+
 const text = {
   cs: {
-    choose: "Termín nájmu", intro: "Zadejte obě data nebo si vyberte délku nájmu. Minimum je jeden měsíc.",
+    choose: "Termín nájmu", intro: "Zvolte začátek a délku nájmu nebo zadejte obě data. Minimum je jeden měsíc.",
     lengths: ["1 měsíc", "3 měsíce", "6 měsíců", "1 rok"], length: "Délka nájmu",
     in: "Začátek nájmu", out: "Konec nájmu", residents: "Počet osob", optional: "nepovinné",
     message: "Vzkaz", messageHint: "Třeba kdy by se vám hodila prohlídka.",
     earliest: (date: string) => `Nájem může skončit nejdříve ${date}.`, emptyDate: "doplnit datum",
     startMissing: "Vyberte začátek nájmu.", endMissing: "Zvolte datum nebo délku nájmu.",
     dateInvalid: "Zadejte platné datum.", past: (date: string) => `Nájem může začít nejdříve ${date}.`,
-    residentsInvalid: "Zadejte kladné celé číslo nebo nechte pole prázdné.",
+    residentsInvalid: "Vyberte jednu nebo dvě osoby.",
     fix: "Zkontrolujte prosím označená pole.", button: "Připravit e-mail", copy: "Kopírovat text",
     mailNote: "Zprávu si zkontrolujete a odešlete ve své e-mailové aplikaci.",
     emailAction: "Pokud se aplikace neotevřela, zkopírujte si text do e-mailu. Formulář sám nic neodesílá.",
@@ -58,14 +70,14 @@ const text = {
     days: ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"],
   },
   en: {
-    choose: "Rental dates", intro: "Enter both dates or choose a rental term. The minimum is one month.",
+    choose: "Rental dates", intro: "Choose a move-in date and length of stay, or enter both dates. One month minimum.",
     lengths: ["1 month", "3 months", "6 months", "1 year"], length: "Rental term",
     in: "Move-in date", out: "Move-out date", residents: "Number of people", optional: "optional",
     message: "Message", messageHint: "For example, when would you like to view the flat?",
     earliest: (date: string) => `The earliest move-out date is ${date}.`, emptyDate: "add date",
     startMissing: "Choose a move-in date.", endMissing: "Choose a date or a rental term.",
     dateInvalid: "Enter a valid date.", past: (date: string) => `Choose a move-in date on or after ${date}.`,
-    residentsInvalid: "Enter a whole number of 1 or more, or leave this field blank.",
+    residentsInvalid: "Select one or two people.",
     fix: "Please check the highlighted fields.", button: "Prepare email", copy: "Copy message",
     mailNote: "You’ll review and send the message in your email app.",
     emailAction: "If your email app didn’t open, copy the message into an email. Nothing has been sent automatically.",
@@ -81,14 +93,14 @@ const text = {
     days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   },
   de: {
-    choose: "Mietzeitraum", intro: "Geben Sie beide Daten ein oder wählen Sie die Mietdauer. Die Mindestdauer beträgt einen Monat.",
+    choose: "Mietzeitraum", intro: "Wählen Sie Einzugsdatum und Mietdauer oder geben Sie beide Daten ein. Mindestmietdauer ist ein Monat.",
     lengths: ["1 Monat", "3 Monate", "6 Monate", "1 Jahr"], length: "Mietdauer",
     in: "Einzugsdatum", out: "Auszugsdatum", residents: "Personenzahl", optional: "optional",
     message: "Nachricht", messageHint: "Wann hätten Sie Zeit für eine Besichtigung?",
     earliest: (date: string) => `Das früheste Auszugsdatum ist der ${date}.`, emptyDate: "Datum ergänzen",
     startMissing: "Wählen Sie ein Einzugsdatum.", endMissing: "Wählen Sie ein Datum oder die Mietdauer.",
     dateInvalid: "Geben Sie ein gültiges Datum ein.", past: (date: string) => `Das früheste Einzugsdatum ist der ${date}.`,
-    residentsInvalid: "Geben Sie eine ganze Zahl ab 1 ein oder lassen Sie das Feld leer.",
+    residentsInvalid: "Wählen Sie eine oder zwei Personen aus.",
     fix: "Bitte überprüfen Sie die markierten Felder.", button: "E-Mail vorbereiten", copy: "Text kopieren",
     mailNote: "Sie prüfen und versenden die Nachricht in Ihrem E-Mail-Programm.",
     emailAction: "Falls sich Ihr E-Mail-Programm nicht öffnet, kopieren Sie den Text in eine E-Mail. Es wurde nichts automatisch versendet.",
@@ -104,14 +116,14 @@ const text = {
     days: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
   },
   ja: {
-    choose: "ご希望の入居期間", intro: "入居希望日を入力し、退去予定日または入居期間をお選びください。最短で1か月からご契約いただけます。",
+    choose: "ご希望の入居期間", intro: "入居希望日と入居期間または退去予定日をお選びください。ご入居は1か月からです。",
     lengths: ["1か月", "3か月", "6か月", "1年"], length: "入居期間",
     in: "入居希望日", out: "退去予定日", residents: "入居人数", optional: "任意",
     message: "ご質問・ご要望", messageHint: "内見のご希望日時などを英語でご記入ください。",
     earliest: (date: string) => `退去予定日は${date}以降となります。`, emptyDate: "日付を入力",
     startMissing: "入居希望日をお選びください。", endMissing: "退去予定日または入居期間をお選びください。",
     dateInvalid: "正しい日付を入力してください。", past: (date: string) => `入居希望日は${date}以降の日付をお選びください。`,
-    residentsInvalid: "入居人数は1以上の整数で入力するか、空欄のままにしてください。",
+    residentsInvalid: "1名または2名をお選びください。",
     fix: "入力内容をご確認ください。", button: "英文メールを作成", copy: "本文をコピー",
     mailNote: "英語でお問い合わせの下書きを作成します。ご記入のメッセージはそのまま添えられます。メールアプリで内容をご確認のうえ、送信してください。",
     emailAction: "メールアプリが開かない場合は、本文をコピーしてメールに貼り付けてください。自動送信はされません。",
@@ -136,7 +148,7 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
   const [start, setStart] = useState("");
   const [customEnd, setCustomEnd] = useState("");
   const [duration, setDuration] = useState<number | null>(null);
-  const [residents, setResidents] = useState("");
+  const [residents, setResidents] = useState("1");
   const [message, setMessage] = useState("");
   const [attempted, setAttempted] = useState(false);
   const [status, setStatus] = useState("");
@@ -158,10 +170,39 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
     function onVisibilityChange() {
       if (document.visibilityState === "visible") refreshToday();
     }
-    refreshToday();
+    // The collection uses a fragment so the search stays out of server logs.
+    const prefix = "#availability?";
+    let frame = 0;
+    function applySearch() {
+      const { hash, search } = window.location;
+      const fromFragment = hash.startsWith(prefix);
+      const currentDay = pragueTodayISO();
+      const fields = readSearch(fromFragment ? hash.slice(prefix.length) : search, currentDay);
+      setToday(currentDay);
+      setMonth((fields.start || earliestMoveIn(currentDay)).slice(0, 7));
+      setStart(fields.start);
+      setDuration(fields.duration);
+      setResidents(fields.residents);
+      setCustomEnd("");
+      setStatus("");
+      setAttempted(false);
+      if (fromFragment) {
+        window.cancelAnimationFrame(frame);
+        frame = window.requestAnimationFrame(() => {
+          document.getElementById("availability")?.scrollIntoView({ block: "start", behavior: "instant" });
+        });
+      }
+    }
+    function onHashChange() {
+      if (window.location.hash.startsWith(prefix)) applySearch();
+    }
+    applySearch();
+    window.addEventListener("hashchange", onHashChange);
     window.addEventListener("focus", refreshToday);
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("focus", refreshToday);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
@@ -193,7 +234,7 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
     return {
       start: !start ? copy.startMissing : !parseDate(start) || !minEnd ? copy.dateInvalid : start < earliest ? copy.past(formatDate(earliest)) : "",
       end: !end ? copy.endMissing : !parseDate(end) ? copy.dateInvalid : minEnd && end < minEnd ? copy.earliest(formatDate(minEnd)) : "",
-      residents: residents && (!/^[1-9]\d*$/.test(residents) || !Number.isSafeInteger(Number(residents))) ? copy.residentsInvalid : "",
+      residents: residents === "1" || residents === "2" ? "" : copy.residentsInvalid,
     };
   }
 
@@ -206,7 +247,7 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
     mail.greeting, "", mail.request, "",
     `${mail.in}: ${mailDate(start)}`,
     `${mail.out}: ${mailDate(end)}`,
-    ...(residents ? [`${mail.residents}: ${residents}`] : []),
+    `${mail.residents}: ${residents}`,
     "", mail.confirm,
     ...(message.trim() ? ["", message.trim()] : []),
     "", mail.thanks,
@@ -217,6 +258,7 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
     setStart(value);
     setStatus("");
     if (parseDate(value) && value >= minStart) {
+      if (duration && !endAfter(value, duration)) setDuration(null);
       const earliest = endAfter(value, 1);
       setMonth((!duration && earliest && end < earliest ? earliest : value).slice(0, 7));
     }
@@ -225,7 +267,9 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
   function chooseDuration(months: number) {
     setStatus("");
     setCustomEnd("");
-    setDuration(duration === months ? null : months);
+    const next = duration === months ? null : months;
+    setDuration(next);
+    if (!errors.start) setMonth((next ? start : minEnd).slice(0, 7));
     if (duration !== months && errors.start) startRef.current?.focus();
   }
 
@@ -326,14 +370,14 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
         <div className={s.dates}>
           <div className={s.field}>
             <label htmlFor={`${id}-start`}>{copy.in}</label>
-            <input ref={startRef} id={`${id}-start`} name="move-in" type="date" required min={minStart} value={start}
+            <input ref={startRef} id={`${id}-start`} name="move-in" type="date" required min={minStart} max="9999-11-30" value={start}
               onChange={(event) => updateStart(event.target.value)}
               aria-invalid={Boolean(startError)} aria-describedby={startError ? `${id}-start-error` : `${id}-intro`} />
             {startError && <p className={s.error} id={`${id}-start-error`}>{startError}</p>}
           </div>
           <div className={s.field}>
             <label htmlFor={`${id}-end`}>{copy.out}</label>
-            <input ref={endRef} id={`${id}-end`} name="move-out" type="date" required min={errors.start ? endAfter(minStart, 1) : minEnd} value={end}
+            <input ref={endRef} id={`${id}-end`} name="move-out" type="date" required max="9999-12-31" min={errors.start ? endAfter(minStart, 1) : minEnd} value={end}
               onChange={(event) => { setCustomEnd(event.target.value); setDuration(null); setStatus(""); }}
               aria-invalid={Boolean(endError)} aria-describedby={endError ? `${id}-end-error` : `${id}-minimum`} />
             {endError && <p className={s.error} id={`${id}-end-error`}>{endError}</p>}
@@ -347,7 +391,7 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
           ))}
         </div>
         <p id={`${id}-minimum`} className={s.hint} aria-live="polite">
-          {selectedDates ? `${copy.selected} · ${selectedDates}` : !errors.start && !endError ? copy.earliest(formatDate(minEnd)) : duration ? copy.chooseStart : null}
+          {selectedDates ? `${copy.selected} · ${selectedDates}` : !errors.start && !endError ? copy.earliest(formatDate(minEnd)) : duration && !startError ? copy.chooseStart : null}
         </p>
         <div className={s.selector}>
           <details className={s.details}>
@@ -367,7 +411,8 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
                 const isStart = value === start;
                 const isEnd = value === end;
                 const inRange = start && end && value > start && value < end;
-                const disabled = value < minStart || Boolean(!errors.start && errors.end && value > start && value < minEnd);
+                const choosingStart = !minEnd || start < minStart || !errors.end || value <= start;
+                const disabled = value < minStart || (choosingStart ? !endAfter(value, duration || 1) : value < minEnd);
                 return (
                   <button type="button" key={value} data-date={value} disabled={disabled} onClick={() => chooseCalendarDate(value)}
                     className={inRange ? s.range : undefined} aria-pressed={isStart || isEnd}
@@ -380,13 +425,19 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
           {(start || end || duration) && <button className={s.clear} type="button" onClick={clearDates}>{copy.clear}</button>}
         </div>
         <div className={s.other}>
-          <div className={s.field}>
-            <label htmlFor={`${id}-residents`}>{copy.residents} <span>({copy.optional})</span></label>
-            <input ref={residentsRef} id={`${id}-residents`} name="residents" type="text" inputMode="numeric"
-              value={residents} onChange={(event) => { setResidents(event.target.value.replace(/[０-９]/g, digit => digit.normalize("NFKC"))); setStatus(""); }}
-              aria-invalid={Boolean(residentsError)} aria-describedby={residentsError ? `${id}-residents-error` : undefined} />
-            {residentsError && <p className={s.error} id={`${id}-residents-error`}>{residentsError}</p>}
-          </div>
+          <fieldset className={s.people}>
+            <legend>{copy.residents}</legend>
+            <div className={s.count}>
+              {["1", "2"].map(n => (
+                <label key={n}>
+                  <input type="radio" name="residents" value={n} ref={n === "1" ? residentsRef : undefined}
+                    checked={residents === n} onChange={() => { setResidents(n); setStatus(""); }} />
+                  <span>{n}</span>
+                </label>
+              ))}
+            </div>
+            {residentsError && <p className={s.error} role="alert">{residentsError}</p>}
+          </fieldset>
           <div className={s.field}>
             <label htmlFor={`${id}-message`}>{copy.message} <span>({copy.optional})</span></label>
             <textarea id={`${id}-message`} name="message" rows={2} maxLength={1000} value={message} placeholder={copy.messageHint}
