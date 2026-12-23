@@ -45,7 +45,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       "@type": "Organization",
       "@id": "https://www.stillma.com/#stillma",
       name: "STILLMA",
-      brand: [{ "@type": "Brand", name: "Kanso Suites", url: publicPageUrl(language, "collection") }, { "@type": "Brand", name: "Kanso Way", url: "https://www.kansoway.com/" }],
+      brand: [
+        { "@type": "Brand", name: "Kanso Suites", url: publicPageUrl(language, "collection"), logo: "https://www.stillma.com/brand/kanso-suites-avatar.png" },
+        { "@type": "Brand", name: "Kanso Way", url: "https://www.kansoway.com/" },
+      ],
       url: "https://www.stillma.com/",
       logo: "https://www.stillma.com/brand/stillma/stillma-ma.png",
     },

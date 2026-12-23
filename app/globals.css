@@ -70,7 +70,7 @@ a .st-icon { transition:transform .28s }
 .foot-row,.foot-bottom { display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:30px }
 .foot-row { align-items:start; padding-bottom:clamp(45px,5vw,85px); font-size:15px }
 .foot-brand { display:block; width:fit-content }
-.foot-brand img { width:clamp(185px,17vw,268px); height:auto; margin:0 0 16px -3px }
+.holding .foot-brand img { width:clamp(185px,17vw,268px); height:auto; margin:0 0 16px -3px }
 .foot-row nav { display:flex; flex-direction:column; gap:10px; align-items:start }
 .foot-mail { display:grid; gap:5px; align-content:start }
 .foot-mail p { font-size:13px; color:#d5dbd2; margin-bottom:6px }

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -4 54 54" width="180" height="180" fill="none" stroke="#fff9ee" stroke-width="1.45" aria-hidden="true">
-        <rect x="-6" y="-4" width="54" height="54" stroke="none" fill="#273e31"/><path d="M3 42V20a18 18 0 0 1 36 0v22zM8 42V20a13 13 0 0 1 26 0v22M3 33h36M8 37.5h26" />
-        <path d="M12 33a9 9 0 0 1 18 0" fill="#fff9ee"/>
-        <path d="M21 20v-6m-6 7.5-2.5-4m14.5 4 2.5-4"/>
-      </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-2 -2 104 104" role="img" aria-labelledby="name">
+  <title id="name">Kanso Suites</title>
+  <rect x="-2" y="-2" width="104" height="104" rx="12" fill="#263f35"/>
+  <path d="M9 13H38V17Q30 17 30 25V51L51 27C59 18 65 11 76 11Q83 11 89 14L88 30H84C83 21 80 18 74 18C66 18 59 24 59 32C59 45 90 45 90 67C90 81 78 89 64 89C55 89 48 87 43 84L42 68H46C49 78 54 83 63 83C71 83 77 79 77 71C77 58 52 57 48 41L30 61V75Q30 82 38 82V86H9V82Q16 82 16 75V25Q16 17 9 17Z" fill="#f8f6f0"/>
+</svg>

@@ -41,7 +41,13 @@ export function buildPageMetadata(locale: Locale, page: Page): Metadata {
 
   return {
     applicationName: "Kanso Suites",
-    icons: { icon: "/brand/kanso-suites.svg", apple: "/brand/kanso-suites.png" },
+    icons: {
+      icon: [
+        { url: "/brand/kanso-suites-96.png", sizes: "96x96", type: "image/png" },
+        { url: "/brand/kanso-suites.svg?v=ks", sizes: "any", type: "image/svg+xml" },
+      ],
+      apple: [{ url: "/brand/kanso-suites.png?v=ks", sizes: "180x180", type: "image/png" }],
+    },
     title: { absolute: current.title },
     description: current.description,
     alternates: { canonical, languages },

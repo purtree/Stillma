@@ -1,5 +1,5 @@
 /* Navigation. Keep language and reading order consistent between both identities. */
-.mast,.mast-nav,.mast-end,.lang-toggle,.suites-mark { display:flex; align-items:center }
+.mast,.mast-nav,.mast-end,.lang-toggle { display:flex; align-items:center }
 .mast { min-height:clamp(86px,7vw,112px); justify-content:space-between; position:relative; z-index:8; gap:20px; font-size:14px }
 .mast-nav { gap:clamp(20px,2.4vw,47px) }
 .mast-nav a,.lang-toggle { min-height:44px; display:flex; align-items:center; white-space:nowrap; line-height:1.35 }
@@ -19,7 +19,7 @@
 #lang-list a:hover,#lang-list a[aria-current] { background:var(--sand) }
 .menu-toggle { display:none }
 .small-menu { color:var(--ink); box-shadow:0 18px 22px -20px #0005 }
-.wordmark img { width:clamp(160px,13vw,211px); height:auto }
+.holding .wordmark img { width:clamp(160px,13vw,211px); height:auto }
 .foot .parent { display:block; font-size:13px; letter-spacing:.075em; margin-top:14px; width:fit-content }
 
 /* STILLMA */
@@ -80,9 +80,9 @@
 .directory .line-link { gap:16px; margin-top:10px }
 
 /* Kanso Suites */
-.suites-mark { font:415 clamp(29px,2.35vw,41px)/1 var(--serif); letter-spacing:-.048em; gap:.3em; white-space:nowrap }
-.suites-mark svg { width:1.1em; height:1.2em; margin-top:-.15em }
-.suites-mark em { font-weight:350 }
+.wordmark { display:flex; align-items:center; min-height:44px; flex:none }
+.suites-mark { width:clamp(182px,15.2vw,228px); height:auto }
+.foot .suites-mark { width:clamp(198px,16vw,256px) }
 .showcase { display:grid; grid-template-columns:40% 60%; position:relative; isolation:isolate; max-width:2000px; margin-inline:auto; background:#f0ede4 }
 .suite-intro { padding:clamp(55px,6.5vw,120px) 3vw clamp(105px,8.5vw,165px) max(var(--pad),calc((100% - 552px) / .8)); align-self:center }
 .suite-intro h1 { font:350 clamp(68px,7.3vw,132px)/.95 var(--serif); letter-spacing:-.065em; color:var(--pine) }
@@ -151,9 +151,9 @@ html:lang(ja) .holding p { line-height:1.9 }
   .location { gap:0 }
   .location-copy { padding:50px var(--pad); width:100% }
   .mast { min-height:72px; gap:10px }
-  .wordmark img { width:clamp(128px,38vw,168px) }
+  .holding .wordmark img { width:clamp(128px,38vw,168px) }
   .mast-end { gap:12px }
-  .suites-mark { font-size:clamp(24px,6.7vw,32px) }
+  .mast .suites-mark { width:clamp(150px,47vw,198px) }
   .lang-toggle { gap:6px; font-size:12px }
   .panorama { min-height:clamp(555px,79svh,780px); padding:180px 0 62px; align-items:end }
   .holding .panorama h1 { font-size:clamp(40px,11.35vw,76px); line-height:1.055; letter-spacing:-.058em }

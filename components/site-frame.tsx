@@ -27,7 +27,7 @@ export async function pageFrame(locale: Locale, page: PageKind) {
       <div className="wrap">
         <div className="foot-row">
           <div className="foot-brand">
-            {home ? <a href={links.home}><img src="/brand/stillma/stillma-logo-paper.svg" loading="lazy" width="206" height="36" alt="STILLMA" /></a> : <a href={links.collection}><SuitesMark /></a>}
+            {home ? <a href={links.home}><img src="/brand/stillma/stillma-logo-paper.svg" loading="lazy" width="206" height="36" alt="STILLMA" /></a> : <a href={links.collection}><SuitesMark inverted /></a>}
             {home ? <p lang="en">Experience less. Live more.</p> : <a className="parent" href={links.home} lang="en">By STILLMA <ArrowIcon /></a>}
           </div>
           <nav aria-label={n.label}>
