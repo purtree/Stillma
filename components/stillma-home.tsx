@@ -14,9 +14,11 @@ export async function StillmaHome({ locale }: { locale: Locale }) {
       {header}
       <main id="main-content" tabIndex={-1}>
         <section className="panorama">
-          <img alt="" src="/brand/stillma/horizon.webp" width="1935" height="812" fetchPriority="high"
-            srcSet="/brand/stillma/horizon-small.webp 1000w, /brand/stillma/horizon.webp 1935w"
-            sizes="max(100vw, 175svh)" />
+          <picture>
+            <source media="(orientation: portrait), (max-width: 660px)"
+              srcSet="/brand/stillma/mist-portrait.webp" width="1024" height="1536" />
+            <img src="/brand/stillma/mist-wide.webp" alt="" width="1902" height="827" fetchPriority="high" />
+          </picture>
           <div className="wrap">
             <h1 lang="en">Experience less.<br/>Live more.</h1>
             <p>{h.intro}</p>
