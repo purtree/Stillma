@@ -8,10 +8,10 @@ export const stillmaHomeViewport: Viewport = { width: "device-width", initialSca
 
 export function stillmaHomeMetadata(locale: Locale): Metadata {
   const title = {
-    ja: "STILLMA｜プラハの家族が育てる Kanso Suites と Kanso Way",
-    cs: "STILLMA | Rodinná skupina z Prahy – Kanso Suites a Kanso Way",
-    en: "STILLMA | A family group from Prague – Kanso Suites and Kanso Way",
-    de: "STILLMA | Prager Familiengruppe – Kanso Suites und Kanso Way",
+    ja: "STILLMA｜プラハの親子が手がけるKanso SuitesとKanso Way",
+    cs: "STILLMA | Rodina Urbánkových, Kanso Suites a Kanso Way",
+    en: "STILLMA | The Prague family behind Kanso Suites and Kanso Way",
+    de: "STILLMA | Familienunternehmen aus Prag · Kanso Suites und Kanso Way",
   }[locale];
   const description = stillmaHomeCopy[locale].description;
   const canonical = publicPageUrl(locale, "home");

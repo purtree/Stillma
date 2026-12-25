@@ -20,11 +20,11 @@ export async function StillmaHome({ locale }: { locale: Locale }) {
             <img src="/brand/stillma/mist-wide.webp" alt="" width="1902" height="827" fetchPriority="high" />
           </picture>
           <div className="wrap">
-            <h1 lang="en">Experience less.<br/>Live more.</h1>
+            <h1 lang="en" translate="no">Experience less.<br/>Live more.</h1>
             <p>{h.intro}</p>
             <div className="group-actions">
               <a href="#projects" className="explore">{h.projects}<ArrowIcon diagonal={false}/></a>
-              <a className="suite-door" href={links.collection}>Kanso Suites<ArrowIcon /></a>
+              <a translate="no" className="suite-door" href={links.collection}>Kanso Suites<ArrowIcon /></a>
             </div>
           </div>
         </section>
@@ -35,14 +35,14 @@ export async function StillmaHome({ locale }: { locale: Locale }) {
             <a id="living" href={links.collection}>
               <div className="zoom"><Photo name="living-sofa-detail" alt={c.alt.sofa}/></div>
               <small>{h.suitesCategory}</small>
-              <h3>Kanso Suites <ArrowIcon /></h3>
+              <h3 translate="no">Kanso Suites <ArrowIcon /></h3>
               <p>{h.suites}</p>
               <span>{h.suitesLink}</span>
             </a>
             <a href={way} hrefLang={locale === "ja" ? "en" : locale}>
               <div className="zoom"><img src="/brand/stillma/kanso-way.webp" alt="" width="1200" height="800" loading="lazy"/></div>
               <small>{h.wayCategory}</small>
-              <h3>Kanso Way <ArrowIcon /></h3>
+              <h3 translate="no">Kanso Way <ArrowIcon /></h3>
               <p>{h.way}</p>
               <span>{h.wayLink}</span>
             </a>

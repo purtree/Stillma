@@ -25,10 +25,10 @@ function DirectContact() {
 }
 
 const viewing = {
-  cs: ["Domluvit prohlídku", "Prohlídka bytu", "Dobrý den, pane Urbánku,\n\nmám zájem o pronájem bytu v Kyselově 5. Kdy by bylo možné domluvit prohlídku?\n\nDěkuji."],
-  en: ["Arrange a viewing", "Apartment viewing", "Dear Mr Urbánek,\n\nI am interested in renting the flat at Kyselova 5. Could you let me know when I could view it?\n\nThank you."],
+  cs: ["Domluvit prohlídku", "Prohlídka bytu", "Dobrý den, pane Urbánku,\n\nmám zájem o pronájem bytu na adrese Kyselova 5 v Praze 8. Bylo by možné domluvit si prohlídku?\n\nDěkuji."],
+  en: ["Arrange a viewing", "Viewing request", "Dear Mr Urbánek,\n\nI’m interested in renting the apartment at Kyselova 5. When would be a good time to come and see it?\n\nThank you."],
   de: ["Besichtigung anfragen", "Besichtigung", "Guten Tag, Herr Urbánek,\n\nich interessiere mich für die Wohnung in der Kyselova 5. Wann wäre eine Besichtigung möglich?\n\nVielen Dank."],
-  ja: ["内見を申し込む（英文メール）"],
+  ja: ["内見のご相談（英文メール）"],
 } as const;
 
 function ViewingLink({ locale }: { locale: Locale }) {

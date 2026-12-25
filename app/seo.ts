@@ -5,25 +5,25 @@ import { localeHosts, publicPageUrl, type Locale, type PageKind } from "../lib/r
 type Page = "kanso" | "property";
 const copy = {
   kanso: {
-    ja: {title: "Kanso Suites｜プラハで1か月から暮らせる家具付き賃貸", description: "プラハ8区の地下鉄Ládví駅から徒歩圏内。独立した書斎とバルコニー、専用の赤外線サウナを備えた住まいをご紹介します。"},
-    cs: {title: "Kanso Suites | Designový apartmán v Praze na měsíc i déle", description: "Hledáte ubytování v Praze na měsíc nebo déle? Prohlédněte si zařízený byt k pronájmu v Kobylisích s pracovnou, balkonem a vlastní infrasaunou."},
-    en: {title: "Kanso Suites | Boutique apartment in Prague near Ládví", description: "Looking for monthly accommodation in Prague? Rent a furnished apartment in Kobylisy with a private study, balcony and infrared sauna, a short walk from the metro."},
-    de: {title: "Kanso Suites | Möbliertes Design-Apartment in Prag", description: "Wohnen auf Zeit in Prag ab einem Monat. Entdecken Sie die Wohnung in Kobylisy mit separatem Arbeitszimmer, Balkon und Infrarotsauna nahe der Metro Ládví."},
+    ja: {title: "Kanso Suites｜プラハで1か月から借りられる家具付き賃貸", description: "プラハ8区の地下鉄Ládví駅近くで、書斎とバルコニー、専用の赤外線サウナを備えた家具付きの住まいをご紹介します。"},
+    cs: {title: "Kanso Suites | Designový apartmán v Praze na měsíc i déle", description: "Hledáte ubytování v Praze na měsíc nebo déle? V Kobylisích u metra Ládví nabízíme zařízený byt s pracovnou, balkonem a vlastní infrasaunou."},
+    en: {title: "Kanso Suites | Boutique apartment in Prague near Ládví", description: "Rent a furnished apartment in Prague’s Kobylisy district for a month or longer. Enjoy a separate study, a balcony and a private infrared sauna near Ládví metro."},
+    de: {title: "Kanso Suites | Möbliert wohnen in Prag ab einem Monat", description: "Wohnen auf Zeit in Prag. Entdecken Sie unsere Wohnung in Kobylisy nahe der Metrostation Ládví mit eigenem Arbeitszimmer, Balkon und Infrarotsauna."},
   },
   property: {
-    ja: {title: "Kyselova 5｜プラハ8区、書斎付きの家具付き賃貸住宅", description: `地下鉄Ládví駅近くの${kyselovaAreaM2}㎡の住まい。寝室と書斎が独立し、専用の赤外線サウナもあります。月額39,990 CZKから（諸費用込み）。賃貸期間は1か月から。`},
-    cs: {title: "Pronájem bytu 3+1 u metra Ládví, Praha 8 | Kyselova 5", description: `Zařízený byt ${kyselovaAreaM2} m² v Kobylisích s pracovnou, balkonem a vlastní infrasaunou. Nájem od 39 990 Kč měsíčně včetně služeb. Prohlédněte si všech 28 fotografií.`},
-    en: {title: "Furnished flat for rent in Prague 8 | Kyselova 5, Ládví", description: `Rent a ${kyselovaAreaM2} m² one-bedroom apartment with a separate study, balcony and private infrared sauna from CZK 39,990 per month including service charges. One month minimum.`},
-    de: {title: "3-Zimmer-Wohnung in Prag 8 mieten | Kyselova 5, Ládví", description: `Möblierte ${kyselovaAreaM2} m² in Kobylisy mit Arbeitszimmer, Balkon und eigener Infrarotsauna. Ab 39.990 CZK monatlich inklusive Nebenkosten. Mietdauer ab einem Monat.`}
+    ja: {title: "Kyselova 5｜プラハ8区の家具付き賃貸・書斎とサウナ完備", description: `地下鉄Ládví駅近く。広さは${kyselovaAreaM2}㎡で、寝室のほかに書斎とバルコニー、専用の赤外線サウナがあります。月額39,990 CZKから（諸費用込み）。1か月から借りられます。`},
+    cs: {title: "Pronájem bytu 3+1 u metra Ládví, Praha 8 | Kyselova 5", description: `Zařízený byt 3+1 (${kyselovaAreaM2} m²) v Kobylisích má pracovnu, balkon a vlastní infrasaunu. Pronájem na měsíc i déle od 39 990 Kč měsíčně včetně služeb.`},
+    en: {title: "Furnished apartment for rent in Prague 8 | Kyselova 5, Ládví", description: `A ${kyselovaAreaM2} m² apartment with one bedroom, a study, a balcony and a private infrared sauna. From CZK 39,990 a month including service charges. Minimum one month.`},
+    de: {title: "3-Zimmer-Wohnung in Prag 8 mieten | Kyselova 5, Ládví", description: `Möblierte Wohnung in Kobylisy (${kyselovaAreaM2} m²) mit Arbeitszimmer, Balkon und eigener Infrarotsauna. Ab 39.990 CZK pro Monat inklusive Nebenkosten. Mindestmietdauer ein Monat.`}
   }
 };
 
 const localeTag: Record<Locale, string> = { en: "en_GB", cs: "cs_CZ", de: "de_DE", ja: "ja_JP" };
 const imageAlt: Record<Locale, string> = {
-  ja: "プラハ8区、Kyselova 5のリビングルーム",
-  en: "Living room at Kyselova 5, Kanso Suites, Prague 8",
-  cs: "Obývací pokoj bytu Kyselova 5, Kanso Suites, Praha 8",
-  de: "Wohnzimmer in Kyselova 5, Kanso Suites, Prag 8",
+  ja: "プラハ8区、Kyselova 5のリビング",
+  en: "Living room at Kyselova 5 in Prague 8",
+  cs: "Obývací pokoj v bytě na adrese Kyselova 5, Praha 8",
+  de: "Wohnzimmer der Wohnung in der Kyselova 5, Prag 8",
 };
 
 export function buildPageMetadata(locale: Locale, page: Page): Metadata {

@@ -12,9 +12,9 @@ function photo(src: string, cs: string, en: string, de: string, ja: string, widt
 type Photo = ReturnType<typeof photo>;
 
 const sofa = photo("/images/living-sofa-detail.avif", "Rohová pohovka", "Corner sofa", "Ecksofa", "コーナーソファ");
-const dining = photo("/images/dining-perspective.avif", "Jídelní kout", "Dining nook", "Essecke", "窓辺のダイニング");
+const dining = photo("/images/dining-perspective.avif", "Jídelní kout", "Dining area by the window", "Essecke", "ダイニングスペース");
 const study = photo("/images/workspace.avif", "Pracovna", "Study", "Arbeitszimmer", "書斎");
-const bedroom = photo("/images/bedroom-detail.avif", "Ložnice od okna", "Bedroom from the window", "Schlafzimmer mit Schrank", "窓側から見た寝室");
+const bedroom = photo("/images/bedroom-detail.avif", "Pohled od okna do ložnice", "Bedroom viewed from the window", "Schlafzimmer vom Fenster aus gesehen", "窓側から見た寝室");
 const sauna = photo("/images/sauna-refreshed.webp", "Infrasauna", "Infrared sauna", "Infrarotsauna", "赤外線サウナ", 1066, 1600);
 const bathroom = photo("/images/bathroom-suite-refreshed.webp", "Koupelna", "Bathroom", "Badezimmer", "バスルーム");
 
@@ -26,38 +26,38 @@ const rooms = {
     [photo("/images/living-room.avif", "Obývací pokoj", "Living room", "Wohnzimmer", "リビング"),
       photo("/images/living-room-portrait.avif", "Průhled do kuchyně", "View into the kitchen", "Blick in die Küche", "リビングから見たキッチン", 1066, 1600),
       photo("/images/balcony.avif", "Balkon", "Balcony", "Balkon", "バルコニー")],
-    [photo("/images/living-sofa.avif", "Posezení", "Seating area", "Sitzecke", "ソファまわり"),
+    [photo("/images/living-sofa.avif", "Posezení", "Seating area", "Sitzecke", "リビングのソファ"),
       sofa,
-      photo("/images/living-tv-angle.avif", "Výhled z pohovky", "View from the sofa", "Blick vom Sofa", "ソファからの眺め")],
-    [photo("/images/living-tv-front.avif", "Pohled ke dveřím", "View towards the door", "Blick zur Tür", "リビングの出入り口"),
-      photo("/images/living-media.avif", "Televizní stolek", "TV cabinet", "TV-Möbel", "テレビボード"),
-      photo("/images/wall-detail.avif", "Detail stěrky", "Wall finish", "Wandstruktur", "壁の質感")],
+      photo("/images/living-tv-angle.avif", "Pohled z pohovky", "View from the sofa", "Blick vom Sofa", "ソファからの眺め")],
+    [photo("/images/living-tv-front.avif", "Pohled ke dveřím", "View towards the door", "Blick zur Tür", "リビングから見た出入り口"),
+      photo("/images/living-media.avif", "Televizní stolek", "TV cabinet", "TV-Board", "テレビボード"),
+      photo("/images/wall-detail.avif", "Detail stěrky", "Textured wall", "Wandstruktur", "壁の質感")],
   ],
   kitchen: [
-    [photo("/images/kitchen-dining.avif", "Kuchyň s jídelnou", "Kitchen and dining area", "Küche mit Essplatz", "ダイニングキッチン"),
+    [photo("/images/kitchen-dining.avif", "Kuchyň s jídelním koutem", "Kitchen and dining area", "Küche mit Essplatz", "ダイニングキッチン"),
       photo("/images/kitchen-portrait.avif", "Jídelní stůl", "Dining table", "Esstisch", "ダイニングテーブル", 1066, 1600)],
-    [photo("/images/kitchen-detail.avif", "Kuchyňská linka", "Kitchen counter", "Küchenzeile", "キッチンの作業台"),
+    [photo("/images/kitchen-detail.avif", "Kuchyňská linka", "Kitchen worktop", "Küchenzeile", "キッチンの作業台"),
       dining,
-      photo("/images/dining-alt.avif", "Průhled do obýváku", "View into the living room", "Blick ins Wohnzimmer", "キッチンから見たリビング")],
+      photo("/images/dining-alt.avif", "Pohled do obývacího pokoje", "View into the living room", "Blick ins Wohnzimmer", "キッチンから見たリビング")],
   ],
   study: [
-    [study, photo("/images/workspace-door.avif", "Kout k odpočinku", "Quiet corner", "Ruheecke", "書斎のくつろぎスペース")],
+    [study, photo("/images/workspace-door.avif", "Křeslo v pracovně", "Reading corner", "Leseecke", "書斎の読書スペース")],
   ],
   bedroom: [
     [photo("/images/bedroom.avif", "Ložnice", "Bedroom", "Schlafzimmer", "寝室"), bedroom],
   ],
   bath: [
     [bathroom, sauna],
-    [photo("/images/bathroom-sauna-refreshed.webp", "Koupelna s pračkou a sušičkou", "Washer and dryer", "Waschmaschine und Trockner", "洗濯機と乾燥機"),
+    [photo("/images/bathroom-sauna-refreshed.webp", "Koupelna s pračkou a sušičkou", "Washing machine and tumble dryer", "Waschmaschine und Trockner", "洗濯機と乾燥機"),
       photo("/images/bathroom-vanity.avif", "Umyvadlo", "Washbasin", "Waschtisch", "洗面台", 1066, 1600)],
-    [photo("/images/bathroom-wide.avif", "Pohled ze sprchy", "View from the shower", "Blick von der Dusche", "シャワー室から見たバスルーム", 1600, 1088),
+    [photo("/images/bathroom-wide.avif", "Pohled ze sprchy", "View from the shower", "Blick aus der Dusche ins Bad", "シャワーブースから見たバスルーム", 1600, 1088),
       photo("/images/shower.avif", "Sprcha", "Shower", "Dusche", "シャワーブース", 1066, 1600),
-      photo("/images/toilet.avif", "Samostatné WC", "Separate WC", "Separates WC", "独立したトイレ", 1066, 1600)],
+      photo("/images/toilet.avif", "Samostatné WC", "Separate toilet", "Separates WC", "独立したトイレ", 1066, 1600)],
   ],
   hall: [
-    [photo("/images/hallway-bench.avif", "Předsíň", "Hallway", "Flur", "玄関ホール", 1066, 1600),
+    [photo("/images/hallway-bench.avif", "Předsíň", "Entrance hall", "Flur", "玄関ホール", 1066, 1600),
       photo("/images/hallway-entry.avif", "Vchod", "Entrance", "Eingang", "玄関", 1066, 1600),
-      photo("/images/wardrobe.avif", "Skříně", "Storage", "Schränke", "玄関の収納", 1066, 1600)],
+      photo("/images/wardrobe.avif", "Vestavěné skříně", "Built-in cupboards", "Einbauschränke", "玄関の収納", 1066, 1600)],
   ],
 };
 
@@ -70,27 +70,27 @@ const highlightsFirst = [...new Set([...selection.flat(), ...fullTour])];
 const ui = {
   ja: {
     close: "ギャラリーを閉じる", previous: "前の写真", next: "次の写真", count: "/", open: "写真を拡大",
-    title: "Kyselova 5 の室内写真", choose: "写真を選ぶ", showAll: `写真をすべて見る（全${fullTour.length}枚）`,
-    showLess: "主な写真に戻る", original: "原寸で見る", newTab: "新しいタブで開きます", filter: "部屋を選ぶ",
-    albums: { selection: "主な写真", living: "リビング・バルコニー", kitchen: "キッチン", study: "書斎", bedroom: "寝室", bath: "バスルーム・サウナ", hall: "玄関", all: "すべて" },
+    title: "Kyselova 5の写真", choose: "写真を選ぶ", showAll: `写真をすべて見る（全${fullTour.length}枚）`,
+    showLess: "ピックアップに戻る", original: "元のサイズで見る", newTab: "新しいタブで開きます", filter: "部屋を選ぶ",
+    albums: { selection: "ピックアップ", living: "リビング・バルコニー", kitchen: "キッチン", study: "書斎", bedroom: "寝室", bath: "バスルーム・サウナ", hall: "玄関", all: "すべて" },
   },
   cs: {
-    close: "Zavřít galerii", previous: "Předchozí fotografie", next: "Následující fotografie", count: "z", open: "Zvětšit",
-    title: "Fotografie bytu Kyselova 5", choose: "Vybrat fotografii", showAll: `Zobrazit všech ${fullTour.length} fotografií`,
+    close: "Zavřít galerii", previous: "Předchozí fotografie", next: "Další fotografie", count: "z", open: "Zvětšit",
+    title: "Kyselova 5 – fotografie bytu", choose: "Vybrat fotografii", showAll: `Zobrazit všech ${fullTour.length} fotografií`,
     showLess: "Zpět na výběr", original: "Plné rozlišení", newTab: "otevře se na nové kartě", filter: "Vybrat místnost",
-    albums: { selection: "Výběr", living: "Obývací pokoj a balkon", kitchen: "Kuchyň", study: "Pracovna", bedroom: "Ložnice", bath: "Koupelna a sauna", hall: "Předsíň", all: "Vše" },
+    albums: { selection: "Výběr", living: "Obývací pokoj a balkon", kitchen: "Kuchyň", study: "Pracovna", bedroom: "Ložnice", bath: "Koupelna a infrasauna", hall: "Předsíň", all: "Vše" },
   },
   de: {
     close: "Galerie schließen", previous: "Vorheriges Foto", next: "Nächstes Foto", count: "von", open: "Vergrößern",
-    title: "Fotos der Wohnung Kyselova 5", choose: "Foto auswählen", showAll: `Alle ${fullTour.length} Fotos ansehen`,
-    showLess: "Zurück zur Auswahl", original: "Volle Auflösung", newTab: "öffnet in einem neuen Tab", filter: "Raum wählen",
+    title: "Fotos der Wohnung in der Kyselova 5", choose: "Foto auswählen", showAll: `Alle ${fullTour.length} Fotos ansehen`,
+    showLess: "Zurück zur Auswahl", original: "Volle Auflösung", newTab: "öffnet sich in einem neuen Tab", filter: "Raum wählen",
     albums: { selection: "Auswahl", living: "Wohnzimmer und Balkon", kitchen: "Küche", study: "Arbeitszimmer", bedroom: "Schlafzimmer", bath: "Bad und Sauna", hall: "Flur", all: "Alle" },
   },
   en: {
-    close: "Close gallery", previous: "Previous photo", next: "Next photo", count: "of", open: "Enlarge",
+    close: "Close gallery", previous: "Previous photo", next: "Next photo", count: "of", open: "Enlarge photo",
     title: "Photos of the apartment at Kyselova 5", choose: "Choose a photo", showAll: `View all ${fullTour.length} photos`,
-    showLess: "Back to highlights", original: "Full resolution", newTab: "opens in a new tab", filter: "Choose a room",
-    albums: { selection: "Highlights", living: "Living room and balcony", kitchen: "Kitchen", study: "Study", bedroom: "Bedroom", bath: "Bathroom and sauna", hall: "Hallway", all: "All" },
+    showLess: "Back to highlights", original: "View full size", newTab: "opens in a new tab", filter: "Choose a room",
+    albums: { selection: "Highlights", living: "Living room and balcony", kitchen: "Kitchen", study: "Study", bedroom: "Bedroom", bath: "Bathroom and sauna", hall: "Entrance hall", all: "All" },
   },
 };
 

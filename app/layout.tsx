@@ -9,7 +9,7 @@ import "./brands.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.stillma.com"),
   title: { default: "STILLMA — Experience less. Live more.", template: "%s — STILLMA" },
-  description: "A family group from Prague, home to Kanso Suites and Kanso Way.",
+  description: "STILLMA is the family business behind Kanso Suites and Kanso Way in Prague.",
   icons: {
     icon: [
       { url: "/brand/stillma/favicon-96.png", sizes: "96x96", type: "image/png" },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "STILLMA",
     title: "STILLMA — Experience less. Live more.",
-    description: "A family group from Prague, home to Kanso Suites and Kanso Way.",
+    description: "STILLMA is the family business behind Kanso Suites and Kanso Way in Prague.",
     url: "https://www.stillma.com/",
     images: [{ url: "/brand/stillma/og-stillma.png", width: 1200, height: 630, alt: "STILLMA — Experience less. Live more." }],
   },

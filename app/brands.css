@@ -10,7 +10,14 @@
 .mast-action { background:var(--pine); color:var(--paper); min-height:44px; padding:10px 19px; gap:18px; font-size:14px }
 .mast-action:hover { background:#485943 }
 .mast-action svg,.foot svg.st-icon { width:17px }
-.languages { position:relative }
+.languages { position:relative; display:flex; align-items:center }
+.native-language { display:inline-flex; align-items:center; min-height:44px; margin-right:12px; font-size:13px; text-decoration:underline; text-underline-offset:4px; white-space:nowrap }
+.native-language + .lang-toggle > svg:first-child { display:none }
+@media(max-width:520px) {
+  .native-language { margin-right:0; font-size:12px }
+  .native-language + .lang-toggle { min-width:36px; justify-content:center }
+  .native-language + .lang-toggle span { display:none }
+}
 .lang-toggle { gap:8px; font-size:13px }
 .lang-toggle svg:last-child { width:14px }
 .lang-toggle[aria-expanded=true] svg:last-child { transform:rotate(180deg) }
@@ -117,7 +124,9 @@ html:lang(ja) .holding main :is(h2,h3) { letter-spacing:.02em; line-height:1.45 
 html:lang(ja) .holding p { line-height:1.9 }
 
 @media(max-width:1100px) {
-  .mast-nav { gap:16px }
+  .mast { gap:10px }
+  .mast-end { gap:12px }
+  .mast-nav { gap:16px; font-size:13px }
   .mast-action { padding-inline:15px; gap:9px }
   .suite-intro { padding-right:2.5vw }
   .suite-intro .kicker { font-size:11px; gap:10px }
@@ -204,4 +213,7 @@ html:lang(ja) .holding p { line-height:1.9 }
   .dates-bar { padding:14px; gap:10px }
   .picture-key { gap:4px }
   .picture-key a { letter-spacing:-.03em }
+}
+@media(max-width:359px) {
+  .mast .suites-mark { width:42vw }
 }

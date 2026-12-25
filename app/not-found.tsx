@@ -5,25 +5,25 @@ import { hostnameFromHeaders, localeFromHeaders, localeFromHostname, sitePaths }
 const copy = {
   en: {
     title: "We couldn’t find this page.",
-    body: "We couldn’t find that address. You can return to STILLMA or take a look at the apartment in Prague.",
+    body: "The link may be out of date. Visit the STILLMA homepage or explore our apartment in Prague.",
     home: "Back to STILLMA",
     property: "Explore Kyselova 5",
   },
   cs: {
-    title: "Tuhle stránku jsme nenašli.",
-    body: "Na této adrese jsme nic nenašli. Můžete se vrátit na úvodní stránku nebo si prohlédnout byt v Praze.",
+    title: "Stránku jsme nenašli.",
+    body: "Odkaz už možná neplatí. Můžete se vrátit na úvodní stránku nebo si prohlédnout byt v Praze.",
     home: "Zpět na STILLMA",
-    property: "Prohlédnout Kyselovu 5",
+    property: "Prohlédnout si byt",
   },
   ja: {
     title: "ページが見つかりませんでした",
-    body: "STILLMAのトップページ、またはプラハの賃貸物件のページからお探しください。",
+    body: "STILLMAのトップページに戻るか、プラハの物件「Kyselova 5」をご覧ください。",
     home: "STILLMAのトップへ",
     property: "Kyselova 5を見る",
   },
   de: {
-    title: "Diese Seite haben wir nicht gefunden.",
-    body: "Unter dieser Adresse haben wir nichts gefunden. Sie können zur Startseite zurückkehren oder sich die Wohnung in Prag ansehen.",
+    title: "Seite nicht gefunden",
+    body: "Sie können zur Startseite von STILLMA zurückkehren oder sich die Wohnung in Prag ansehen.",
     home: "Zurück zu STILLMA",
     property: "Kyselova 5 ansehen",
   },
