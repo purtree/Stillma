@@ -11,7 +11,7 @@ export function stillmaHomeMetadata(locale: Locale): Metadata {
     ja: "STILLMA｜プラハの親子が手がけるKanso SuitesとKanso Way",
     cs: "STILLMA | Rodina Urbánkových, Kanso Suites a Kanso Way",
     en: "STILLMA | The Prague family behind Kanso Suites and Kanso Way",
-    de: "STILLMA | Familienunternehmen aus Prag · Kanso Suites und Kanso Way",
+    de: "STILLMA | Kanso Suites und Kanso Way aus Prag",
   }[locale];
   const description = stillmaHomeCopy[locale].description;
   const canonical = publicPageUrl(locale, "home");

@@ -103,9 +103,9 @@ export const editorialCopy: Record<Locale, Copy> = {
     collection: {
       title: "Möbliert wohnen in Prag ab einem Monat.",
       why: "Was bedeutet Kanso?",
-      meaning: "Kanso ist das japanische Wort für Einfachheit. In der Kyselova 5 zeigt sich das im Alltag, vom Auspacken bis zum Feierabend.",
+      meaning: "Kanso (簡素) bedeutet auf Japanisch „Einfachheit“. In der Kyselova 5 haben wir die Räume so eingerichtet, dass Sie in Ruhe arbeiten und nach Feierabend abschalten können.",
       examples: [
-        ["Nach Feierabend", "Laptop und Notizen können im Arbeitszimmer liegen bleiben. Am Esstisch in der Küche haben Sie Platz fürs Abendessen."],
+        ["Nach Feierabend", "Laptop und Notizen bleiben im Arbeitszimmer. Sie schließen einfach die Tür. Der Tisch am Küchenfenster bleibt frei fürs Abendessen."],
         ["Platz für Ihre Sachen", "Mäntel und Taschen hängen Sie im Flur auf. Für Ihre Kleidung gibt es dort Einbauschränke und im Schlafzimmer zusätzliche Schubladen."],
         ["Ein Abend zu Hause", "Im Bad haben Sie Ihre eigene Infrarotsauna. Danach können Sie den Abend auf dem Balkon ausklingen lassen."]
       ],
