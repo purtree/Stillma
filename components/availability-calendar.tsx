@@ -4,34 +4,14 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowIcon, ChevronIcon } from "./icons";
 import type { Locale } from "../lib/routing";
 import { rentalContact } from "../lib/contacts";
-import { earliestMoveIn, pragueTodayISO } from "../lib/rental-dates";
+import { isoDate, parseDate, endAfter, earliestMoveIn, pragueTodayISO } from "../lib/rental-dates";
+import { validEmail } from "../lib/enquiry";
+import { enquiryCopy } from "./enquiry-copy";
 import s from "./rental-form.module.css";
 
 const enquiryEmail = rentalContact.email;
 const dateLocales = { cs: "cs-CZ", en: "en-GB", de: "de-DE", ja: "ja-JP" };
 const durations = [1, 3, 6, 12] as const;
-
-function isoDate(date: Date) {
-  return [date.getUTCFullYear(), String(date.getUTCMonth() + 1).padStart(2, "0"), String(date.getUTCDate()).padStart(2, "0")].join("-");
-}
-
-function parseDate(value: string) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-  const date = new Date(value + "T12:00:00Z");
-  return Number.isNaN(date.getTime()) || isoDate(date) !== value ? null : date;
-}
-
-// Use calendar months. An enquiry starting on 31 January can end on 28/29 February.
-function endAfter(value: string, months: number) {
-  const date = parseDate(value);
-  if (!date) return "";
-  const day = date.getUTCDate();
-  date.setUTCDate(1);
-  date.setUTCMonth(date.getUTCMonth() + months);
-  const lastDay = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
-  date.setUTCDate(Math.min(day, lastDay));
-  return date.getUTCFullYear() > 9999 ? "" : isoDate(date);
-}
 
 // Only carry the three public fields from the rental search into the enquiry.
 function readSearch(search: string, today: string) {
@@ -138,7 +118,23 @@ const text = {
   },
 };
 
-export function AvailabilityCalendar({ locale }: { locale: Locale }) {
+export function AvailabilityCalendar({ locale, mode = "draft" }: {
+  locale: Locale; mode?: "draft" | "owner" | "team" | "preview";
+}) {
+  const direct = mode !== "draft";
+  const send = enquiryCopy[locale];
+  const [email, setEmail] = useState("");
+  const [checkEmail, setCheckEmail] = useState(false);
+  const emailError = checkEmail && !validEmail(email.trim());
+  const [pending, setPending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const busy = useRef(false);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const confirmation = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (sent) confirmation.current?.focus();
+  }, [sent]);
   const id = useId();
   const copy = text[locale];
   const mailLocale = locale === "ja" ? "en" : locale;
@@ -174,6 +170,9 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
     const prefix = "#availability?";
     let frame = 0;
     function applySearch() {
+      if (busy.current) return;
+      setSent(false);
+      setFailed(false);
       const { hash, search } = window.location;
       const fromFragment = hash.startsWith(prefix);
       const currentDay = pragueTodayISO();
@@ -297,11 +296,54 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
     return true;
   }
 
-  function prepareEmail(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!validateAction()) return;
-    setStatus(copy.emailAction);
-    window.location.href = emailHref;
+    if (busy.current || sent || !validateAction()) return;
+    if (!direct) {
+      setStatus(copy.emailAction);
+      window.location.href = emailHref;
+      return;
+    }
+    setCheckEmail(true);
+    if (!validEmail(email.trim())) {
+      setStatus(copy.fix);
+      emailRef.current?.focus();
+      return;
+    }
+    if (mode === "preview") {
+      setStatus(send.tested);
+      return;
+    }
+    const website = new FormData(event.currentTarget).get("website");
+    busy.current = true;
+    setPending(true);
+    setFailed(false);
+    setStatus("");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
+    try {
+      const result = await fetch("/api/enquiry", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        credentials: "omit", referrerPolicy: "origin", redirect: "error",
+        signal: controller.signal,
+        body: JSON.stringify({ start, end, residents, email: email.trim(), message, locale, website }),
+      });
+      if (result.status !== 200 || (await result.json())?.ok !== true) {
+        setFailed(true);
+        setStatus(result.status === 429 ? send.limited : send.failed);
+        return;
+      }
+      setSent(true);
+      setEmail("");
+      setMessage("");
+    } catch {
+      setFailed(true);
+      setStatus(send.failed);
+    } finally {
+      clearTimeout(timeout);
+      busy.current = false;
+      setPending(false);
+    }
   }
 
   async function copyDraft() {
@@ -360,101 +402,133 @@ export function AvailabilityCalendar({ locale }: { locale: Locale }) {
   const monthLabel = new Intl.DateTimeFormat(dateLocales[locale], { month: "long", year: "numeric", timeZone: "UTC" }).format(firstDay);
   const selectedDates = errors.start || errors.end ? "" : [formatDate(start), formatDate(end)].join(locale === "ja" ? "〜" : " – ");
 
+  if (sent) return (
+    <div className={s.card} ref={confirmation} role="status" tabIndex={-1}>
+      <h3>{send.title}</h3>
+      <p>{selectedDates}</p>
+      <p className={s.note}>{send.sent}</p>
+    </div>
+  );
+
   return (
     <div className={s.card}>
-      <form method="dialog" className={s.form} noValidate onSubmit={prepareEmail} aria-labelledby={`${id}-title`}>
-        <div>
-          <h3 id={`${id}-title`}>{copy.choose}</h3>
-          <p id={`${id}-intro`}>{copy.intro}</p>
-        </div>
-        <div className={s.dates}>
-          <div className={s.field}>
-            <label htmlFor={`${id}-start`}>{copy.in}</label>
-            <input ref={startRef} id={`${id}-start`} name="move-in" type="date" required min={minStart} max="9999-11-30" value={start}
-              onChange={(event) => updateStart(event.target.value)}
-              aria-invalid={Boolean(startError)} aria-describedby={startError ? `${id}-start-error` : `${id}-intro`} />
-            {startError && <p className={s.error} id={`${id}-start-error`}>{startError}</p>}
+      <form method="dialog" noValidate onSubmit={submit} aria-busy={pending} aria-labelledby={`${id}-title`}>
+        <fieldset className={s.form} disabled={pending}>
+          <div>
+            <h3 id={`${id}-title`}>{copy.choose}</h3>
+            <p id={`${id}-intro`}>{copy.intro}</p>
+            {mode === "preview" && <p id={`${id}-mail-note`} className={s.status}>{send.demo}</p>}
           </div>
-          <div className={s.field}>
-            <label htmlFor={`${id}-end`}>{copy.out}</label>
-            <input ref={endRef} id={`${id}-end`} name="move-out" type="date" required max="9999-12-31" min={errors.start ? endAfter(minStart, 1) : minEnd} value={end}
-              onChange={(event) => { setCustomEnd(event.target.value); setDuration(null); setStatus(""); }}
-              aria-invalid={Boolean(endError)} aria-describedby={endError ? `${id}-end-error` : `${id}-minimum`} />
-            {endError && <p className={s.error} id={`${id}-end-error`}>{endError}</p>}
-          </div>
-        </div>
-        <div className={s.shortcuts} role="group" aria-label={copy.length}>
-          {durations.map((months, index) => (
-            <button type="button" key={months} aria-pressed={duration === months}
-              disabled={Boolean(start && !errors.start && !endAfter(start, months))}
-              onClick={() => chooseDuration(months)}>{copy.lengths[index]}</button>
-          ))}
-        </div>
-        <p id={`${id}-minimum`} className={s.hint} aria-live="polite">
-          {selectedDates ? `${copy.selected} · ${selectedDates}` : !errors.start && !endError ? copy.earliest(formatDate(minEnd)) : duration && !startError ? copy.chooseStart : null}
-        </p>
-        <div className={s.selector}>
-          <details className={s.details}>
-            <summary>{copy.calendar}<ChevronIcon direction="down" /></summary>
-            <p>{copy.calendarNote}</p>
-            <div className={s.navigation}>
-              <button type="button" onClick={() => changeMonth(-1)} aria-label={copy.prev} disabled={month <= minMonth}><ChevronIcon direction="left" /></button>
-              <strong aria-live="polite">{monthLabel}</strong>
-              <button type="button" onClick={() => changeMonth(1)} aria-label={copy.next} disabled={month === "9999-12"}><ChevronIcon /></button>
+          <div className={s.dates}>
+            <div className={s.field}>
+              <label htmlFor={`${id}-start`}>{copy.in}</label>
+              <input ref={startRef} id={`${id}-start`} name="move-in" type="date" required min={minStart} max="9999-11-30" value={start}
+                onChange={(event) => updateStart(event.target.value)}
+                aria-invalid={Boolean(startError)} aria-describedby={startError ? `${id}-start-error` : `${id}-intro`} />
+              {startError && <p className={s.error} id={`${id}-start-error`}>{startError}</p>}
             </div>
-            <p className={s.step} aria-live="polite">{selectedDates || (!errors.start ? copy.chooseEnd(formatDate(minEnd)) : copy.chooseStart)}</p>
-            <div className={s.grid} ref={daysRef} role="group" aria-label={`${copy.calendar} · ${monthLabel}`}>
-              {copy.days.map((day) => <span key={day} aria-hidden="true">{day}</span>)}
-              {cells.map((day, index) => {
-                if (!day) return <span key={`empty-${index}`} aria-hidden="true" />;
-                const value = `${month}-${String(day).padStart(2, "0")}`;
-                const isStart = value === start;
-                const isEnd = value === end;
-                const inRange = start && end && value > start && value < end;
-                const choosingStart = !minEnd || start < minStart || !errors.end || value <= start;
-                const disabled = value < minStart || (choosingStart ? !endAfter(value, duration || 1) : value < minEnd);
-                return (
-                  <button type="button" key={value} data-date={value} disabled={disabled} onClick={() => chooseCalendarDate(value)}
-                    className={inRange ? s.range : undefined} aria-pressed={isStart || isEnd}
-                    aria-current={value === today ? "date" : undefined}
-                    aria-label={`${formatDate(value)}${isStart ? `, ${copy.in}` : isEnd ? `, ${copy.out}` : ""}`}>{day}</button>
-                );
-              })}
+            <div className={s.field}>
+              <label htmlFor={`${id}-end`}>{copy.out}</label>
+              <input ref={endRef} id={`${id}-end`} name="move-out" type="date" required max="9999-12-31" min={errors.start ? endAfter(minStart, 1) : minEnd} value={end}
+                onChange={(event) => { setCustomEnd(event.target.value); setDuration(null); setStatus(""); }}
+                aria-invalid={Boolean(endError)} aria-describedby={endError ? `${id}-end-error` : `${id}-minimum`} />
+              {endError && <p className={s.error} id={`${id}-end-error`}>{endError}</p>}
             </div>
-          </details>
-          {(start || end || duration) && <button className={s.clear} type="button" onClick={clearDates}>{copy.clear}</button>}
-        </div>
-        <div className={s.other}>
-          <fieldset className={s.people}>
-            <legend>{copy.residents}</legend>
-            <div className={s.count}>
-              {["1", "2"].map(n => (
-                <label key={n}>
-                  <input type="radio" name="residents" value={n} ref={n === "1" ? residentsRef : undefined}
-                    checked={residents === n} onChange={() => { setResidents(n); setStatus(""); }} />
-                  <span>{n}</span>
-                </label>
-              ))}
+          </div>
+          <div className={s.shortcuts} role="group" aria-label={copy.length}>
+            {durations.map((months, index) => (
+              <button type="button" key={months} aria-pressed={duration === months}
+                disabled={Boolean(start && !errors.start && !endAfter(start, months))}
+                onClick={() => chooseDuration(months)}>{copy.lengths[index]}</button>
+            ))}
+          </div>
+          <p id={`${id}-minimum`} className={s.hint} aria-live="polite">
+            {selectedDates ? `${copy.selected} · ${selectedDates}` : !errors.start && !endError ? copy.earliest(formatDate(minEnd)) : duration && !startError ? copy.chooseStart : null}
+          </p>
+          <div className={s.selector}>
+            <details className={s.details}>
+              <summary>{copy.calendar}<ChevronIcon direction="down" /></summary>
+              <p>{copy.calendarNote}</p>
+              <div className={s.navigation}>
+                <button type="button" onClick={() => changeMonth(-1)} aria-label={copy.prev} disabled={month <= minMonth}><ChevronIcon direction="left" /></button>
+                <strong aria-live="polite">{monthLabel}</strong>
+                <button type="button" onClick={() => changeMonth(1)} aria-label={copy.next} disabled={month === "9999-12"}><ChevronIcon /></button>
+              </div>
+              <p className={s.step} aria-live="polite">{selectedDates || (!errors.start ? copy.chooseEnd(formatDate(minEnd)) : copy.chooseStart)}</p>
+              <div className={s.grid} ref={daysRef} role="group" aria-label={`${copy.calendar} · ${monthLabel}`}>
+                {copy.days.map((day) => <span key={day} aria-hidden="true">{day}</span>)}
+                {cells.map((day, index) => {
+                  if (!day) return <span key={`empty-${index}`} aria-hidden="true" />;
+                  const value = `${month}-${String(day).padStart(2, "0")}`;
+                  const isStart = value === start;
+                  const isEnd = value === end;
+                  const inRange = start && end && value > start && value < end;
+                  const choosingStart = !minEnd || start < minStart || !errors.end || value <= start;
+                  const disabled = value < minStart || (choosingStart ? !endAfter(value, duration || 1) : value < minEnd);
+                  return (
+                    <button type="button" key={value} data-date={value} disabled={disabled} onClick={() => chooseCalendarDate(value)}
+                      className={inRange ? s.range : undefined} aria-pressed={isStart || isEnd}
+                      aria-current={value === today ? "date" : undefined}
+                      aria-label={`${formatDate(value)}${isStart ? `, ${copy.in}` : isEnd ? `, ${copy.out}` : ""}`}>{day}</button>
+                  );
+                })}
+              </div>
+            </details>
+            {(start || end || duration) && <button className={s.clear} type="button" onClick={clearDates}>{copy.clear}</button>}
+          </div>
+          <div className={s.other}>
+            <fieldset className={s.people}>
+              <legend>{copy.residents}</legend>
+              <div className={s.count}>
+                {["1", "2"].map(n => (
+                  <label key={n}>
+                    <input type="radio" name="residents" value={n} ref={n === "1" ? residentsRef : undefined}
+                      checked={residents === n} onChange={() => { setResidents(n); setStatus(""); }} />
+                    <span>{n}</span>
+                  </label>
+                ))}
+              </div>
+              {residentsError && <p className={s.error} role="alert">{residentsError}</p>}
+            </fieldset>
+            <div className={s.field}>
+              <label htmlFor={`${id}-message`}>{copy.message} <span>({copy.optional})</span></label>
+              <textarea id={`${id}-message`} name="message" rows={2} maxLength={1000} value={message} placeholder={copy.messageHint}
+                onChange={(event) => { setMessage(event.target.value); setStatus(""); }} />
             </div>
-            {residentsError && <p className={s.error} role="alert">{residentsError}</p>}
-          </fieldset>
-          <div className={s.field}>
-            <label htmlFor={`${id}-message`}>{copy.message} <span>({copy.optional})</span></label>
-            <textarea id={`${id}-message`} name="message" rows={2} maxLength={1000} value={message} placeholder={copy.messageHint}
-              onChange={(event) => { setMessage(event.target.value); setStatus(""); }} />
           </div>
-        </div>
-        <div>
-          <div className={s.actions}>
-            <button className={s.primary} type="submit" aria-describedby={`${id}-mail-note`}>{copy.button}<ArrowIcon /></button>
-            <button className={s.secondary} type="button" onClick={copyDraft}>{copy.copy}</button>
+          {direct && <div className={s.field}>
+            <label htmlFor={`${id}-email`}>{send.email}</label>
+            <input ref={emailRef} id={`${id}-email`} type="email" autoComplete={mode === "preview" ? "off" : "email"}
+              required maxLength={254} value={email} autoCapitalize="none" spellCheck={false}
+              onChange={event => { setEmail(event.target.value); setStatus(""); }}
+              aria-invalid={emailError} aria-describedby={emailError ? `${id}-email-error` : `${id}-mail-note`} />
+            {emailError && <p id={`${id}-email-error`} className={s.error}>{send.invalid}</p>}
+            <div className={s.trap} aria-hidden="true">
+              <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
+            {mode !== "preview" && <p id={`${id}-mail-note`} className={s.note}>{send.note} {mode === "team" && send.cc}</p>}
+            {mode !== "preview" && <details className={s.details}>
+              <summary>{send.privacy}<ChevronIcon direction="down" /></summary>
+              <p>{send.info}</p><p>{send.transfer}</p>
+              {mode === "team" && <p>{send.ai}</p>}
+              <a href={`mailto:${enquiryEmail}`}>{enquiryEmail}</a>
+            </details>}
+          </div>}
+          <div>
+            <div className={s.actions}>
+              <button disabled={pending} className={s.primary} type="submit" aria-describedby={`${id}-mail-note`}>
+                {pending ? send.progress : mode === "preview" ? send.try : direct ? send.send : copy.button}<ArrowIcon />
+              </button>
+              <button className={s.secondary} type="button" onClick={copyDraft}>{copy.copy}</button>
+            </div>
+            {!direct && <p id={`${id}-mail-note`} className={s.note}>{copy.mailNote}</p>}
+            <p className={s.status} role="status" aria-atomic="true">{status}</p>
+            {failed && <p className={s.note}>{copy.direct} <a href={emailHref}>{enquiryEmail}</a></p>}
           </div>
-          <p id={`${id}-mail-note`} className={s.note}>{copy.mailNote}</p>
-          <p className={s.status} role="status" aria-atomic="true">{status}</p>
-        </div>
+        </fieldset>
       </form>
       <details className={s.details} open={draftOpen} onToggle={(event) => setDraftOpen(event.currentTarget.open)}>
-        <summary>{copy.draft}<ChevronIcon direction="down" /></summary>
+        <summary>{direct ? copy.draftLabel : copy.draft}<ChevronIcon direction="down" /></summary>
         <p>{copy.to} · <a href={`mailto:${enquiryEmail}`}>{enquiryEmail}</a></p>
         <p>{copy.subjectLabel} · <span lang={mailLocale}>{mail.subject}</span></p>
         <textarea ref={draftRef} lang={mailLocale} aria-label={copy.draftLabel} rows={12} value={body} readOnly />

@@ -1,3 +1,4 @@
+import { delivery } from "../lib/enquiry-config";
 import { rentalContact as person } from "../lib/contacts";
 import { localeHosts, publicPageUrl, type Locale } from "../lib/routing";
 import { AvailabilityCalendar } from "./availability-calendar";
@@ -147,6 +148,9 @@ function ApartmentSchema({ locale }: { locale: Locale }) {
 }
 
 export async function PropertyPage({ locale }: { locale: Locale }) {
+  const config = delivery();
+  const mode = config ? (config.team ? "team" : "owner") :
+    process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV === "development" ? "preview" : "draft";
   const { c, links, header, footer } = await pageFrame(locale, "property");
   const p = c.property;
   return (
@@ -247,7 +251,7 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
                 <p className="platform-note">{suitesCopy[locale].note}</p>
               </aside>
             </div>
-            <AvailabilityCalendar locale={locale} />
+            <AvailabilityCalendar locale={locale} mode={mode} />
           </div>
         </section>
         <ApartmentSchema locale={locale} />

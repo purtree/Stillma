@@ -18,7 +18,7 @@ type Copy = {
 };
 export const editorialCopy: Record<Locale, Copy> = {
   cs: {
-    nav: { approach: "Náš přístup", story: "Náš příběh", contact: "Kontakt", label: "Hlavní navigace", language: "Výběr jazyka", open: "Otevřít nabídku", close: "Zavřít nabídku", top: "Zpět nahoru", privacy: "Soukromí a cookies", privacyText: "Tento web nepoužívá analytické ani reklamní cookies. Údaje z formuláře zůstávají v prohlížeči, dokud je nezkopírujete nebo neotevřete návrh zprávy v e-mailové aplikaci. E-mail odešlete sami." },
+    nav: { approach: "Náš přístup", story: "Náš příběh", contact: "Kontakt", label: "Hlavní navigace", language: "Výběr jazyka", open: "Otevřít nabídku", close: "Zavřít nabídku", top: "Zpět nahoru", privacy: "Soukromí a cookies", privacyText: "Tento web nepoužívá analytické ani reklamní cookies. Výběrem termínu poptávku neodesíláte. Způsob odeslání najdete přímo u formuláře." },
     city: "Praha", rentLabel: "Pronájem a prohlídky", contact: "Chcete si byt prohlédnout nebo se zeptat na podmínky nájmu? Napište Vlastimilu Urbánkovi.",
     enquire: "Zeptat se na termín", view: "Prohlédnout si byt", from: "Od 39 990 Kč", perMonth: "měsíčně včetně služeb", minimum: "Na měsíc i déle", size: "3+1", priceLabel: "Cena a podmínky",
     photos: "Fotografie", rooms: "Vybavení bytu", location: "Okolí", map: "Otevřít v Mapách Google", route: "Naplánovat cestu",
@@ -52,12 +52,12 @@ export const editorialCopy: Record<Locale, Copy> = {
         ["Je v ceně i úklid?", "Běžný i závěrečný úklid, praní a výměnu ložního prádla si zajišťujete sami. V bytě je k dispozici tyčový vysavač. Na přání vám doporučíme nezávislou úklidovou službu."],
         ["Jak zjistím, jestli je byt volný?", "Napište nám, kdy se chcete nastěhovat a na jak dlouho. Vlastimil vám e-mailem potvrdí, zda je byt volný. Výběrem termínu ve formuláři se k ničemu nezavazujete."]
       ],
-      ask: "Kdy se chcete nastěhovat?", dates: "Ve formuláři si můžete připravit nezávaznou poptávku. Pokud ještě neznáte přesné datum, stačí nám e-mail s přibližným termínem a délkou nájmu.",
+      ask: "Kdy se chcete nastěhovat?", dates: "Pokud ještě neznáte přesné datum, stačí nám e-mail s přibližným termínem a délkou nájmu.",
     },
     alt: { dining: "Pohled od kulatého jídelního stolu do obývacího pokoje", kitchen: "Kuchyň s dřevěnými skříňkami a jídelním stolem u okna", workspace: "Pracovna s křeslem a psacím stolem u okna", living: "Obývací pokoj s výhledem na balkon", sofa: "Olivově zelená rohová pohovka v obývacím pokoji", bedroom: "Ložnice s dvoulůžkem a lampičkami na čtení", balcony: "Křesla a stolek na balkoně s výhledem na Kobylisy", sauna: "Dřevěná infrasauna v koupelně", detail: "Jídelní stůl zblízka", entry: "Vestavěné skříně v předsíni" }
   },
   en: {
-    nav: { approach: "Our approach", story: "Our story", contact: "Contact", label: "Main navigation", language: "Language", open: "Open menu", close: "Close menu", top: "Back to top", privacy: "Privacy and cookies", privacyText: "We don’t use analytics or advertising cookies. Your details stay in your browser until you copy the message or open it in your email app. You choose when to send it." },
+    nav: { approach: "Our approach", story: "Our story", contact: "Contact", label: "Main navigation", language: "Language", open: "Open menu", close: "Close menu", top: "Back to top", privacy: "Privacy and cookies", privacyText: "We don’t use analytics or advertising cookies. Choosing dates does not send an enquiry. The form explains how to send it." },
     city: "Prague", rentLabel: "Rental enquiries", contact: "Email Vlastimil Urbánek to ask about renting the apartment or to arrange a viewing.",
     enquire: "Enquire", view: "View apartment", from: "From CZK 39,990", perMonth: "per month including service charges", minimum: "1 month minimum", size: "1 bedroom + study", priceLabel: "Rent and terms",
     photos: "Photos", rooms: "Amenities", location: "Neighbourhood", map: "Open in Google Maps", route: "Get directions",
@@ -91,12 +91,12 @@ export const editorialCopy: Record<Locale, Copy> = {
         ["Who takes care of cleaning?", "You take care of cleaning and laundry during your tenancy, including changing the bed linen. The rent doesn’t cover a final clean when you move out. We can recommend an independent cleaner."],
         ["How do I check availability?", "Email Vlastimil with your preferred move-in date and how long you’d like to rent the apartment. He’ll confirm availability by email. Choosing dates in the form doesn’t reserve the apartment or commit you to anything."]
       ],
-      ask: "When would you like to move in?", dates: "Use the form to draft an enquiry. If your dates are still flexible, you can email Vlastimil directly.",
+      ask: "When would you like to move in?", dates: "If your dates are still flexible, email Vlastimil with an approximate move-in date and length of stay.",
     },
     alt: { dining: "Round dining table with a view into the living room", kitchen: "Kitchen with wooden cupboards and a dining table", workspace: "Study with an armchair and a desk by the window", living: "Living room opening onto the balcony", sofa: "Olive-green sofa in the living room", bedroom: "Bedroom with a double bed and reading lights", balcony: "Chairs and a small table on the balcony overlooking Kobylisy", sauna: "Wooden infrared sauna in the bathroom", detail: "Close-up of the dining table", entry: "Built-in cupboards in the entrance hall" }
   },
   de: {
-    nav: { approach: "Unser Ansatz", story: "Unsere Geschichte", contact: "Kontakt", label: "Hauptnavigation", language: "Sprache", open: "Menü öffnen", close: "Menü schließen", top: "Nach oben", privacy: "Datenschutz und Cookies", privacyText: "Diese Website verwendet keine Cookies für Werbung oder Analysen. Ihre Angaben bleiben im Browser, bis Sie den Text kopieren oder den Entwurf in Ihrem E-Mail-Programm öffnen. Sie versenden die E-Mail selbst." },
+    nav: { approach: "Unser Ansatz", story: "Unsere Geschichte", contact: "Kontakt", label: "Hauptnavigation", language: "Sprache", open: "Menü öffnen", close: "Menü schließen", top: "Nach oben", privacy: "Datenschutz und Cookies", privacyText: "Wir verwenden keine Analyse- oder Werbe-Cookies. Die Auswahl eines Zeitraums versendet keine Anfrage. Hinweise zum Versand finden Sie im Formular." },
     city: "Prag", rentLabel: "Fragen zur Wohnung", contact: "Für eine Besichtigung oder Fragen zum Mietvertrag wenden Sie sich direkt an Vlastimil Urbánek.",
     enquire: "Mietanfrage", view: "Wohnung ansehen", from: "Ab 39.990 CZK", perMonth: "pro Monat inkl. Nebenkosten", minimum: "Ab 1 Monat", size: "3 Zimmer", priceLabel: "Miete und Konditionen",
     photos: "Fotos", rooms: "Ausstattung", location: "Umgebung", map: "In Google Maps öffnen", route: "Route planen",
@@ -130,7 +130,7 @@ export const editorialCopy: Record<Locale, Copy> = {
         ["Wer kümmert sich um die Reinigung?", "Sie übernehmen die laufende Reinigung, den Wäschewechsel und die Endreinigung selbst. Auf Wunsch empfehlen wir Ihnen einen unabhängigen Reinigungsdienst."],
         ["Wie erfahre ich, ob die Wohnung frei ist?", "Teilen Sie uns mit, wann Sie ungefähr einziehen und wie lange Sie bleiben möchten. Vlastimil gibt Ihnen per E-Mail Bescheid, ob die Wohnung frei ist. Ihre Anfrage ist unverbindlich."]
       ],
-      ask: "Wann möchten Sie einziehen?", dates: "Wenn Ihre Termine feststehen, können Sie die Anfrage im Formular vorbereiten. Andernfalls genügt eine kurze E-Mail.",
+      ask: "Wann möchten Sie einziehen?", dates: "Wenn Ihre Termine noch offen sind, genügt eine E-Mail mit dem ungefähren Mietzeitraum.",
     },
     alt: { dining: "Runder Esstisch mit Blick ins Wohnzimmer", kitchen: "Küche mit Holzschränken und Esstisch", workspace: "Arbeitszimmer mit Sessel und Schreibtisch am Fenster", living: "Wohnzimmer mit Blick auf den Balkon", sofa: "Olivgrünes Sofa im Wohnzimmer", bedroom: "Schlafzimmer mit Doppelbett und Leselampen", balcony: "Sessel und kleiner Tisch auf dem Balkon mit Blick auf Kobylisy", sauna: "Infrarotsauna aus Holz im Bad", detail: "Nahaufnahme des Esstischs", entry: "Einbauschränke im Flur" }
   },
@@ -139,7 +139,7 @@ export const editorialCopy: Record<Locale, Copy> = {
       approach: "私たちの考え方", story: "家族の歩み", contact: "お問い合わせ",
       label: "メインナビゲーション", language: "言語を選ぶ", open: "メニューを開く", close: "メニューを閉じる", top: "ページの先頭へ",
       privacy: "プライバシーとCookie",
-      privacyText: "当サイトでは、アクセス解析や広告用のCookieを使用していません。フォームに入力した内容は、コピーするかメールアプリで開くまでブラウザ内にとどまります。メールはご自身で送信してください。"
+      privacyText: "アクセス解析や広告用のCookieは使用していません。日程を選ぶだけでは送信されません。送信方法はフォームでご確認ください。"
     },
     city: "プラハ", rentLabel: "入居・内見のご相談",
     contact: "ご入居や内見については、Vlastimil Urbánekまでメールでお問い合わせください。",
@@ -182,7 +182,7 @@ export const editorialCopy: Record<Locale, Copy> = {
         ["空き状況を確認するには？", "おおよその入居日とご希望の期間をお知らせください。Vlastimil Urbánekが空き状況を確認し、メールでお返事します。お問い合わせの段階では、予約も契約も成立しません。"]
       ],
       ask: "いつごろの入居をご希望ですか？",
-      dates: "日程がお決まりの方は、フォームで英文メールを作成できます。日程が未定の方は、直接メールでご相談ください。"
+      dates: "日程がお決まりでない場合は、おおよその入居時期と期間をメールでお知らせください。"
     },
     alt: {
       dining: "丸い食卓の向こうに見えるリビング", kitchen: "木製の収納棚と食卓のあるキッチン",
