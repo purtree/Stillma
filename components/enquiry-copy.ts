@@ -1,5 +1,6 @@
 export const enquiryCopy = {
   cs: {
+    alternative: "Text pro samostatný e-mail",
     email: "E-mail pro odpověď", invalid: "Zadejte platnou e-mailovou adresu.",
     send: "Odeslat poptávku", progress: "Odesílám…", title: "Poptávka odeslána",
     sent: "Vlastimil vám e-mailem potvrdí, zda je byt volný. Termín zatím není rezervovaný.",
@@ -13,6 +14,7 @@ export const enquiryCopy = {
     ai: "S přípravou konceptů může pomáhat ChatGPT (OpenAI). Odpověď kontroluje a odesílá člověk.",
   },
   en: {
+    alternative: "Draft for sending by email instead",
     email: "Your email address", invalid: "Enter a valid email address.",
     send: "Send enquiry", progress: "Sending…", title: "Enquiry sent",
     sent: "Vlastimil will confirm availability by email. Your dates are not reserved yet.",
@@ -26,6 +28,7 @@ export const enquiryCopy = {
     ai: "ChatGPT (OpenAI) may help draft replies. A person reviews and sends them.",
   },
   de: {
+    alternative: "Vorlage für eine eigene E-Mail",
     email: "Ihre E-Mail-Adresse", invalid: "Geben Sie eine gültige E-Mail-Adresse ein.",
     send: "Anfrage senden", progress: "Wird gesendet…", title: "Anfrage gesendet",
     sent: "Vlastimil bestätigt die Verfügbarkeit per E-Mail. Der Zeitraum ist noch nicht reserviert.",
@@ -39,6 +42,7 @@ export const enquiryCopy = {
     ai: "ChatGPT (OpenAI) kann bei Entwürfen helfen. Ein Mensch prüft und versendet die Antwort.",
   },
   ja: {
+    alternative: "ご自身で送る場合の英文メール",
     email: "返信先メールアドレス", invalid: "有効なメールアドレスを入力してください。",
     send: "問い合わせを送信", progress: "送信中…", title: "お問い合わせを送信しました",
     sent: "空き状況はVlastimilからメールでお知らせします。予約はまだ確定していません。",

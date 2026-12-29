@@ -22,8 +22,15 @@ function doPost(event) {
     const { ts, id, client, contact, start, end, residents, email, message, locale, team } = data;
     const now = Date.now();
     if (!Number.isSafeInteger(ts) || Math.abs(now - ts) > 120000 ||
-        ![id, client, contact].every(x => /^[0-9a-f]{64}$/.test(x)) ||
-        typeof team !== "boolean" || (team && props.getProperty("KANSO_TEAM") !== "yes") ||
+        typeof team !== "boolean" || (team && props.getProperty("KANSO_TEAM") !== "yes")) {
+      return answer("invalid");
+    }
+    // A build can check authentication and quota without submitting a lead.
+    if (data.kind === "probe" && /^[a-f0-9]{64}$/.test(id)) {
+      if (MailApp.getRemainingDailyQuota() < (team ? 2 : 1)) return answer("busy");
+      return answer("ready", id);
+    }
+    if (data.kind !== "enquiry" || ![id, client, contact].every(x => /^[0-9a-f]{64}$/.test(x)) ||
         !/^[a-z0-9._%+'-]+@[a-z0-9.-]+$/i.test(email)) return answer("invalid");
 
     const lock = LockService.getScriptLock();

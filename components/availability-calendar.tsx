@@ -528,7 +528,7 @@ export function AvailabilityCalendar({ locale, mode = "draft" }: {
         </fieldset>
       </form>
       <details className={s.details} open={draftOpen} onToggle={(event) => setDraftOpen(event.currentTarget.open)}>
-        <summary>{direct ? copy.draftLabel : copy.draft}<ChevronIcon direction="down" /></summary>
+        <summary>{direct ? send.alternative : copy.draft}<ChevronIcon direction="down" /></summary>
         <p>{copy.to} · <a href={`mailto:${enquiryEmail}`}>{enquiryEmail}</a></p>
         <p>{copy.subjectLabel} · <span lang={mailLocale}>{mail.subject}</span></p>
         <textarea ref={draftRef} lang={mailLocale} aria-label={copy.draftLabel} rows={12} value={body} readOnly />

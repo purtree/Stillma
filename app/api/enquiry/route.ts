@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { isIP } from "node:net";
+import { relay } from "../../../lib/enquiry-relay";
 import { delivery } from "../../../lib/enquiry-config";
 import { readEnquiry } from "../../../lib/enquiry";
 import { pragueTodayISO } from "../../../lib/rental-dates";
@@ -49,30 +50,10 @@ export async function POST(request: Request) {
 
   const sign = (value: string) => createHmac("sha256", config.secret).update(value).digest("hex");
   const id = sign("form:" + JSON.stringify(input));
-  const payload = JSON.stringify({
-    ...input, team: config.team, ts: Date.now(),
-    id,
+  const result = await relay(config, {
+    kind: "enquiry", ...input, id,
     client: sign("ip:" + ip), contact: sign("address:" + input.email.toLowerCase()),
   });
-  // ContentService redirects to a one-time result. Never replay a POST to a redirect.
-  try {
-    const signal = AbortSignal.timeout(14000);
-    let response = await fetch(config.url, {
-      method: "POST", cache: "no-store", signal, redirect: "manual",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ payload, signature: sign(payload) }),
-    });
-    if (response.status === 302 || response.status === 303) {
-      const result = new URL(response.headers.get("location") || "");
-      if (result.origin !== "https://script.googleusercontent.com") return reply(502);
-      response = await fetch(result, { redirect: "error", cache: "no-store", signal });
-    }
-    if (!response.ok) return reply(502);
-    const result = await response.json();
-    if (result?.code === "limited") return reply(429);
-    return reply(result?.code === "accepted" && result.id === id ? 200 : 502);
-  } catch {
-    return reply(502);
-  }
+  if (result?.code === "limited") return reply(429);
+  return reply(result?.code === "accepted" && result.id === id ? 200 : 502);
 }
-

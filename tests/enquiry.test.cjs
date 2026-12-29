@@ -146,3 +146,30 @@ test("ContentService redirect followed with GET and no payload", async () => {
   assert.equal((await send()).status,200);
   assert.equal(sent.length,1);
 });
+const { checkRelay } = require(join(tmp, "lib/enquiry-relay.js"));
+const { delivery } = require(join(tmp, "lib/enquiry-config.js"));
+test("readiness uses a fresh signed probe, no message or receipt", async () => {
+  assert.equal(await checkRelay(delivery()),true);
+  const first = envelope;
+  assert.equal(await checkRelay(delivery()),true);
+  assert.notEqual(first,envelope);
+  assert.deepEqual(Object.keys(state),["KANSO_SECRET"]);
+  assert.equal(sent.length,0);
+  assert.ok(!envelope.includes(input.email));
+});
+test("reject the wrong relay key, unauthorized copy and stale acknowledgments", async () => {
+  assert.equal(await checkRelay({...delivery(), secret:"0".repeat(64)}),false);
+  assert.equal(await checkRelay({...delivery(), team:true}),false);
+  global.fetch = async () => Response.json({code:"ready", id:"a".repeat(64)});
+  assert.equal(await checkRelay(delivery()),false);
+  assert.equal(sent.length,0);
+});
+test("never follow a login redirect with the payload", async () => {
+  let requests = 0;
+  global.fetch = async () => {
+    requests++;
+    return Response.redirect("https://accounts.google.com/",302);
+  };
+  assert.equal(await checkRelay(delivery()),false);
+  assert.equal(requests,1);
+});
