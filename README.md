@@ -4,12 +4,12 @@ Editorial website for the STILLMA group and its Kanso Suites residential rental 
 
 ## Identity and layout
 
-- `components/stillma-home.tsx` introduces the family group, Kanso Suites and Kanso Way, the story behind the two Japanese concepts and contacts for rentals and partnerships. The generated mountain landscape is exclusive to the group page. The Kanso Way project illustration is from the Kanso Way site.
+- `components/stillma-home.tsx` introduces the family group, Kanso Suites and Kanso Way, the story behind the two Japanese concepts and contacts for rentals and partnerships. The group page uses two sizes of an original AI-generated light oak relief in `public/brand/stillma/`. Kanso Suites uses the real apartment photos. The Kanso Way project illustration is from the Kanso Way site.
 - `components/site.tsx` renders Kanso Suites and the Kyselova apartment. The header, footer, logos and navigation adapt to the brand in `components/site-header.tsx` and `components/site-frame.tsx`. See `app/brands.css` for the brand systems and `app/globals.css` for shared and apartment styles.
 - `components/stillma-home-copy.ts` and `components/editorial-copy.ts` contain localized text. `lib/contacts.ts` holds the email addresses. Vlastimil is the contact for rental enquiries and viewings. Petr is the contact for STILLMA and partnerships.
 - The Kanso Suites signature pairs a drawn KS monogram with outlined Newsreader capitals (Newsreader Project Authors, SIL OFL 1.1). Use `public/brand/kanso-suites-logo.svg` on light surfaces and `kanso-suites-logo-paper.svg` on dark surfaces. The standalone monogram has a transparent background. The square avatar has extra margin for circular crops. Keep the thicker small-size variant for browser tabs.
 - Body text uses the original Work Sans files in `public/brand/stillma/`. Newsreader is bundled locally via Fontsource. The site makes no external font requests.
-- Preserve the original section anchors, in particular `main-content`, `projects`, `about`, `approach`, `living`, `story`, `contact`, `apartments`, `gallery`, `rooms`, `location`, `pricing`, `rental-terms` and `availability`.
+- Preserve the original section anchors, in particular `main-content`, `projects`, `about`, `approach`, `living`, `story`, `contact`, `apartments`, `gallery`, `rooms`, `location`, `pricing`, `rental-terms` and `availability`. The collection also links to `#move-in`, `#sauna` and the full album at `#gallery-all`.
 
 Only current public offers appear on the website. Do not publish internal strategy documents or unannounced projects. The year 2001 refers to the family business background, not the founding of STILLMA.
 

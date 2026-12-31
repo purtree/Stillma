@@ -57,9 +57,10 @@ export async function KansoPage({ locale }: { locale: Locale }) {
   const h = stillmaHomeCopy[locale];
   const t = suitesCopy[locale];
   const frames = [
-    { name:"living-room", alt:c.alt.living }, { name:"bedroom", alt:c.alt.bedroom },
-    { name:"kitchen-dining", alt:c.alt.kitchen }, { name:"workspace", alt:c.alt.workspace },
-    { name:"bathroom-suite-refreshed", alt:c.alt.sauna }, { name:"balcony", alt:c.alt.balcony }
+    { name:"kitchen-dining", alt:c.alt.kitchen },
+    { name:"living-room", alt:c.alt.living }, { name:"workspace", alt:c.alt.workspace },
+    { name:"balcony", alt:c.alt.balcony }, { name:"bathroom-suite-refreshed", alt:c.alt.sauna },
+    { name:"bedroom", alt:c.alt.bedroom }
   ];
   return (
     <>
@@ -68,12 +69,29 @@ export async function KansoPage({ locale }: { locale: Locale }) {
         <Breadcrumbs locale={locale} />
         <section className="showcase" aria-labelledby="collection-title">
           <div className="suite-intro">
-            <p className="kicker">{t.label}</p>
-            <h1 id="collection-title"><span className="sr-only">Kanso Suites · </span>{t.title} <br/><em>{t.city}</em></h1>
+            <p className="kicker">
+              {c.city}{locale === "ja" ? "8区" : " 8"} · Kobylisy<span> · {c.minimum}</span>
+            </p>
+            <h1 id="collection-title">
+              <span className="sr-only">Kanso Suites · {s.title}. </span>
+              {t.morning}<br/><em>{t.evening}</em>
+            </h1>
             <p className="statement">{t.body}</p>
+            <Rent locale={locale}/>
             <a className="line-link" href={links.property}>{s.see}<ArrowIcon diagonal={false}/></a>
           </div>
-          <HomeTour frames={frames} previous={h.previous} next={h.next} url={links.property + "#gallery"} place={"Kyselova 5 · " + c.city + (locale==="ja" ? "8区" : " 8")} />
+          <HomeTour frames={frames} previous={h.previous} next={h.next} url={links.property + "#gallery-all"} place={t.gallery(photoCount)} />
+          <div className="suite-peek">
+            <div>
+              <p className="peek-meta">{kyselovaAreaM2} m² · {c.minimum}</p>
+              <a className="apartment-link" href={links.property}>Kyselova 5 <ArrowIcon/></a>
+              <Rent locale={locale}/>
+              <a className="line-link" href="#move-in">{t.dates}<ArrowIcon diagonal={false}/></a>
+            </div>
+            <a className="zoom" href="#sauna" aria-label={c.alt.sauna}>
+              <Photo name="sauna-refreshed" portrait alt={c.alt.sauna}/>
+            </a>
+          </div>
           <BookingBar locale={locale} property={links.property} earliest={earliestMoveIn(pragueTodayISO())} />
         </section>
         <section className="wrap apartment space" id="apartments" aria-labelledby="listing-title">
@@ -99,7 +117,7 @@ export async function KansoPage({ locale }: { locale: Locale }) {
               <p className="prose">{s.meaning}</p>
             </div>
             <div className="vignettes">
-              {s.examples.map(([title, body], i) => <article key={title}>
+              {s.examples.map(([title, body], i) => <article key={title} id={i === 2 ? "sauna" : undefined}>
                 <Photo name={["workspace", "wardrobe", "sauna-refreshed"][i]} alt={[c.alt.workspace,c.alt.entry,c.alt.sauna][i]} portrait={i !== 0} sizes="(max-width:760px) 96vw, 35vw" />
                 <h3>{title}</h3>
                 <p className="prose">{body}</p>
@@ -180,7 +198,7 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
             <OpenPhoto src="/images/kitchen-dining.avif" label={c.alt.kitchen}>
               <Photo name="kitchen-dining" alt={c.alt.kitchen} sizes="(max-width: 760px) 45vw, 33vw" />
             </OpenPhoto>
-            <a className="photo-jump" href="#gallery">
+            <a className="photo-jump" href="#gallery-all">
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"><path d="M1 1h5.5v5.5H1zM9.5 1H15v5.5H9.5zM1 9.5h5.5V15H1zM9.5 9.5H15V15H9.5z"/></svg>
               {c.photos} ({photoCount})
             </a>
@@ -189,7 +207,7 @@ export async function PropertyPage({ locale }: { locale: Locale }) {
         <div className="property-guide">
           <PropertyNav links={[["#gallery", c.photos], ["#rooms", c.rooms], ["#location", c.location], ["#pricing", c.priceLabel]]} enquire={c.enquire} />
           <section className="wrap gallery-section space" id="gallery" aria-labelledby="gallery-title">
-            <h2 id="gallery-title">{p.tour}</h2>
+            <h2 id="gallery-title"><span id="gallery-all">{p.tour}</span></h2>
             <PhotoGallery locale={locale} />
           </section>
           <section id="rooms" className="wrap rooms" aria-labelledby="rooms-title">

@@ -23,7 +23,7 @@ const nativeNames = { cs: "Česky", en: "English", de: "Deutsch", ja: "日本語
 // Only carry known public section links across domains. The enquiry fragment can contain personal choices.
 function retainSection(event: React.MouseEvent<HTMLAnchorElement>) {
   const { hash } = window.location;
-  if (/^#(projects|about|story|approach|contact|apartments|gallery|rooms|location|pricing|rental-terms|availability)$/.test(hash)) {
+  if (/^#(projects|about|story|approach|contact|living|apartments|move-in|sauna|gallery|gallery-all|rooms|location|pricing|rental-terms|availability)$/.test(hash)) {
     event.currentTarget.hash = hash;
   }
 }
@@ -68,9 +68,9 @@ export function Header({ locale, page, links, languages, labels: n, enquire, nav
   }, [open, languageOpen]);
 
   return (
-    <header ref={header} id="top" className="mast wrap" onClick={e => { if ((e.target as Element).closest("a")) { showLanguages(false); setOpen(false); }}}>
+    <header ref={header} id="top" data-page={page} className="mast wrap" onClick={e => { if ((e.target as Element).closest("a")) { showLanguages(false); setOpen(false); }}}>
       <a href={isHome ? links.home : links.collection} className="wordmark" translate="no">
-        {isHome ? <img src="/brand/stillma/stillma-logo-paper.svg" width="206" height="36" alt="STILLMA" /> : <SuitesMark />}
+        {isHome ? <img src="/brand/stillma/stillma-logo-ink.svg" width="206" height="36" alt="STILLMA" /> : <SuitesMark />}
       </a>
       <nav className="mast-nav" aria-label={n.label}>
         {nav.map(([url, name]) => <a key={url} href={url} aria-current={url === links[page] ? "page" : undefined}>{name}</a>)}

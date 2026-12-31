@@ -4,7 +4,7 @@ import { stillmaHomeCopy } from "./stillma-home-copy";
 
 const localeTags: Record<Locale, string> = { cs: "cs_CZ", en: "en_GB", de: "de_DE", ja: "ja_JP" };
 
-export const stillmaHomeViewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#102f40" };
+export const stillmaHomeViewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#e3c9aa" };
 
 export function stillmaHomeMetadata(locale: Locale): Metadata {
   const title = {

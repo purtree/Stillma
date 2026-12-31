@@ -114,6 +114,17 @@ export function PhotoGallery({ locale }: { locale: Locale }) {
   const rows = albums[album];
   const photos = album === "selection" ? highlightsFirst : rows.flat();
 
+  // A direct link promising the whole album must also work on reload and Back.
+  useEffect(() => {
+    function syncAlbum() {
+      if (window.location.hash === "#gallery-all") setAlbum("all");
+      if (window.location.hash === "#gallery") setAlbum("selection");
+    }
+    syncAlbum();
+    window.addEventListener("hashchange", syncAlbum);
+    return () => window.removeEventListener("hashchange", syncAlbum);
+  }, []);
+
   useEffect(() => {
     function fromHero(event: Event) {
       const start = fullTour.findIndex(item => item.src === (event as CustomEvent<string>).detail);

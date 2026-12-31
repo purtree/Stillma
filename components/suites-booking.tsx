@@ -4,8 +4,8 @@ import { DatesForm } from "./dates-form";
 
 export const suitesCopy = {
   cs: {
-    label: "Pronájem na měsíc i déle", title: "Doma", city: "v Praze.",
-    body: "Zařízený byt u metra Ládví se samostatnou pracovnou, balkonem a infrasaunou. Od 39 990 Kč měsíčně včetně služeb.",
+    morning: "Ráno u okna.", evening: "Večer v sauně.", dates: "Vybrat termín", gallery: (n: number) => `Všech ${n} fotek`,
+    body: "Zařízený byt u metra Ládví se samostatnou pracovnou, balkonem a vlastní infrasaunou.",
     arrival: "Nastěhování", length: "Délka nájmu", guests: "Počet osob", people: ["1 osoba", "2 osoby"],
     periods: ["1 měsíc", "3 měsíce", "6 měsíců", "12 měsíců"], send: "Přejít k formuláři",
     platform: "Rezervovat přes Flatio", note: "Na portálu Flatio si termín vyberete znovu. Ceny a podmínky se mohou lišit od přímého pronájmu.",
@@ -15,8 +15,8 @@ export const suitesCopy = {
     ],
   },
   en: {
-    label: "Monthly rentals", title: "At home", city: "in Prague.",
-    body: "A furnished apartment near Ládví metro station with a separate study, a balcony and a private infrared sauna. From CZK 39,990 a month including service charges.",
+    morning: "Morning coffee.", evening: "Evening sauna.", dates: "Choose dates", gallery: (n: number) => `All ${n} photos`,
+    body: "A furnished apartment near Ládví metro station with a separate study, a balcony and a private infrared sauna.",
     arrival: "Move-in date", length: "Rental period", guests: "People", people: ["1 person", "2 people"],
     periods: ["1 month", "3 months", "6 months", "12 months"], send: "Continue to enquiry",
     platform: "Book on Flatio", note: "If you book on Flatio, you’ll need to select your dates there. The platform’s prices and terms apply.",
@@ -26,8 +26,8 @@ export const suitesCopy = {
     ],
   },
   de: {
-    label: "Wohnen ab einem Monat", title: "Zu Hause", city: "in Prag.",
-    body: "Möblierte Wohnung nahe der Metrostation Ládví mit separatem Arbeitszimmer, Balkon und eigener Infrarotsauna. Ab 39.990 CZK im Monat inklusive Nebenkosten.",
+    morning: "Morgens Kaffee.", evening: "Abends Sauna.", dates: "Zeitraum wählen", gallery: (n: number) => `Alle ${n} Fotos`,
+    body: "Möblierte Wohnung nahe der Metrostation Ládví mit separatem Arbeitszimmer, Balkon und eigener Infrarotsauna.",
     arrival: "Einzug", length: "Mietdauer", guests: "Personen", people: ["1 Person", "2 Personen"],
     periods: ["1 Monat", "3 Monate", "6 Monate", "12 Monate"], send: "Weiter zur Anfrage",
     platform: "Über Flatio buchen", note: "Auf Flatio wählen Sie den Mietzeitraum erneut aus. Dort gelten die Preise und Bedingungen der Plattform.",
@@ -37,8 +37,8 @@ export const suitesCopy = {
     ],
   },
   ja: {
-    label: "1か月からの家具付き賃貸", title: "プラハで", city: "暮らす。",
-    body: "地下鉄Ládví駅の近くにある、書斎とバルコニー、専用の赤外線サウナを備えた住まいです。月額39,990 CZKから（諸費用込み）。",
+    morning: "朝は窓辺で。", evening: "夜はサウナで。", dates: "日程を選ぶ", gallery: (n: number) => `写真をすべて見る（${n}枚）`,
+    body: "地下鉄Ládví駅の近くにある、書斎とバルコニー、専用の赤外線サウナを備えた住まいです。",
     arrival: "入居希望日", length: "入居期間", guests: "入居人数", people: ["1名", "2名"],
     periods: ["1か月", "3か月", "6か月", "1年"], send: "問い合わせに進む",
     platform: "Flatioで予約する", note: "Flatioで日程を選び直してください。予約にはFlatioに表示される料金と条件が適用されます。",

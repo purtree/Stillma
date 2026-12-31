@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 
 export function DatesForm({action,children}: {action:string;children:ReactNode}) {
-  return <form className="dates-bar" action={action} method="get" onSubmit={event => {
+  return <form id="move-in" className="dates-bar" action={action} method="get" onSubmit={event => {
     event.preventDefault();
     // A fragment lets the detail page prefill the enquiry without logging these choices on the server.
     const params = new URLSearchParams();
